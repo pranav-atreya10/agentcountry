@@ -61,11 +61,11 @@ In the D2 rows the disrupted place cannot use its own spare. The 54 mixes combin
 | Check | Result |
 |---|---|
 | Node tests | 48 passed, 0 failed, 0 skipped |
-| Python tests | @@PY@@ passed, 0 failed, 0 skipped |
+| Python tests | 50 passed, 0 failed, 0 skipped |
 | Version 3 results with new settings off | Identical for all 40 places, with two sets of settings |
 | Deliberate faults planted in the code | 20 of 20 caught. An unchanged copy passes |
 | Page in Chrome | All rule, scenario and data choices work, no errors, same opening view |
-| Fresh copy of the branch | @@CLONE@@ |
+| Fresh copy of the branch | 48 Node and 49 Python tests passed, none skipped. The 50th Python test needs private UN data, so it exists only on your computer |
 
 Passing tests means the code does what its rules say. It does **not** mean the rules match how real countries behave.
 
