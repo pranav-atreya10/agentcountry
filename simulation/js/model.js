@@ -1,0 +1,206 @@
+/*
+ * CASCADE MODEL. Pure calculation: no drawing, no page access, no random numbers.
+ * The same network and settings always give exactly the same result.
+ *
+ * This is a prototype. Its rules are assumptions, not findings, and it has not
+ * been tested against real trade.
+ *
+ * ONE STEP, in order:
+ *   1. Output.    Each country can produce up to its normal production plus a
+ *                 little spare. A disruption cuts production AND the most it can export.
+ *   2. Supply.    Supply on hand = possible production + goods that arrived since
+ *                 the last step. (Goods take one step to arrive, which is why
+ *                 shortages spread in waves.)
+ *   3. Sharing.   If supply cannot cover home needs plus export orders, the country
+ *                 rations. "Home priority" decides who is cut first.
+ *   4. Shipping.  Each buyer gets the same fraction of its order from that seller.
+ *   5. Switching. Buyers move part of every UNFILLED order to their other suppliers,
+ *                 up to each route's capacity. They cannot see that everyone else is
+ *                 doing the same, so a healthy supplier can be swamped. Its usual
+ *                 customers then go short too: that is the secondary shortage.
+ *   6. Returning. When a usual supplier has room again, buyers drift back to it.
+ */
+(function (root) {
+  const DEFAULTS = {
+    target: "DEU",        // node to disrupt (a country or a region)
+    severity: 0.8,        // 0..1, share of production and export ability lost
+    switching: 0.4,       // 0..1, share of each unfilled order moved per step
+    spare: 0.05,          // extra production and export ability above normal
+    homePriority: 0.5,    // 0 = home and export cut equally, 1 = home needs first
+    startStep: 2,         // disruption begins here, so normal trade is visible first
+    duration: 12,         // steps at full severity
+    repair: 8,            // steps to return to normal in a straight line
+    returnRate: 0.3,      // share of the gap back to usual suppliers closed per step
+    steps: 50,            // length of the run
+    affectedAt: 0.02,     // "affected" = short by at least this share of demand
+  };
+  const EPS = 1e-9;
+
+  /** Turn the data file into arrays, and work out normal production. */
+  function prepare(network) {
+    const ids = network.countries.map((c) => c.id);
+    const index = new Map(ids.map((id, i) => [id, i]));
+    if (index.size !== ids.length) throw new Error("Two countries share an id");
+    const seen = new Set();
+    const routes = network.routes.map(([from, to, flow, capacity]) => {
+      const key = from + ">" + to;
+      if (!index.has(from) || !index.has(to) || from === to) throw new Error("Bad route " + key);
+      if (seen.has(key)) throw new Error("Route listed twice: " + key);
+      if (!(flow >= 0 && capacity >= flow)) throw new Error("Flow is above capacity on " + key);
+      seen.add(key);
+      return { from: index.get(from), to: index.get(to), flow, capacity };
+    });
+    const demand = network.countries.map((c) => c.demand);
+    const exportsOf = ids.map((_, i) => sum(routes.filter((r) => r.from === i).map((r) => r.flow)));
+    const importsOf = ids.map((_, i) => sum(routes.filter((r) => r.to === i).map((r) => r.flow)));
+    const production = ids.map((id, i) => {
+      const p = demand[i] + exportsOf[i] - importsOf[i];
+      if (p < -EPS) throw new Error(id + " imports more than it uses and sells");
+      return Math.max(0, p);
+    });
+    return { ids, index, routes, demand, exportsOf, importsOf, production };
+  }
+
+  /** How much of the disruption is active at this step (0 to severity). */
+  function shockAt(step, s) {
+    const t = step - s.startStep;
+    if (t < 0) return 0;
+    if (t < s.duration) return s.severity;
+    const repaired = s.repair > 0 ? (t - s.duration + 1) / (s.repair + 1) : 1;
+    return s.severity * Math.max(0, 1 - repaired);
+  }
+
+  /** Run the whole simulation. Returns one frame per step. */
+  function simulate(network, userSettings) {
+    const s = Object.assign({}, DEFAULTS, userSettings);
+    const net = prepare(network);
+    const { routes, demand } = net;
+    const n = net.ids.length;
+    const target = net.index.get(s.target);
+    if (target === undefined) throw new Error("Unknown country " + s.target);
+    for (const key of ["severity", "switching", "homePriority", "returnRate"])
+      if (!(s[key] >= 0 && s[key] <= 1)) throw new Error(key + " must be between 0 and 1");
+
+    const directBuyers = new Set(routes.filter((r) => r.from === target && r.flow > 0).map((r) => r.to));
+    const totalDemand = sum(demand);
+    let orders = routes.map((r) => r.flow);
+    let arrivals = net.importsOf.slice();     // goods on the way in before step 0
+    const everAffected = new Set();
+    const frames = [];
+    let lostSoFar = 0, worst = 0;
+
+    for (let step = 0; step < s.steps; step++) {
+      const shock = shockAt(step, s);
+      const shipped = routes.map(() => 0);
+      const home = new Array(n).fill(0);
+      const produced = new Array(n).fill(0);
+      const unused = new Array(n).fill(0);
+      const exportRoom = new Array(n).fill(0);
+
+      for (let i = 0; i < n; i++) {
+        const working = i === target ? 1 - shock : 1;
+        // 1. Output
+        const canProduce = net.production[i] * (1 + s.spare) * working;
+        const canExport = net.exportsOf[i] * (1 + s.spare) * working;
+        // 2. Supply on hand
+        const supply = canProduce + arrivals[i];
+        // 3. Sharing
+        let wanted = 0;
+        routes.forEach((r, k) => { if (r.from === i) wanted += orders[k]; });
+        const exportClaim = Math.min(wanted, canExport);
+        const claims = demand[i] + exportClaim;
+        const share = claims > EPS ? Math.min(1, supply / claims) : 1;
+        const equalShare = demand[i] * share;
+        const homeFirst = Math.min(demand[i], supply);
+        home[i] = equalShare + s.homePriority * (homeFirst - equalShare);
+        const exported = Math.min(exportClaim, supply - home[i]);
+        // 4. Shipping
+        const filled = wanted > EPS ? exported / wanted : 1;
+        routes.forEach((r, k) => { if (r.from === i) shipped[k] = orders[k] * filled; });
+        // Imports are used before anything is produced, so spare output is never wasted.
+        const used = home[i] + exported;
+        produced[i] = Math.max(0, used - arrivals[i]);
+        unused[i] = Math.max(0, arrivals[i] - used);
+        exportRoom[i] = Math.max(0, Math.min(canExport - exported, supply - used));
+      }
+
+      // Results of this step
+      const shortage = demand.map((d, i) => Math.max(0, d - home[i]));
+      const status = shortage.map((x, i) => {
+        if (i === target && shock > EPS) return "disrupted";
+        if (x < s.affectedAt * demand[i]) return "normal";
+        return i === target || directBuyers.has(i) ? "direct" : "indirect";
+      });
+      status.forEach((v, i) => { if (i !== target && v !== "normal") everAffected.add(i); });
+      const short = sum(shortage);
+      lostSoFar += short;
+      worst = Math.max(worst, short);
+      frames.push({
+        step, shock, orders: orders.slice(), shipped, arrivals: arrivals.slice(), produced, unused,
+        consumed: home, shortage, status, totalShortage: short, shortageShare: short / totalDemand,
+        lostSoFar, worstSoFar: worst,
+        affectedNow: status.filter((v, i) => i !== target && v !== "normal").length,
+        affectedEver: everAffected.size,
+        // Recovery: how much of the worst shortage so far has gone away. null = no shortage yet.
+        recovery: worst > s.affectedAt * 0.1 * totalDemand ? 1 - short / worst : null,
+      });
+
+      // 5 and 6. Orders for the next step
+      orders = nextOrders(routes, orders, shipped, exportRoom, s, n);
+      arrivals = new Array(n).fill(0);
+      routes.forEach((r, k) => { arrivals[r.to] += shipped[k]; });
+    }
+
+    return { settings: s, net, target, directBuyers, totalDemand, frames };
+  }
+
+  /** Each buyer keeps its total orders constant. Only the choice of seller changes. */
+  function nextOrders(routes, orders, shipped, exportRoom, s, n) {
+    const next = orders.slice();
+    for (let buyer = 0; buyer < n; buyer++) {
+      const mine = [];
+      routes.forEach((r, k) => { if (r.to === buyer) mine.push(k); });
+
+      // 5. Switching: move part of each unfilled order to sellers that did deliver in full.
+      const unfilled = mine.map((k) => orders[k] - shipped[k]);
+      const room = mine.map((k, a) => (unfilled[a] > 1e-6 * (orders[k] + 1) ? 0 : routes[k].capacity - orders[k]));
+      const wantMove = unfilled.map((u) => u * s.switching);
+      const totalMove = Math.min(sum(wantMove), sum(room));
+      if (totalMove > EPS) {
+        const out = totalMove / sum(wantMove), into = totalMove / sum(room);
+        mine.forEach((k, a) => { next[k] += room[a] * into - wantMove[a] * out; });
+      }
+    }
+
+    // 6. Returning: go back towards usual orders, but only into room the seller really has.
+    const wish = routes.map((r, k) => Math.max(0, r.flow - next[k]) * s.returnRate);
+    const perSeller = new Array(n).fill(0);
+    routes.forEach((r, k) => { perSeller[r.from] += wish[k]; });
+    const granted = routes.map((r, k) => wish[k] * Math.min(1, perSeller[r.from] > EPS ? exportRoom[r.from] / perSeller[r.from] : 0));
+    for (let buyer = 0; buyer < n; buyer++) {
+      let back = 0, extra = 0;
+      routes.forEach((r, k) => {
+        if (r.to !== buyer) return;
+        back += granted[k];
+        extra += Math.max(0, next[k] - r.flow);
+      });
+      const moved = Math.min(back, extra);
+      if (moved <= EPS) continue;
+      routes.forEach((r, k) => {
+        if (r.to !== buyer) return;
+        next[k] += granted[k] * (moved / back) - Math.max(0, next[k] - r.flow) * (moved / extra);
+      });
+    }
+    return next;
+  }
+
+  function sum(values) {
+    let total = 0;
+    for (const v of values) total += v;
+    return total;
+  }
+
+  const api = { DEFAULTS, prepare, shockAt, simulate };
+  root.CascadeModel = api;
+  if (typeof module !== "undefined") module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);

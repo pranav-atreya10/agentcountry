@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Cascade Simulator (prototype)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Trade cascade simulator</h1>
+  <p><strong>Synthetic data.</strong> Invented countries and numbers. Not a forecast of real trade.</p>
+</header>
+
+<main>
+  <section class="panel controls" aria-label="Controls">
+    <div class="buttons">
+      <button id="play" class="primary">Start</button>
+      <button id="step">Step</button>
+      <button id="reset">Reset</button>
+    </div>
+
+    <label class="field" for="target"><span>Country to disrupt</span>
+      <select id="target"></select>
+    </label>
+    <p class="hint">You can also click a country on the map.</p>
+
+    <div id="main-sliders"></div>
+
+    <details>
+      <summary>Model assumptions</summary>
+      <div id="more-sliders"></div>
+      <button id="defaults" class="quiet">Restore defaults</button>
+    </details>
+  </section>
+
+  <section class="stage" aria-label="Trade network">
+    <p id="story" aria-live="polite"></p>
+    <svg id="network" viewBox="40 30 960 610" role="group" aria-label="Network of invented countries and trade routes"></svg>
+    <ul class="legend">
+      <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" class="ring normal"/></svg>Normal</li>
+      <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" class="ring disrupted"/><path d="M8 8l6 6M14 8l-6 6" class="cross"/></svg>Disrupted</li>
+      <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" class="ring direct"/></svg>Short, buys from it directly</li>
+      <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" class="ring indirect"/></svg>Short, never bought from it</li>
+      <li><svg viewBox="0 0 30 22" class="wide"><path d="M2 11h26" class="ghost" stroke-width="8"/><path d="M2 11h26" class="flow" stroke-width="3"/></svg>Flow now, over normal flow</li>
+      <li><svg viewBox="0 0 30 22" class="wide"><path d="M2 11h26" class="flow extra" stroke-width="4"/></svg>More than normal</li>
+      <li><svg viewBox="0 0 30 22" class="wide"><path d="M2 11h26" class="unused"/></svg>Unused route</li>
+    </ul>
+    <div class="timeline">
+      <div class="timeline-head"><h2>Demand not met, all countries</h2><span id="tip"></span></div>
+      <svg id="chart" viewBox="0 0 900 120" role="img" aria-label="Share of total demand not met at each step"></svg>
+      <input id="scrub" type="range" min="0" step="1" value="0" aria-label="Step">
+    </div>
+  </section>
+
+  <section class="panel results" aria-label="Results">
+    <div class="stat big"><span>Total supply lost</span><b id="lost"></b><small id="lost-note"></small></div>
+    <div class="stat"><span>Countries affected now</span><b id="affected"></b><small id="affected-note"></small></div>
+    <div class="stat"><span>Recovery progress</span><b id="recovery"></b>
+      <div class="bar"><i id="recovery-bar"></i></div><small id="recovery-note"></small></div>
+    <table>
+      <caption>Share of demand met</caption>
+      <thead><tr><th>Country</th><th>State</th><th>Met</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+
+<!-- Plain scripts, so the page works by double-clicking it. Order matters. -->
+<script src="js/data.js"></script>
+<script src="js/model.js"></script>
+<script src="js/view.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

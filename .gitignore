@@ -1,0 +1,21 @@
+# System and Python files
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+*.zip
+
+# Private prompt logs and working notes
+.notes/
+
+# Raw downloads: too large, or not ours to republish. The source records (URL, date, hash) ARE kept.
+data/raw/**
+!data/raw/
+!data/raw/*/
+!data/raw/**/*.source.json
+
+# Copied or derived row by row from UN Comtrade, whose licence restricts republishing
+data/raw/comtrade/
+data/validation/
+data/phase1b/*.csv
+archive/phase1_original/validation/

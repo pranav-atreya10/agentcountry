@@ -1,0 +1,137 @@
+/*
+ * Rebuilds two generated files. You do NOT need this to run the simulator.
+ *
+ *   node simulation/tools/build.js --doc            GEOGRAPHY.md, the full country-to-node table
+ *   node simulation/tools/build.js --map FILE       js/map.js, the world map shapes
+ *
+ * FILE is Natural Earth's ne_50m_admin_0_map_units.geojson (public domain), from
+ * https://github.com/nvkelso/natural-earth-vector/tree/master/geojson
+ */
+const fs = require("fs"), path = require("path");
+const geo = require("../js/geography.js");
+const out = (name) => path.join(__dirname, "..", name);
+
+if (process.argv.includes("--doc")) fs.writeFileSync(out("GEOGRAPHY.md"), document());
+const at = process.argv.indexOf("--map");
+if (at > 0) fs.writeFileSync(out("js/map.js"), map(JSON.parse(fs.readFileSync(process.argv[at + 1], "utf8"))));
+module.exports = { document };
+
+function document() {
+  const names = (codes) => codes.map((c) => geo.NAMES[c]).sort((a, b) => a.localeCompare(b, "en")).join(", ");
+  const total = (key) => geo.nodes.reduce((n, x) => n + x[key].length, 0);
+  const countries = geo.nodes.filter((n) => n.type === "country"), regions = geo.nodes.filter((n) => n.type === "region");
+  return `# Country-to-node mapping
+
+Generated from \`js/geography.js\` by \`tools/build.js --doc\`. Do not edit by hand.
+
+**${geo.nodes.length} nodes:** ${countries.length} standalone countries and ${regions.length} regions. They hold **${total("countries")} countries** and ${total("territories")} territories, each exactly once.
+
+"Countries" means the 193 UN member states, the 2 UN observer states (Vatican City and Palestine), Taiwan and Kosovo. "Territories" are other inhabited places with their own ISO code. Grouping is for this model only and takes no position on any political status.
+
+## Standalone countries
+
+| Node | Territories that go with it |
+|---|---|
+${countries.map((n) => `| ${n.name} | ${names(n.territories) || "none"} |`).join("\n")}
+
+## Regions
+
+| Node | Number of countries | Countries | Territories |
+|---|---|---|---|
+${regions.map((n) => `| **${n.name}** | ${n.countries.length} | ${names(n.countries)} | ${names(n.territories) || "none"} |`).join("\n")}
+
+## Not in any node
+
+No permanent population: ${names(geo.excluded)}.
+
+## Where this differs from UN M49
+
+${geo.DIFFERENCES.map(([a, b]) => `- **${a}.** ${b}`).join("\n")}
+`;
+}
+
+function map(source) {
+  const nodeOf = new Map();
+  for (const n of geo.nodes) for (const c of n.countries.concat(n.territories)) nodeOf.set(c, n.id);
+  // Map shapes that have no ISO code of their own, and the country they are drawn with here.
+  const noCode = { Somaliland: "SO", "Northern Cyprus": "CY", "Siachen Glacier": null };
+  const GRID = 0.1;                          // every point is rounded to this, so shared borders stay shared
+  const land = new Map(geo.nodes.map((n) => [n.id, []])), other = [], edges = new Map();
+  const drawn = new Set();
+
+  for (const feature of source.features) {
+    const p = feature.properties;
+    const shapes = feature.geometry.type === "Polygon" ? [feature.geometry.coordinates] : feature.geometry.coordinates;
+    for (const shape of shapes) {
+      let code = p.ISO_A2_EH === "-99" ? noCode[p.GEOUNIT] : p.ISO_A2_EH;
+      if (code === undefined) throw new Error("No code for " + p.GEOUNIT);
+      // Natural Earth draws Crimea with Russia (who controls it). UN M49 lists it under Ukraine, and so do we.
+      if (code === "RU" && shape[0].every(([x, y]) => x > 32 && x < 37 && y > 44 && y < 46.5)) code = "UA";
+      const node = nodeOf.get(code);
+      if (code === "AQ") continue;
+      for (const ring of shape) {
+        const points = [];
+        for (const [lon, lat] of ring) {
+          const [x, y] = geo.project([lon, lat]).map((v) => Math.round(v / GRID));
+          const last = points.at(-1);
+          if (!last || last[0] !== x || last[1] !== y) points.push([x, y]);
+        }
+        if (points.length < 4) continue;     // smaller than the grid
+        (node ? land.get(node) : other).push(relative(points));
+        if (node) drawn.add(code);
+        for (let i = 1; i < points.length; i++) {
+          const [a, b] = [points[i - 1].join(), points[i].join()].sort();
+          const key = a + " " + b;
+          if (!edges.has(key)) edges.set(key, []);
+          edges.get(key).push(code);
+        }
+      }
+    }
+  }
+  // Borders between two countries of the same region, drawn faintly
+  const inner = [];
+  for (const [key, codes] of edges) {
+    if (codes.length !== 2 || codes[0] === codes[1] || !nodeOf.get(codes[0]) || nodeOf.get(codes[0]) !== nodeOf.get(codes[1])) continue;
+    const [a, b] = key.split(" ").map((v) => v.split(",").map(Number));
+    inner.push([a, b]);
+  }
+  const missing = [...nodeOf.keys()].filter((c) => !drawn.has(c));
+  console.log("Too small to draw, but still in the model:", missing.map((c) => geo.NAMES[c]).join(", ") || "none");
+  return `/* GENERATED by tools/build.js. World shapes: Natural Earth 1:50m, public domain. Miller projection. */
+window.WORLD_MAP = ${JSON.stringify({
+    unit: GRID,
+    land: Object.fromEntries([...land].map(([id, rings]) => [id, rings.join("")])),
+    other: other.join(""),
+    inner: chain(inner).map(relative).map((d) => d.slice(0, -1)).join(""),
+  })};
+`;
+}
+
+function relative(points) {
+  let [x, y] = points[0], d = `M${x} ${y}l`;
+  const steps = points.slice(1).map(([a, b]) => { const s = `${a - x} ${b - y}`; x = a; y = b; return s; });
+  return (d + steps.join(" ")).replace(/ -/g, "-") + "z";
+}
+
+/** Join single border pieces into longer lines, to keep the file small. */
+function chain(pieces) {
+  const ends = new Map(), used = new Set(), lines = [];
+  pieces.forEach((p, i) => p.forEach((q) => { const k = q.join(); ends.set(k, (ends.get(k) || []).concat(i)); }));
+  pieces.forEach((p, i) => {
+    if (used.has(i)) return;
+    used.add(i);
+    const line = p.slice();
+    for (const front of [false, true]) {
+      for (;;) {
+        const tip = front ? line[0] : line.at(-1), k = tip.join();
+        const next = ends.get(k).find((j) => !used.has(j));
+        if (next === undefined) break;
+        used.add(next);
+        const point = pieces[next].find((q) => q.join() !== k);
+        if (front) line.unshift(point); else line.push(point);
+      }
+    }
+    lines.push(line);
+  });
+  return lines;
+}
