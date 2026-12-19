@@ -34,6 +34,8 @@
     country("SAU", "SA", "Saudi Arabia", [45, 23], "bottom"),
     country("ZAF", "ZA", "South Africa", [24, -31], "bottom"),
     country("KOR", "KR", "South Korea", [127.5, 36.5], "bottom"),
+    country("PRK", "KP", "North Korea", [126.5, 40.3], "top"),
+    country("TWN", "TW", "Taiwan", [121, 23.7], "right"),
     country("TUR", "TR", "Turkey", [34, 39], "bottom"),
     country("GBR", "GB", "United Kingdom", [-2.5, 54.5], "left", "BM GG IM JE"),
     country("USA", "US", "United States", [-98, 39.5], "bottom"),
@@ -47,11 +49,11 @@
     region("BALKAN", "Balkans", "Balkans", [21.5, 43.3], "right", "AL BA BG HR GR XK ME MK RO RS SI"),
 
     // ---- Regions: Asia and Oceania ----
-    region("CASIA", "Central Asia and Caucasus", "C. Asia & Caucasus", [68, 46], "top", "AM AZ GE KZ KG TJ TM UZ"),
+    region("CASIA", "Central Asia and Caucasus", "C. Asia & Caucasus", [68, 46], "top", "AM AZ GE KZ KG MN TJ TM UZ"),
     region("MEAST", "Middle East", "Middle East", [50, 32.5], "top", "BH CY IR IQ IL JO KW LB OM PS QA SY AE YE"),
     region("SASIA", "South Asia", "South Asia", [69, 29], "right", "AF BD BT MV NP PK LK"),
     region("SEASIA", "Southeast Asia", "Southeast Asia", [102, 15], "bottom", "BN KH LA MY MM PH SG TH TL VN"),
-    region("EASIA", "Other East Asia", "Other East Asia", [104, 47], "top", "MN KP TW", "HK MO"),
+    region("EASIA", "Other East Asia", "Other East Asia", [114, 22.5], "left", "", "HK MO"),
     region("OCEANIA", "Oceania", "Oceania", [164, -12], "bottom", "FJ KI MH FM NR NZ PW PG WS SB TO TV VU", "AS CC CK CX GU MP NC NF NU PF PN TK WF"),
 
     // ---- Regions: Africa ----
@@ -72,17 +74,18 @@
   const excluded = list("AQ BV GS HM IO TF UM");
 
   const DIFFERENCES = [
-    ["Standalone countries", "The 17 major countries are taken out of their M49 groups."],
+    ["Standalone countries", "The 19 standalone countries are taken out of their M49 groups."],
     ["Western Europe", "Adds Ireland (M49: Northern Europe), because the Nordic and Baltic groups are separate here."],
     ["Nordic Countries, Baltic States", "M49 Northern Europe is split into these two groups, Ireland and the United Kingdom."],
     ["Balkans", "Custom group. Takes Bulgaria and Romania from M49 Eastern Europe, and Albania, Bosnia and Herzegovina, Croatia, Greece, Montenegro, North Macedonia, Serbia and Slovenia from M49 Southern Europe. Adds Kosovo."],
     ["Middle East", "M49 Western Asia without Turkey, Saudi Arabia, Armenia, Azerbaijan and Georgia, plus Iran (M49: Southern Asia). Cyprus stays here because M49 puts it in Western Asia, although it is an EU member."],
-    ["Central Asia and Caucasus", "M49 Central Asia plus Armenia, Azerbaijan and Georgia (M49: Western Asia). Custom choice, to avoid a very small separate node."],
+    ["Central Asia and Caucasus", "M49 Central Asia plus Armenia, Azerbaijan and Georgia (M49: Western Asia) and Mongolia (M49: Eastern Asia). Custom choice, to avoid very small separate nodes."],
     ["Central America", "M49 group without Mexico."],
     ["Caribbean and Guianas", "M49 Caribbean plus Guyana, Suriname and French Guiana (M49: South America)."],
     ["Andean South America, Southern Cone", "M49 South America is split into these two groups, Brazil and the Guianas. Venezuela is in the Andean group."],
     ["Oceania", "All M49 Oceania except Australia."],
-    ["Taiwan", "Not listed separately by M49. Placed in Other East Asia, because trade data usually reports it separately."],
+    ["Taiwan", "Not listed separately by M49. Stands alone here, because trade data usually reports it separately."],
+    ["Other East Asia", "What is left of M49 Eastern Asia after China, Japan, North Korea, South Korea, Taiwan and Mongolia: only Hong Kong and Macao."],
     ["Kosovo", "Not listed separately by M49. Placed in the Balkans."],
     ["Bermuda, Greenland, Saint Pierre and Miquelon", "M49 puts them in Northern America, which has no group here. They go with the country that administers them: United Kingdom, Nordic Countries (Denmark) and France."],
     ["Guernsey, Jersey, Isle of Man", "M49 puts them in Northern Europe. They go with the United Kingdom."],

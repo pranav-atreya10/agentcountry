@@ -13,6 +13,7 @@
  *                 shortages spread in waves.)
  *   3. Sharing.   If supply cannot cover home needs plus export orders, the country
  *                 rations. "Home priority" decides who is cut first.
+ *                 Stocks, if any, then fill a gap at home. They are never exported.
  *   4. Shipping.  Each buyer gets the same fraction of its order from that seller.
  *   5. Switching. Buyers move part of every UNFILLED order to their other suppliers,
  *                 up to each route's capacity. They cannot see that everyone else is
@@ -32,6 +33,8 @@
     repair: 8,            // steps to return to normal in a straight line
     returnRate: 0.3,      // share of the gap back to usual suppliers closed per step
     steps: 50,            // length of the run
+    stockDays: 0,         // usable stocks at the start, in days of normal use
+    stepDays: 30.4,       // length of one step, only used to turn stock days into amounts
     affectedAt: 0.02,     // "affected" = short by at least this share of demand
   };
   const EPS = 1e-9;
@@ -58,7 +61,7 @@
       if (p < -EPS) throw new Error(id + " imports more than it uses and sells");
       return Math.max(0, p);
     });
-    return { ids, index, routes, demand, exportsOf, importsOf, production };
+    return { ids, index, routes, demand, exportsOf, importsOf, production, directShare: network.directShare || 0 };
   }
 
   /** How much of the disruption is active at this step (0 to severity). */
@@ -80,11 +83,17 @@
     if (target === undefined) throw new Error("Unknown country " + s.target);
     for (const key of ["severity", "switching", "homePriority", "returnRate"])
       if (!(s[key] >= 0 && s[key] <= 1)) throw new Error(key + " must be between 0 and 1");
+    for (const key of ["spare", "stockDays", "startStep", "duration", "repair", "affectedAt"])
+      if (!(s[key] >= 0 && s[key] < Infinity)) throw new Error(key + " must be 0 or more");
+    if (!(Number.isInteger(s.steps) && s.steps > 0)) throw new Error("steps must be a whole number above 0");
+    if (!(s.stepDays > 0)) throw new Error("stepDays must be above 0");
 
-    const directBuyers = new Set(routes.filter((r) => r.from === target && r.flow > 0).map((r) => r.to));
+    const directBuyers = new Set(routes.filter((r) => r.from === target && r.flow > net.directShare * demand[r.to]).map((r) => r.to));
     const totalDemand = sum(demand);
     let orders = routes.map((r) => r.flow);
     let arrivals = net.importsOf.slice();     // goods on the way in before step 0
+    const fullStock = demand.map((d) => d * s.stockDays / s.stepDays);
+    let stock = fullStock.slice();
     const everAffected = new Set();
     const frames = [];
     let lostSoFar = 0, worst = 0;
@@ -96,6 +105,7 @@
       const produced = new Array(n).fill(0);
       const unused = new Array(n).fill(0);
       const exportRoom = new Array(n).fill(0);
+      const drawn = new Array(n).fill(0), stored = new Array(n).fill(0);
 
       for (let i = 0; i < n; i++) {
         const working = i === target ? 1 - shock : 1;
@@ -120,7 +130,12 @@
         // Imports are used before anything is produced, so spare output is never wasted.
         const used = home[i] + exported;
         produced[i] = Math.max(0, used - arrivals[i]);
-        unused[i] = Math.max(0, arrivals[i] - used);
+        const left = Math.max(0, arrivals[i] - used);
+        // Stocks: fill the gap at home. Only goods that arrive and are not needed refill them.
+        drawn[i] = Math.min(stock[i], Math.max(0, demand[i] - home[i]));
+        home[i] += drawn[i];
+        stored[i] = Math.min(left, fullStock[i] - stock[i]);
+        unused[i] = left - stored[i];
         exportRoom[i] = Math.max(0, Math.min(canExport - exported, supply - used));
       }
 
@@ -128,15 +143,17 @@
       const shortage = demand.map((d, i) => Math.max(0, d - home[i]));
       const status = shortage.map((x, i) => {
         if (i === target && shock > EPS) return "disrupted";
-        if (x < s.affectedAt * demand[i]) return "normal";
+        if (demand[i] <= EPS || x < s.affectedAt * demand[i]) return "normal";
         return i === target || directBuyers.has(i) ? "direct" : "indirect";
       });
       status.forEach((v, i) => { if (i !== target && v !== "normal") everAffected.add(i); });
       const short = sum(shortage);
       lostSoFar += short;
       worst = Math.max(worst, short);
+      stock = stock.map((x, i) => x - drawn[i] + stored[i]);
       frames.push({
         step, shock, orders: orders.slice(), shipped, arrivals: arrivals.slice(), produced, unused,
+        drawn, stored, stock,
         consumed: home, shortage, status, totalShortage: short, shortageShare: short / totalDemand,
         lostSoFar, worstSoFar: worst,
         affectedNow: status.filter((v, i) => i !== target && v !== "normal").length,

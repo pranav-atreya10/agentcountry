@@ -1,0 +1,14 @@
+{
+  "purpose": "When does supplier switching reduce shortages, and when does it pass them to other places?",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "fixed": { "severity": 0.5, "duration": 6, "repair": 4, "homePriority": 0.5, "returnRate": 0.3, "steps": 30 },
+  "grid": {
+    "year": [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024],
+    "target": ["SAU", "RUS", "USA", "CAN", "MEAST", "WAFR", "CAFR", "NAFR", "BRA", "NORDIC"],
+    "spare": [0, 0.02, 0.05, 0.1],
+    "stockDays": [0, 15, 30, 60],
+    "switching": [0, 0.2, 0.4, 0.6, 0.8]
+  },
+  "output": "experiments/output/main.csv"
+}

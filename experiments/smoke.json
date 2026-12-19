@@ -1,0 +1,6 @@
+{
+  "purpose": "Software check only. Three runs to prove the runner works. Not a result.",
+  "fixed": { "year": 2019, "target": "MEX" },
+  "grid": { "switching": [0, 0.4, 0.8] },
+  "output": "experiments/output/smoke.csv"
+}

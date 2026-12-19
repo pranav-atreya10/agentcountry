@@ -121,7 +121,9 @@ def geography_from_source(path: Path) -> tuple[dict[str, str], dict[str, Any]]:
 
 def reconstructed_attached_geography() -> tuple[dict[str, str], dict[str, Any]]:
     """Recreate the inspected 40-node ZIP mapping without changing stale files."""
-    path = ROOT / "simulation" / "js" / "geography.js"
+    # The live simulator moved to 40 nodes on 2026-12-19. This v1 panel stays tied to the
+    # archived 38-node file, so it can still be rebuilt exactly.
+    path = ROOT / "archive" / "simulator_v2_38_nodes" / "js" / "geography.js"
     actual_hash = sha256(path)
     if actual_hash != WORKSPACE_GEOGRAPHY_SHA256:
         raise ValueError(

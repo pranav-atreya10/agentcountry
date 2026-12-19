@@ -27,10 +27,11 @@ test("the 197 countries are the UN members, two observers, Taiwan and Kosovo", (
   assert.deepStrictEqual(geo.nodes.flatMap((n) => n.countries).sort(), members.concat("VA", "PS", "TW", "XK").sort());
 });
 
-test("the 17 required countries stand alone", () => {
+test("the 19 required countries stand alone", () => {
   const required = { US: "United States", CN: "China", IN: "India", RU: "Russia", AU: "Australia", CA: "Canada", BR: "Brazil", JP: "Japan",
-    KR: "South Korea", ID: "Indonesia", MX: "Mexico", GB: "United Kingdom", DE: "Germany", FR: "France", TR: "Turkey", SA: "Saudi Arabia", ZA: "South Africa" };
-  assert.strictEqual(Object.keys(required).length, 17);
+    KR: "South Korea", ID: "Indonesia", MX: "Mexico", GB: "United Kingdom", DE: "Germany", FR: "France", TR: "Turkey", SA: "Saudi Arabia", ZA: "South Africa",
+    TW: "Taiwan", KP: "North Korea" };
+  assert.strictEqual(Object.keys(required).length, 19);
   for (const [code, name] of Object.entries(required)) {
     const [node] = nodeWith(code);
     assert.strictEqual(node.name, name); assert.strictEqual(node.type, "country"); assert.deepStrictEqual(node.countries, [code]);
@@ -41,6 +42,13 @@ test("Poland, Russia and Germany are in three different nodes", () => {
   const [pl, ru, de] = ["PL", "RU", "DE"].map((c) => nodeWith(c)[0].id);
   assert.strictEqual(new Set([pl, ru, de]).size, 3);
   assert.strictEqual(pl, "EEUR");
+});
+
+test("40 nodes, and the placements decided by the project owner", () => {
+  assert.strictEqual(geo.nodes.length, 40);
+  assert.strictEqual(geo.nodes.filter((n) => n.type === "region").length, 21);
+  for (const [code, id] of Object.entries({ IT: "SEUR", AR: "SCONE", MN: "CASIA", TW: "TWN", KP: "PRK", HK: "EASIA" }))
+    assert.strictEqual(nodeWith(code)[0].id, id, code);
 });
 
 test("groups that should equal an M49 group do", () => {
