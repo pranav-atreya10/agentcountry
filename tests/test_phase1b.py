@@ -19,7 +19,11 @@ def importers(rows):
     return pd.DataFrame(rows, columns=["baci_usd_base", "usd_base", "usd_event"])
 
 
+COMTRADE_TABLES = Path(__file__).resolve().parents[1] / "archive" / "phase1_original" / "validation"
+
+
 class Rules(unittest.TestCase):
+    @unittest.skipUnless(COMTRADE_TABLES.is_dir(), "Comtrade-derived tables are not in the public repository")
     def test_originals_and_locked_rules_unchanged(self):
         run_phase1b.check_nothing_changed()
 
