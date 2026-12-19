@@ -1,0 +1,17 @@
+{
+  "purpose": "Side test for the main experiment: how much does the total amount of spare capacity matter?",
+  "notes": ["PROPOSAL, not approved. 3% is already in main_v4.json."],
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "approved": false,
+  "fixed": { "severity": 0.5, "duration": 6, "repair": 4, "homePriority": 0.5, "returnRate": 0.3, "steps": 30, "sellerRule": "gradual", "targetSpare": 0, "stockDays": 0, "switching": 0.4 },
+  "grid": {
+    "data": ["reported", "corrected"],
+    "year": [2018, 2022],
+    "target": ["SAU", "RUS", "USA", "NORDIC", "MEAST"],
+    "sellerStrength": [3, 10, 30],
+    "spareWhere": ["even", "saudi", "middle_east"],
+    "spareShare": [0.01, 0.05, 0.1]
+  },
+  "output": "experiments/output/spare_amount_v4.csv"
+}

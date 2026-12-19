@@ -1,0 +1,26 @@
+{
+  "purpose": "When does supplier switching reduce shortages, and when does it pass them to other places?",
+  "notes": [
+    "PROPOSAL. It replaces main.json, which must not be run. The values are for the student to accept or change.",
+    "2019 is left out because its results were read during the audit and while building version 4.",
+    "Zero switching is not listed: every run already calculates it as its comparison line.",
+    "Stocks stop at 20 days. In the 2019 audit, 60 days removed nearly all shortage.",
+    "targetGrade in the output says how far the disrupted place's data can be trusted. Report unchecked and poor ones separately.",
+    "Spare capacity totals 3% of world output here. spare_amount_v4.json tests other totals.",
+    "The years are snapshots of one slowly changing network, not independent samples."
+  ],
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "approved": false,
+  "fixed": { "severity": 0.5, "duration": 6, "repair": 4, "homePriority": 0.5, "returnRate": 0.3, "steps": 30, "sellerRule": "gradual", "spareShare": 0.03, "targetSpare": 0 },
+  "grid": {
+    "data": ["reported", "corrected"],
+    "year": [2017, 2018, 2020, 2021, 2022, 2023, 2024],
+    "target": ["SAU", "RUS", "USA", "NORDIC", "MEAST"],
+    "sellerStrength": [3, 10, 30],
+    "spareWhere": ["even", "saudi", "middle_east"],
+    "stockDays": [0, 10, 20],
+    "switching": [0.2, 0.4, 0.8]
+  },
+  "output": "experiments/output/main_v4.csv"
+}

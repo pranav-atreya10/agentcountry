@@ -1,0 +1,21 @@
+rule,target,rise_as_spare_rises,turns_as_switching_rises
+cutoff (version 3),SAU,48.828,6
+cutoff (version 3),RUS,19.296,6
+cutoff (version 3),USA,43.843,4
+cutoff (version 3),NORDIC,0.108,0
+cutoff (version 3),MEAST,143.4338,4
+gradual 3,SAU,0,0
+gradual 3,RUS,0,0
+gradual 3,USA,0.0101,0
+gradual 3,NORDIC,0.0023,0
+gradual 3,MEAST,0,0
+gradual 10,SAU,0,0
+gradual 10,RUS,0,0
+gradual 10,USA,0.016,0
+gradual 10,NORDIC,0.0031,0
+gradual 10,MEAST,0,0
+gradual 30,SAU,0,0
+gradual 30,RUS,0,0
+gradual 30,USA,0.0067,0
+gradual 30,NORDIC,0.003,0
+gradual 30,MEAST,0,1

@@ -58,7 +58,7 @@ def run(demand, flow, cap, target, shock, switching, spare, home_priority, retur
 
 
 def compare(settings):
-    js = """const {simulate}=require('./simulation/js/model.js'),{buildOilNetwork}=require('./simulation/js/oil-network.js');
+    js = """const {simulate}=require('./archive/simulator_v3_baseline/simulation/js/model.js'),{buildOilNetwork}=require('./archive/simulator_v3_baseline/simulation/js/oil-network.js');
     const all=JSON.parse(process.argv[1]);process.stdout.write(JSON.stringify(all.map(({year,...s})=>{const net=buildOilNetwork(year),r=simulate(net,{...net.settings,...s});
     return {s:r.settings,ids:r.net.ids,demand:r.net.demand,routes:r.net.routes,target:r.target,shock:r.frames.map(f=>f.shock),short:r.frames.map(f=>f.shortage)}})))"""
     runs = json.loads(subprocess.run(["node", "-e", js, json.dumps(settings)], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
@@ -74,7 +74,7 @@ def compare(settings):
 
 
 if __name__ == "__main__":
-    ids = json.loads(subprocess.run(["node", "-p", "JSON.stringify(require('./simulation/js/geography.js').nodes.map(n=>n.id))"], cwd=ROOT, capture_output=True, text=True).stdout)
+    ids = json.loads(subprocess.run(["node", "-p", "JSON.stringify(require('./archive/simulator_v3_baseline/simulation/js/geography.js').nodes.map(n=>n.id))"], cwd=ROOT, capture_output=True, text=True).stdout)
     cases = [dict(year=y, target=t, switching=w, stockDays=d, spare=p, severity=v, exportHit=e)
              for y in (2017, 2019, 2022, 2024) for t in ids for w, d, p, v, e in ((0, 0, .03, .5, 0), (.4, 15, .05, .5, 0), (1, 30, 0, 1, 1))]
     n, worst, leak = compare(cases)

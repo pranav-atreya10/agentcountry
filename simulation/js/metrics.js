@@ -12,20 +12,25 @@
     return run.net.ids.map((_, i) => sum(run.frames.map((f) => f.shortage[i])));
   }
 
-  /** run = with switching. still = the same settings with switching 0. */
-  function measure(run, still) {
+  /**
+   * run = with switching. still = the same settings with switching 0.
+   * exclude = places whose data cannot support a conclusion (see data-issues.js). They stay in the network and in
+   * every world total. They can never be named as hardest hit, and the "Checked" measures leave them out.
+   */
+  function measure(run, still, exclude) {
     const s = run.settings, loss = lossByNode(run), base = lossByNode(still), demand = run.net.demand;
     const volume = s.stepDays / 1000;                                // thousand barrels a day x steps -> million barrels
     const others = run.net.ids.map((_, i) => i).filter((i) => i !== run.target);
     const total = sum(loss), active = run.frames.filter((f) => f.shock > 1e-9).length;
     // Share of a node's normal use lost while the disruption lasts. Very small users are left out.
-    const large = others.filter((i) => demand[i] >= 0.001 * run.totalDemand);
+    const left = new Set((exclude || []).map((id) => run.net.index.get(id))), checked = others.filter((i) => !left.has(i));
+    const large = checked.filter((i) => demand[i] >= 0.001 * run.totalDemand);
     const share = (i) => loss[i] / (demand[i] * Math.max(1, active));
     const hardest = large.reduce((best, i) => (best === null || share(i) > share(best) ? i : best), null);
     const end = s.startStep + s.duration + s.repair;
     const calm = run.frames.findIndex((f, t) => t >= end && run.frames.slice(t, t + 3).length === 3 &&
       run.frames.slice(t, t + 3).every((q) => q.shortageShare < 0.005));
-    return {
+    const result = {
       lost: total * volume,
       lostByOthers: sum(others.map((i) => loss[i])) * volume,
       passedOn: sum(others.map((i) => Math.max(0, loss[i] - base[i]))) * volume,
@@ -37,6 +42,15 @@
       hardestShare: hardest === null ? 0 : share(hardest),
       recoverySteps: calm < 0 ? "" : calm - end,
     };
+    if (!exclude) return result;
+    const short = checked.filter((i) => run.frames.some((f) => demand[i] > 1e-9 && f.shortage[i] >= s.affectedAt * demand[i]));
+    return Object.assign(result, {
+      excludedPlaces: exclude.join("+"),
+      lostByExcluded: sum(others.filter((i) => left.has(i)).map((i) => loss[i])) * volume,
+      lostByOthersChecked: sum(checked.map((i) => loss[i])) * volume,
+      passedOnChecked: sum(checked.map((i) => Math.max(0, loss[i] - base[i]))) * volume,
+      placesShortChecked: short.length,
+    });
   }
 
   const api = { lossByNode, measure };

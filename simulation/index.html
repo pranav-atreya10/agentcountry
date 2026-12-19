@@ -33,6 +33,12 @@
     <details>
       <summary>Model assumptions</summary>
       <div id="more-sliders"></div>
+      <div id="v4-choices" hidden>
+        <label class="field" for="seller-rule"><span>How buyers judge a seller</span><select id="seller-rule"></select></label>
+        <label class="field" for="spare-where"><span>Where spare capacity is</span><select id="spare-where"></select></label>
+        <label class="field" for="quantities"><span>Trade quantities</span><select id="quantities"></select></label>
+        <p class="hint">These are different assumptions, not facts. No choice is known to be right.</p>
+      </div>
       <button id="defaults" class="quiet">Restore defaults</button>
     </details>
   </section>
@@ -88,6 +94,8 @@
 <script src="js/map.js"></script>
 <script src="js/data.js"></script>
 <script src="js/oil-data.js"></script>
+<script src="js/oil-data-v4.js"></script>
+<script src="js/data-issues.js"></script>
 <script src="js/oil-network.js"></script>
 <script src="js/model.js"></script>
 <script src="js/metrics.js"></script>

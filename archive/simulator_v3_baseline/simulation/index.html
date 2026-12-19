@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crude-oil cascade simulator (prototype)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Crude-oil cascade simulator</h1>
+  <p id="about"></p>
+</header>
+
+<main>
+  <section class="panel controls" aria-label="Controls">
+    <div class="buttons">
+      <button id="play" class="primary">Start</button>
+      <button id="step">Step</button>
+      <button id="reset">Reset</button>
+    </div>
+
+    <label class="field" for="data"><span>Trade network</span>
+      <select id="data"></select>
+    </label>
+    <label class="field" for="target"><span>Country or region to disrupt</span>
+      <select id="target"></select>
+    </label>
+    <p class="hint">Or click a place on the map to see what it contains, then disrupt it from there.</p>
+
+    <div id="main-sliders"></div>
+
+    <details>
+      <summary>Model assumptions</summary>
+      <div id="more-sliders"></div>
+      <button id="defaults" class="quiet">Restore defaults</button>
+    </details>
+  </section>
+
+  <section class="stage" aria-label="Trade network">
+    <p id="story" aria-live="polite"></p>
+    <div class="views" id="views" role="group" aria-label="Map area"></div>
+    <div class="map" id="map">
+      <svg id="land" aria-hidden="true"></svg>
+      <svg id="network" role="group" aria-label="World map of countries, regions and trade routes"></svg>
+      <aside id="card" hidden aria-live="polite">
+        <button id="card-close" class="close" aria-label="Close details">&times;</button>
+        <h2 id="card-name"></h2>
+        <p id="card-type"></p>
+        <p id="card-state"></p>
+        <div id="card-members"></div>
+        <p id="card-trade"></p>
+        <button id="card-disrupt">Disrupt this place</button>
+      </aside>
+    </div>
+    <ul class="legend">
+      <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="7" class="ring normal"/></svg>Single country</li>
+      <li><svg viewBox="0 0 22 22"><rect x="4" y="4" width="14" height="14" rx="3" class="ring normal"/></svg>Region (group of countries)</li>
+      <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="7" class="ring disrupted"/><path d="M8.5 8.5l5 5M13.5 8.5l-5 5" class="cross"/></svg>Disrupted</li>
+      <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="7" class="ring direct"/></svg>Short, buys from it directly</li>
+      <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="7" class="ring indirect"/></svg>Short, does not buy from it</li>
+      <li><svg viewBox="0 0 30 22" class="wide"><path d="M2 11h26" class="ghost" stroke-width="7"/><path d="M2 11h26" class="flow less" stroke-width="2.5"/></svg>Less than normal flow</li>
+      <li><svg viewBox="0 0 30 22" class="wide"><path d="M2 11h26" class="flow extra" stroke-width="3.5"/></svg>More than normal flow</li>
+    </ul>
+    <div class="timeline">
+      <div class="timeline-head"><h2>Demand not met, whole network</h2><span id="tip"></span></div>
+      <svg id="chart" viewBox="0 0 900 120" role="img" aria-label="Share of total demand not met at each step"></svg>
+      <input id="scrub" type="range" min="0" step="1" value="0" aria-label="Step">
+    </div>
+  </section>
+
+  <section class="panel results" aria-label="Results">
+    <div class="stat big"><span>Total supply lost</span><b id="lost"></b><small id="lost-note"></small></div>
+    <div class="stat"><span>Countries and regions affected now</span><b id="affected"></b><small id="affected-note"></small></div>
+    <div class="stat" id="passed-box"><span>Passed on by switching, whole run</span><b id="passed"></b><small id="passed-note"></small></div>
+    <div class="stat"><span>Recovery progress</span><b id="recovery"></b>
+      <div class="bar"><i id="recovery-bar"></i></div><small id="recovery-note"></small></div>
+    <table>
+      <caption>Share of demand met</caption>
+      <thead><tr><th>Place</th><th>State</th><th>Met</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+
+<!-- Plain scripts, so the page works by double-clicking it. Order matters. -->
+<script src="js/geography.js"></script>
+<script src="js/map.js"></script>
+<script src="js/data.js"></script>
+<script src="js/oil-data.js"></script>
+<script src="js/oil-network.js"></script>
+<script src="js/model.js"></script>
+<script src="js/metrics.js"></script>
+<script src="js/view.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

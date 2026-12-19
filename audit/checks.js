@@ -1,7 +1,7 @@
 /* Structural checks. Run: node audit/checks.js */
 const { real, both, buildOilNetwork, lossByNode } = require("./lab.js");
-const { runOne, combinations } = require("../simulation/tools/experiment.js");
-const plan = require("../experiments/main.json");
+const { runOne, combinations } = require("../archive/simulator_v3_baseline/simulation/tools/experiment.js");
+const plan = require("../archive/simulator_v3_baseline/experiments/main.json");
 const YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], sum = (v) => v.reduce((a, b) => a + b, 0), r1 = (x) => Math.round(x * 10) / 10;
 
 // 1. Does the order of places or routes matter?

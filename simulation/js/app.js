@@ -8,12 +8,14 @@
   const model = window.CascadeModel, oil = window.OilNetwork;
   const $ = (id) => document.getElementById(id);
   const asked = new URLSearchParams(location.search).get("data");
+  // ?quantities=corrected picks one of the version 4 data files. Without it the page shows the version 3 baseline.
+  const quantities = new URLSearchParams(location.search).get("quantities"), askedVersion = oil.DATA_VERSIONS.includes(quantities) ? quantities : "baseline";
   const chosen = asked === "synthetic" || oil.YEARS.includes(Number(asked)) ? asked : "2019";
-  const network = chosen === "synthetic" ? window.SYNTHETIC_NETWORK : oil.buildOilNetwork(Number(chosen));
+  const network = chosen === "synthetic" ? window.SYNTHETIC_NETWORK : oil.buildOilNetwork(Number(chosen), { data: askedVersion });
   for (const year of oil.YEARS) $("data").append(new Option("Crude oil, " + year, year));
   $("data").append(new Option("Synthetic (invented)", "synthetic"));
   $("data").value = chosen;
-  $("data").addEventListener("change", (e) => { location.search = "?data=" + e.target.value; });
+  $("data").addEventListener("change", (e) => { location.search = "?data=" + e.target.value + (askedVersion === "baseline" ? "" : "&quantities=" + askedVersion); });
   const about = (strong, text) => { const b = document.createElement("strong"); b.textContent = strong; $("about").append(b, " " + text); };
   if (network.real) about("Real trade, assumed behavior.", `Trade and production are ${network.year} data. How countries react is assumed. Not a forecast.`);
   else about("Synthetic data.", "Real places, invented trade. Every node has identical numbers. Not a forecast.");
@@ -34,6 +36,21 @@
   ];
   const settings = Object.assign({}, model.DEFAULTS, network.settings, { speed: 1.5 });
   const original = Object.assign({}, settings);
+  // Version 4 choices. The page opens on the version 3 baseline until the revised model is approved.
+  const RULES = [["cutoff", "Version 3 cutoff (jumps, see audit)"], ["gradual 3", "Gradual, weak (3)"], ["gradual 10", "Gradual, medium (10)"], ["gradual 30", "Gradual, strong (30)"]];
+  const PLACES = [["slider", "Version 3: same share everywhere"], ["even", "Even, by output"], ["saudi", "Mostly Saudi Arabia (70%)"], ["middle_east", "Across the Middle East"]];
+  const QUANTITIES = [["baseline", "Version 3 baseline"], ["reported", "As reported"], ["corrected", "Corrected by price"], ["low_only", "Only low prices corrected"]];
+  for (const [id, options] of [["seller-rule", RULES], ["spare-where", PLACES], ["quantities", QUANTITIES]]) for (const [value, text] of options) $(id).append(new Option(text, value));
+  $("quantities").value = askedVersion;
+  $("v4-choices").hidden = !network.real;
+  $("seller-rule").addEventListener("change", () => rerun());
+  $("spare-where").addEventListener("change", () => rerun());
+  $("quantities").addEventListener("change", (e) => { location.search = "?data=" + chosen + "&quantities=" + e.target.value; });
+  function withChoices(s) {
+    const [rule, strength] = $("seller-rule").value.split(" "), where = $("spare-where").value;
+    const out = Object.assign({}, s, { sellerRule: rule }, strength ? { sellerStrength: Number(strength) } : {});
+    return !network.real || where === "slider" ? out : Object.assign(out, { spare: 0, spareAt: oil.placeSpare(network, where, s.spare), targetSpare: 0 });
+  }
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let run, position = 0, playing = false, reported = -1, before = null, clock = 0;
 
@@ -68,11 +85,11 @@
 
   /** New settings: calculate a new run and go back to step 0. */
   function rerun() {
-    const { speed, ...modelSettings } = settings;
+    const { speed, ...own } = settings, modelSettings = withChoices(own);
     run = model.simulate(network, modelSettings);
     $("scrub").max = run.frames.length - 1;
     const still = model.simulate(network, Object.assign({}, modelSettings, { switching: 0 }));
-    view.load(run, window.CascadeMetrics.measure(run, still));
+    view.load(run, window.CascadeMetrics.measure(run, still, network.excluded));
     showSettings();
     reported = -1;
     go(0);
@@ -98,7 +115,7 @@
   });
   $("step").addEventListener("click", () => { go(Math.floor(position) + 1); setPlaying(false); });
   $("reset").addEventListener("click", () => { go(0); setPlaying(false); });
-  $("defaults").addEventListener("click", () => { Object.assign(settings, original, { target: settings.target }); rerun(); });
+  $("defaults").addEventListener("click", () => { Object.assign(settings, original, { target: settings.target }); $("seller-rule").value = "cutoff"; $("spare-where").value = "slider"; rerun(); });
   $("scrub").addEventListener("input", (e) => { go(Number(e.target.value)); setPlaying(false); });
 
   function tick(now) {

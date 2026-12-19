@@ -20,6 +20,12 @@
  *                 doing the same, so a healthy supplier can be swamped. Its usual
  *                 customers then go short too: that is the secondary shortage.
  *   6. Returning. When a usual supplier has room again, buyers drift back to it.
+ *
+ * VERSION 4 adds three optional settings. Left at their defaults, results equal version 3 exactly.
+ *   sellerRule   "cutoff" (version 3): a seller that misses any part of an order counts as full.
+ *                "gradual": room on a route = (capacity - order) x (share delivered) ^ sellerStrength.
+ *   spareAt      spare output for each place, in the network's unit. Raises output AND export limits by that amount.
+ *   targetSpare  1 = the disrupted place can use its own spare output. 0 = not while it is disrupted.
  */
 (function (root) {
   const DEFAULTS = {
@@ -37,6 +43,10 @@
     stockDays: 0,         // usable stocks at the start, in days of normal use
     shockPath: null,      // optional: the share lost at every step, used instead of the five shock settings
     stepDays: 30.4,       // length of one step, only used to turn stock days into amounts
+    sellerRule: "cutoff", // "cutoff" or "gradual". See the top of this file
+    sellerStrength: 10,   // used by "gradual" only. Higher = buyers avoid an unreliable seller more strongly
+    spareAt: null,        // optional: { SAU: 1000, ... }, added to "spare"
+    targetSpare: 1,       // 1 or 0
     affectedAt: 0.02,     // "affected" = short by at least this share of demand
   };
   const EPS = 1e-9;
@@ -78,6 +88,7 @@
 
   /** Run the whole simulation. Returns one frame per step. */
   function simulate(network, userSettings) {
+    for (const key of Object.keys(userSettings || {})) if (!(key in DEFAULTS)) throw new Error("Unknown setting " + key);
     const s = Object.assign({}, DEFAULTS, userSettings);
     const net = prepare(network);
     const { routes, demand } = net;
@@ -90,6 +101,11 @@
       if (!(s[key] >= 0 && s[key] < Infinity)) throw new Error(key + " must be 0 or more");
     if (!(Number.isInteger(s.steps) && s.steps > 0)) throw new Error("steps must be a whole number above 0");
     if (s.shockPath && !s.shockPath.every((x) => x >= 0 && x <= 1)) throw new Error("shockPath values must be between 0 and 1");
+    if (s.sellerRule !== "cutoff" && s.sellerRule !== "gradual") throw new Error("sellerRule must be cutoff or gradual");
+    if (!(s.sellerStrength > 0 && s.sellerStrength < Infinity)) throw new Error("sellerStrength must be above 0");
+    if (s.targetSpare !== 0 && s.targetSpare !== 1) throw new Error("targetSpare must be 0 or 1");
+    for (const [id, x] of Object.entries(s.spareAt || {})) if (!net.index.has(id) || !(x >= 0 && x < Infinity)) throw new Error("Bad spareAt for " + id);
+    const extra = net.ids.map((id) => (s.spareAt && s.spareAt[id]) || 0);
     if (!(s.stepDays > 0)) throw new Error("stepDays must be above 0");
 
     const directBuyers = new Set(routes.filter((r) => r.from === target && r.flow > net.directShare * demand[r.to]).map((r) => r.to));
@@ -114,8 +130,9 @@
       for (let i = 0; i < n; i++) {
         const working = i === target ? 1 - shock : 1;
         // 1. Output
-        const canProduce = net.production[i] * (1 + s.spare) * working;
-        const canExport = net.exportsOf[i] * (1 + s.spare) * (1 - s.exportHit * (1 - working));
+        const usable = i === target && shock > EPS ? s.targetSpare : 1;
+        const canProduce = (net.production[i] * (1 + s.spare * usable) + extra[i] * usable) * working;
+        const canExport = (net.exportsOf[i] * (1 + s.spare * usable) + extra[i] * usable) * (1 - s.exportHit * (1 - working));
         // 2. Supply on hand
         const supply = canProduce + arrivals[i];
         // 3. Sharing
@@ -182,9 +199,11 @@
       const mine = [];
       routes.forEach((r, k) => { if (r.to === buyer) mine.push(k); });
 
-      // 5. Switching: move part of each unfilled order to sellers that did deliver in full.
+      // 5. Switching: move part of each unfilled order to sellers with room. How room is judged depends on sellerRule.
       const unfilled = mine.map((k) => orders[k] - shipped[k]);
-      const room = mine.map((k, a) => (unfilled[a] > 1e-6 * (orders[k] + 1) ? 0 : routes[k].capacity - orders[k]));
+      const room = s.sellerRule === "gradual"
+        ? mine.map((k) => (routes[k].capacity - orders[k]) * Math.pow(orders[k] > EPS ? Math.min(1, shipped[k] / orders[k]) : 1, s.sellerStrength))
+        : mine.map((k, a) => (unfilled[a] > 1e-6 * (orders[k] + 1) ? 0 : routes[k].capacity - orders[k]));
       const wantMove = unfilled.map((u) => u * s.switching);
       const totalMove = Math.min(sum(wantMove), sum(room));
       if (totalMove > EPS) {

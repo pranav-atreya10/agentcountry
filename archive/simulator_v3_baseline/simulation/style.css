@@ -1,0 +1,134 @@
+:root {
+  color-scheme: dark;
+  --page: #0b0f14; --panel: #10151c; --line: #222b36; --line-strong: #36424f;
+  --ink: #e9eef4; --muted: #98a5b3;
+  --normal: #7f8fa1; --disrupted: #dc3c3d; --direct: #d28e05; --indirect: #9887ef;
+  --extra: #4aa3f5; --flow: #a9b8c7;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; align-items: baseline; gap: 8px 20px; flex-wrap: wrap;
+  padding: 12px 20px; border-bottom: 1px solid var(--line); }
+h1 { font-size: 17px; font-weight: 650; margin: 0; }
+header p { margin: 0; color: var(--muted); }
+header strong { color: var(--ink); }
+main { display: grid; grid-template-columns: 236px minmax(0, 1fr) 280px; height: calc(100vh - 50px); min-height: 600px; }
+.panel { background: var(--panel); padding: 16px 18px; overflow-y: auto; }
+.controls { border-right: 1px solid var(--line); }
+.results { border-left: 1px solid var(--line); }
+
+.buttons { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 6px; margin-bottom: 20px; }
+.buttons button { padding: 8px 4px; }
+button, select { font: inherit; color: var(--ink); background: #1a222c; border: 1px solid var(--line-strong);
+  border-radius: 6px; padding: 8px 10px; }
+button { cursor: pointer; }
+button:hover, select:hover { border-color: #5a6978; }
+button.primary { background: #e9eef4; border-color: #e9eef4; color: #0b0f14; font-weight: 650; }
+button.primary:hover { background: #fff; }
+button.quiet { width: 100%; margin-top: 4px; }
+:focus-visible { outline: 2px solid var(--extra); outline-offset: 2px; }
+select { width: 100%; margin-top: 6px; }
+.field { display: block; margin-bottom: 16px; }
+.field .top { display: flex; justify-content: space-between; }
+.field output { font-variant-numeric: tabular-nums; font-weight: 600; }
+.field input { width: 100%; margin: 8px 0 2px; accent-color: #dfe6ee; }
+.field small, .hint { color: var(--muted); font-size: 12.5px; display: block; }
+.hint { margin: -10px 0 20px; }
+details { border-top: 1px solid var(--line); padding-top: 14px; }
+summary { cursor: pointer; margin-bottom: 14px; }
+
+.stage { display: flex; flex-direction: column; padding: 14px 18px 16px; min-width: 0; }
+#story { margin: 0; min-height: 42px; max-width: 78ch; font-size: 15px; }
+.views { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+.views button { padding: 4px 10px; font-size: 12.5px; background: none; border-color: var(--line); color: var(--muted); }
+.views button[aria-pressed="true"] { background: #1f2934; border-color: var(--line-strong); color: var(--ink); }
+.map { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; }
+.map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#land { will-change: transform; }
+#land path { stroke: none; }
+/* Single countries are a lighter land color than regions */
+#land .place { cursor: pointer; stroke: var(--page); stroke-width: .9; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+#land .place.country { fill: #2b3846; } #land .place.region { fill: #1b2530; }
+#land .place:hover { fill: #35485a; } #land .place.focus { fill: #3d566d; }
+#land .inner { fill: none; stroke: #2e3b49; stroke-width: .6; vector-effect: non-scaling-stroke; pointer-events: none; }
+#land .other { fill: #151c24; }
+#network { pointer-events: none; }
+.ghost { stroke: #46525f; fill: none; stroke-linecap: round; }
+.unused { stroke: #8496a8; stroke-width: 1; stroke-dasharray: 3 5; fill: none; }
+.flow { stroke: var(--flow); opacity: .2; fill: none; }
+.flow.near { opacity: .75; }
+.flow.less { stroke: #e4ebf2; opacity: .85; }
+.flow.extra { stroke: var(--extra); opacity: .9; }
+.dots { stroke: #f4f8fc; fill: none; stroke-linecap: round; }
+.away { opacity: .12; }
+.node { cursor: pointer; outline: none; pointer-events: all; }
+.node .body { fill: var(--panel); stroke: none; }
+.node .track { fill: none; stroke: #3a4653; }
+.node.down .body { fill: #43171a; } .node.down .track { stroke: #7d2a2d; }
+.ring { fill: none; stroke-width: 3; }
+.ring.normal { stroke: var(--normal); } .ring.disrupted { stroke: var(--disrupted); }
+.ring.direct { stroke: var(--direct); } .ring.indirect { stroke: var(--indirect); }
+.node .pick { fill: none; stroke: transparent; stroke-width: 1.5; }
+.node.target .pick { stroke: var(--ink); stroke-dasharray: 3 3; }
+.node:hover .pick, .node:focus-visible .pick, .node.focus .pick { stroke: var(--ink); stroke-dasharray: none; }
+.node text { fill: var(--ink); font-variant-numeric: tabular-nums; }
+.node .value { text-anchor: middle; font-size: 10.5px; font-weight: 650; }
+.node .name { font-size: 12.5px; font-weight: 650; paint-order: stroke; stroke: #0b0f14; stroke-width: 3.5px; stroke-linejoin: round; }
+.node.region .name { font-weight: 450; fill: #c3ced9; }
+#card { position: absolute; top: 8px; width: 252px; max-height: calc(100% - 16px); overflow-y: auto; padding: 14px 16px 16px;
+  background: #10151cf2; border: 1px solid var(--line-strong); border-radius: 8px; font-size: 13px; }
+#card.left { left: 0; } #card.right { right: 0; }
+#card h2 { font-size: 15px; padding-right: 24px; } #card p { margin: 4px 0 10px; color: var(--muted); }
+#card #card-state { color: var(--ink); }
+#card h3 { font-size: 12.5px; font-weight: 600; margin: 10px 0 2px; } #card-members p { margin: 0; }
+#card button { width: 100%; } #card .close { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; border: 0; background: none; font-size: 18px; }
+.cross { stroke: #ff8a8a; stroke-width: 2.5; stroke-linecap: round; fill: none; }
+
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 4px 0 12px; padding: 0;
+  color: var(--muted); font-size: 12.5px; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend svg { width: 20px; height: 20px; } .legend svg.wide { width: 28px; }
+.timeline { border-top: 1px solid var(--line); padding-top: 10px; }
+.timeline-head { display: flex; justify-content: space-between; gap: 12px; }
+h2 { font-size: 13px; font-weight: 600; margin: 0; }
+#tip { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+#chart { width: 100%; display: block; }
+#chart text { fill: var(--muted); font-size: 11px; }
+#chart .grid { stroke: var(--line); } #chart .active { fill: #dc3c3d; opacity: .1; }
+#chart .area { fill: #a9b8c7; opacity: .12; } #chart .series { stroke: #dfe6ee; stroke-width: 2; fill: none; stroke-linejoin: round; }
+#chart .head { stroke: var(--ink); } #chart .dot { fill: var(--ink); stroke: var(--page); stroke-width: 2; }
+#scrub { width: 100%; margin: 4px 0 0; accent-color: #dfe6ee; }
+
+.stat { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.stat span, .stat small { display: block; color: var(--muted); font-size: 12.5px; }
+.stat b { display: block; font-size: 24px; font-weight: 650; line-height: 1.3; }
+.stat.big b { font-size: 26px; }
+.bar { height: 6px; border-radius: 3px; background: #232d38; margin: 6px 0; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: #dfe6ee; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+caption { text-align: left; font-weight: 600; margin-bottom: 8px; }
+th { text-align: left; color: var(--muted); font-weight: 500; padding: 0 0 6px; }
+td:not(:first-child), th:not(:first-child) { white-space: nowrap; }
+td { vertical-align: top; }
+td:first-child { width: 48%; }
+td { padding: 4px 8px 4px 0; border-top: 1px solid var(--line); }
+td:last-child, th:last-child { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+td i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; background: var(--normal); }
+td i.disrupted { background: var(--disrupted); } td i.direct { background: var(--direct); } td i.indirect { background: var(--indirect); }
+
+@media (max-width: 1080px) {
+  main { grid-template-columns: 240px minmax(0, 1fr); height: auto; }
+  /* Small screens: the map keeps a readable size and scrolls sideways. The card sits under it. */
+  .map { flex: none; overflow: auto hidden; }
+  .map > svg { position: relative; inset: auto; display: block; width: max(100%, 880px); height: auto; aspect-ratio: 1000 / 486; }
+  .map > #network { position: absolute; top: 0; left: 0; }
+  #card, #card.left, #card.right { position: sticky; left: 0; right: auto; width: 100%; max-height: none; margin-top: 8px; }
+  .results { grid-column: 1 / -1; border: 0; border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 24px; }
+  .results table { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  main, .results { grid-template-columns: minmax(0, 1fr); }
+  .controls { border-right: 0; border-bottom: 1px solid var(--line); }
+}

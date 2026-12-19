@@ -61,11 +61,13 @@ def benchmark(sc: dict) -> dict:
         for i in range(n):
             working = 1 - sc["shock"][t] if i == sc["target"] else 1
             upper[var(t, "c", i)] = demand[i]
-            upper[var(t, "p", i)] = sc["production"][i] * (1 + s["spare"]) * working
+            usable = s.get("targetSpare", 1) if i == sc["target"] and sc["shock"][t] > 1e-9 else 1
+            extra = (s.get("spareAt") or {}).get(sc["ids"][i], 0) * usable
+            upper[var(t, "p", i)] = (sc["production"][i] * (1 + s["spare"] * usable) + extra) * working
             upper[var(t, "I", i)] = stock0[i]
             shipped = [(var(t, "x", k), 1.0) for k in out_of[i]]
             arriving = [(var(t - 1, "x", k), 1.0) for k in into[i]] if t else []
-            at_most(shipped, sc["exportsOf"][i] * (1 + s["spare"]) * (1 - s["exportHit"] * (1 - working)))
+            at_most(shipped, (sc["exportsOf"][i] * (1 + s["spare"] * usable) + extra) * (1 - s["exportHit"] * (1 - working)))
             # produced + arrived + stock before = used + shipped + stock after + wasted
             before = [(var(t - 1, "I", i), 1.0)] if t else []
             known = 0.0 if t else sc["importsOf"][i] + stock0[i]

@@ -1,0 +1,206 @@
+change,setting,target,lost,lost_baseline,passed_on,passed_on_baseline,passed_on_checked,passed_on_excluded_places,hardest_hit,hardest_hit_baseline,hardest_hit_baseline_excluded,half_of_differences_by_place
+check,Version 4 code, version 3 settings,SAU,736.6622,736.6622,87.4733,87.4733,85.5476,1.9257,DEU,DEU,false,0
+check,Version 4 code, version 3 settings,RUS,871.9439,871.9439,70.9898,70.9898,63.3078,7.682,BALTIC,BALTIC,false,0
+check,Version 4 code, version 3 settings,USA,1029.1812,1029.1812,16.6178,16.6178,16.5369,0.081,DEU,TWN,true,0
+check,Version 4 code, version 3 settings,NORDIC,42.4238,42.4238,0.1705,0.1705,0.0577,0.1128,DEU,DEU,false,0
+check,Version 4 code, version 3 settings,MEAST,1510.6922,1510.6922,81.2698,81.2698,80.5678,0.702,JPN,JPN,false,0
+D1,Gradual rule, strength 3,SAU,751.1356,736.6622,60.3391,87.4733,59.3667,0.9724,JPN,DEU,false,80.1625
+D1,Gradual rule, strength 3,RUS,887.6223,871.9439,145.8924,70.9898,133.0547,12.8378,BALTIC,BALTIC,false,98.053
+D1,Gradual rule, strength 3,USA,1047.4389,1029.1812,45.9201,16.6178,45.3807,0.5394,DEU,TWN,true,43.9739
+D1,Gradual rule, strength 3,NORDIC,46.0434,42.4238,0.5527,0.1705,0.1754,0.3773,DEU,DEU,false,1.8098
+D1,Gradual rule, strength 3,MEAST,1541.616,1510.6922,208.475,81.2698,206.4806,1.9945,JPN,JPN,false,154.1554
+D1,Gradual rule, strength 10,SAU,749.9834,736.6622,70.9807,87.4733,70.0035,0.9772,JPN,DEU,false,81.6355
+D1,Gradual rule, strength 10,RUS,879.0508,871.9439,154.4099,70.9898,140.69,13.7199,BALTIC,BALTIC,false,114.1353
+D1,Gradual rule, strength 10,USA,1049.2409,1029.1812,51.8167,16.6178,51.281,0.5357,DEU,TWN,true,48.3262
+D1,Gradual rule, strength 10,NORDIC,44.41,42.4238,0.6334,0.1705,0.2087,0.4246,DEU,DEU,false,0.9931
+D1,Gradual rule, strength 10,MEAST,1521.4176,1510.6922,236.9413,81.2698,235.0433,1.898,JPN,JPN,false,190.2739
+D1,Gradual rule, strength 30,SAU,735.5374,736.6622,73.4365,87.4733,72.5452,0.8912,JPN,DEU,false,77.4035
+D1,Gradual rule, strength 30,RUS,862.8219,871.9439,142.8314,70.9898,129.4055,13.4259,BALTIC,BALTIC,false,108.588
+D1,Gradual rule, strength 30,USA,1046.7649,1029.1812,51.8737,16.6178,51.4019,0.4718,DEU,TWN,true,46.9565
+D1,Gradual rule, strength 30,NORDIC,44.1344,42.4238,0.6112,0.1705,0.2102,0.401,DEU,DEU,false,0.8558
+D1,Gradual rule, strength 30,MEAST,1498.4574,1510.6922,216.9623,81.2698,214.7786,2.1836,JPN,JPN,false,163.609
+D2,No spare output for the disrupted place,SAU,773.9825,736.6622,91.6037,87.4733,89.59,2.0137,DEU,DEU,false,18.6602
+D2,No spare output for the disrupted place,RUS,918.0151,871.9439,76.6506,70.9898,68.3234,8.3272,BALTIC,BALTIC,false,23.0356
+D2,No spare output for the disrupted place,USA,1084.4908,1029.1812,16.9914,16.6178,16.9054,0.0861,DEU,TWN,true,27.6548
+D2,No spare output for the disrupted place,NORDIC,44.2724,42.4238,0.2033,0.1705,0.0761,0.1272,DEU,DEU,false,0.9243
+D2,No spare output for the disrupted place,MEAST,1587.7044,1510.6922,86.4581,81.2698,85.7101,0.748,JPN,JPN,false,38.5061
+D2,Spare: even,SAU,674.7028,736.6622,79.3707,87.4733,78.5962,0.7745,JPN,DEU,false,81.5161
+D2,Spare: even,RUS,791.5015,871.9439,58.3719,70.9898,52.2134,6.1584,BALTIC,BALTIC,false,64.9102
+D2,Spare: even,USA,991.7319,1029.1812,2.5333,16.6178,2.4069,0.1264,DEU,TWN,true,38.1528
+D2,Spare: even,NORDIC,42.5841,42.4238,0.0015,0.1705,0,0.0015,DEU,DEU,false,0.8045
+D2,Spare: even,MEAST,1482.9107,1510.6922,135.8542,81.2698,132.8445,3.0097,JPN,JPN,false,93.8406
+D2,Spare: even, disrupted place may use its own,SAU,635.6938,736.6622,72.1615,87.4733,71.4353,0.7262,JPN,DEU,false,93.2323
+D2,Spare: even, disrupted place may use its own,RUS,749.0025,871.9439,47.8098,70.9898,43.3751,4.4347,BALTIC,BALTIC,false,85.5424
+D2,Spare: even, disrupted place may use its own,USA,937.9793,1029.1812,2.4229,16.6178,2.2995,0.1234,DEU,TWN,true,47.7944
+D2,Spare: even, disrupted place may use its own,NORDIC,41.1561,42.4238,0.0055,0.1705,0,0.0055,DEU,DEU,false,0.6339
+D2,Spare: even, disrupted place may use its own,MEAST,1410.2069,1510.6922,127.0143,81.2698,124.1141,2.9002,JPN,JPN,false,120.4198
+D2,Spare: saudi,SAU,1033.9838,736.6622,70.0645,87.4733,69.1669,0.8976,ZAF,DEU,false,179.121
+D2,Spare: saudi,RUS,796.5404,871.9439,16.9187,70.9898,12.7658,4.1528,BALTIC,BALTIC,false,56.5574
+D2,Spare: saudi,USA,1041.5763,1029.1812,0.3581,16.6178,0.2604,0.0977,CAMER,TWN,true,43.9392
+D2,Spare: saudi,NORDIC,70.6208,42.4238,0.1882,0.1705,0.1882,0,DEU,DEU,false,14.0985
+D2,Spare: saudi,MEAST,1574.8772,1510.6922,81.617,81.2698,80.6645,0.9525,JPN,JPN,false,84.8598
+D2,Spare: saudi, disrupted place may use its own,SAU,753.7502,736.6622,23.8464,87.4733,23.4377,0.4087,JPN,DEU,false,97.1071
+D2,Spare: saudi, disrupted place may use its own,RUS,796.5404,871.9439,16.9187,70.9898,12.7658,4.1528,BALTIC,BALTIC,false,56.5574
+D2,Spare: saudi, disrupted place may use its own,USA,1041.5763,1029.1812,0.3581,16.6178,0.2604,0.0977,CAMER,TWN,true,43.9392
+D2,Spare: saudi, disrupted place may use its own,NORDIC,70.6208,42.4238,0.1882,0.1705,0.1882,0,DEU,DEU,false,14.0985
+D2,Spare: saudi, disrupted place may use its own,MEAST,1472.5508,1510.6922,78.1106,81.2698,77.1998,0.9108,JPN,JPN,false,88.2557
+D2,Spare: middle_east,SAU,845.9609,736.6622,20.2562,87.4733,19.6945,0.5617,JPN,DEU,false,109.7281
+D2,Spare: middle_east,RUS,778.905,871.9439,10.133,70.9898,7.6463,2.4867,BALTIC,BALTIC,false,66.3694
+D2,Spare: middle_east,USA,1033.6941,1029.1812,0.1166,16.6178,0.0188,0.0978,CAMER,TWN,true,43.9073
+D2,Spare: middle_east,NORDIC,70.6208,42.4238,0.1882,0.1705,0.1882,0,DEU,DEU,false,14.0985
+D2,Spare: middle_east,MEAST,1773.8376,1510.6922,140.2219,81.2698,138.654,1.5679,JPN,JPN,false,148.3786
+D2,Spare: middle_east, disrupted place may use its own,SAU,701.4059,736.6622,14.1684,87.4733,13.7069,0.4615,JPN,DEU,false,72.2393
+D2,Spare: middle_east, disrupted place may use its own,RUS,778.905,871.9439,10.133,70.9898,7.6463,2.4867,BALTIC,BALTIC,false,66.3694
+D2,Spare: middle_east, disrupted place may use its own,USA,1033.6941,1029.1812,0.1166,16.6178,0.0188,0.0978,CAMER,TWN,true,43.9073
+D2,Spare: middle_east, disrupted place may use its own,NORDIC,70.6208,42.4238,0.1882,0.1705,0.1882,0,DEU,DEU,false,14.0985
+D2,Spare: middle_east, disrupted place may use its own,MEAST,1490.8369,1510.6922,89.0245,81.2698,88.2147,0.8098,JPN,JPN,false,93.2415
+D4,Quantities: as reported,SAU,738.0512,736.6622,91.4388,87.4733,89.5551,1.8837,JPN,DEU,false,20.7182
+D4,Quantities: as reported,RUS,878.1475,871.9439,73.0578,70.9898,65.9732,7.0846,BALTIC,BALTIC,false,8.261
+D4,Quantities: as reported,USA,1035.3021,1029.1812,19.6694,16.6178,19.5734,0.096,DEU,TWN,true,3.8377
+D4,Quantities: as reported,NORDIC,42.3186,42.4238,0.1333,0.1705,0.0414,0.0919,DEU,DEU,false,0.2761
+D4,Quantities: as reported,MEAST,1514.0717,1510.6922,80.6434,81.2698,79.9406,0.7029,JPN,JPN,false,40.8108
+D4,Quantities: corrected (new file),SAU,736.6622,736.6622,87.4733,87.4733,85.5476,1.9257,DEU,DEU,false,0
+D4,Quantities: corrected (new file),RUS,871.9439,871.9439,70.9898,70.9898,63.3078,7.682,BALTIC,BALTIC,false,0
+D4,Quantities: corrected (new file),USA,1029.1812,1029.1812,16.6178,16.6178,16.5369,0.081,DEU,TWN,true,0
+D4,Quantities: corrected (new file),NORDIC,42.4238,42.4238,0.1705,0.1705,0.0577,0.1128,DEU,DEU,false,0
+D4,Quantities: corrected (new file),MEAST,1510.6922,1510.6922,81.2698,81.2698,80.5678,0.702,JPN,JPN,false,0
+D4,Quantities: only low prices corrected,SAU,738.5014,736.6622,91.8064,87.4733,89.9159,1.8905,DEU,DEU,false,20.6129
+D4,Quantities: only low prices corrected,RUS,878.2608,871.9439,73.6664,70.9898,66.5297,7.1367,BALTIC,BALTIC,false,8.5118
+D4,Quantities: only low prices corrected,USA,1035.73,1029.1812,19.9169,16.6178,19.8219,0.095,DEU,TWN,true,4.1012
+D4,Quantities: only low prices corrected,NORDIC,42.8956,42.4238,0.1877,0.1705,0.067,0.1207,DEU,DEU,false,0.2359
+D4,Quantities: only low prices corrected,MEAST,1514.6168,1510.6922,80.8903,81.2698,80.1681,0.7222,JPN,JPN,false,41.0597
+all,strength 3, even, reported,SAU,699.2698,736.6622,65.1283,87.4733,64.4527,0.6756,JPN,DEU,false,68.6064
+all,strength 3, even, reported,RUS,827.9288,871.9439,100.4302,70.9898,91.78,8.6502,BALTIC,BALTIC,false,71.5627
+all,strength 3, even, reported,USA,1007.5408,1029.1812,3.6609,16.6178,3.4325,0.2284,DEU,TWN,true,30.6089
+all,strength 3, even, reported,NORDIC,45.2882,42.4238,0.0246,0.1705,0,0.0246,DEU,DEU,false,1.8211
+all,strength 3, even, reported,MEAST,1518.4644,1510.6922,205.1539,81.2698,203.3829,1.771,JPN,JPN,false,144.1973
+all,strength 3, even, corrected,SAU,698.4265,736.6622,54.9011,87.4733,54.207,0.6941,JPN,DEU,false,75.2984
+all,strength 3, even, corrected,RUS,827.9043,871.9439,104.903,70.9898,95.7589,9.1442,BALTIC,BALTIC,false,73.8872
+all,strength 3, even, corrected,USA,1007.6297,1029.1812,3.5971,16.6178,3.3803,0.2167,DEU,TWN,true,30.4754
+all,strength 3, even, corrected,NORDIC,45.0753,42.4238,0.0246,0.1705,0,0.0246,DEU,DEU,false,1.8319
+all,strength 3, even, corrected,MEAST,1517.897,1510.6922,206.4218,81.2698,204.662,1.7597,JPN,JPN,false,152.6964
+all,strength 3, even, low_only,SAU,699.1779,736.6622,64.8918,87.4733,64.2152,0.6766,JPN,DEU,false,68.7806
+all,strength 3, even, low_only,RUS,827.2694,871.9439,100.2453,70.9898,91.5827,8.6626,BALTIC,BALTIC,false,71.71
+all,strength 3, even, low_only,USA,1007.4902,1029.1812,3.6624,16.6178,3.4393,0.2231,DEU,TWN,true,30.5004
+all,strength 3, even, low_only,NORDIC,45.4045,42.4238,0.0246,0.1705,0,0.0246,DEU,DEU,false,1.8868
+all,strength 3, even, low_only,MEAST,1518.2953,1510.6922,204.3056,81.2698,202.5331,1.7725,JPN,JPN,false,144.8443
+all,strength 3, saudi, reported,SAU,1094.8998,736.6622,167.3087,87.4733,165.7908,1.5179,ZAF,DEU,false,196.5936
+all,strength 3, saudi, reported,RUS,930.3989,871.9439,92.404,70.9898,85.8512,6.5528,BALTIC,BALTIC,false,109.8642
+all,strength 3, saudi, reported,USA,1184.645,1029.1812,38.5749,16.6178,37.7532,0.8218,DEU,TWN,true,93.4007
+all,strength 3, saudi, reported,NORDIC,124.9349,42.4238,23.8439,0.1705,22.7494,1.0945,DEU,DEU,false,41.2556
+all,strength 3, saudi, reported,MEAST,1652.0815,1510.6922,251.3693,81.2698,249.1388,2.2304,JPN,JPN,false,236.6948
+all,strength 3, saudi, corrected,SAU,1094.1094,736.6622,160.141,87.4733,158.627,1.514,ZAF,DEU,false,206.5659
+all,strength 3, saudi, corrected,RUS,922.8824,871.9439,93.5056,70.9898,86.6182,6.8875,BALTIC,BALTIC,false,109.8135
+all,strength 3, saudi, corrected,USA,1181.0627,1029.1812,38.0859,16.6178,37.2923,0.7936,DEU,TWN,true,91.7714
+all,strength 3, saudi, corrected,NORDIC,123.4162,42.4238,23.1429,0.1705,22.0811,1.0618,DEU,DEU,false,40.4962
+all,strength 3, saudi, corrected,MEAST,1649.1407,1510.6922,249.5474,81.2698,247.349,2.1984,JPN,JPN,false,237.0409
+all,strength 3, saudi, low_only,SAU,1094.706,736.6622,166.8544,87.4733,165.3353,1.5192,ZAF,DEU,false,196.7606
+all,strength 3, saudi, low_only,RUS,929.3572,871.9439,92.247,70.9898,85.6881,6.5589,BALTIC,BALTIC,false,110.4706
+all,strength 3, saudi, low_only,USA,1184.475,1029.1812,38.6203,16.6178,37.8005,0.8197,DEU,TWN,true,93.3125
+all,strength 3, saudi, low_only,NORDIC,124.8462,42.4238,24.0594,0.1705,22.9677,1.0917,DEU,DEU,false,41.2112
+all,strength 3, saudi, low_only,MEAST,1651.758,1510.6922,250.155,81.2698,247.9219,2.233,JPN,JPN,false,236.3481
+all,strength 3, middle_east, reported,SAU,903.8834,736.6622,100.25,87.4733,98.9656,1.2844,ZAF,DEU,false,125.2227
+all,strength 3, middle_east, reported,RUS,858.8247,871.9439,67.6466,70.9898,63.2024,4.4441,BALTIC,BALTIC,false,97.4662
+all,strength 3, middle_east, reported,USA,1161.9656,1029.1812,28.3045,16.6178,27.5064,0.7981,DEU,TWN,true,88.2773
+all,strength 3, middle_east, reported,NORDIC,124.9349,42.4238,23.8439,0.1705,22.7494,1.0945,DEU,DEU,false,41.2556
+all,strength 3, middle_east, reported,MEAST,1845.7098,1510.6922,316.8403,81.2698,314.3954,2.4449,JPN,JPN,false,283.8158
+all,strength 3, middle_east, corrected,SAU,901.338,736.6622,92.4297,87.4733,91.1481,1.2816,ZAF,DEU,false,134.1037
+all,strength 3, middle_east, corrected,RUS,856.1529,871.9439,69.9374,70.9898,65.3861,4.5512,BALTIC,BALTIC,false,98.9801
+all,strength 3, middle_east, corrected,USA,1158.0013,1029.1812,27.5974,16.6178,26.8277,0.7698,DEU,TWN,true,86.5062
+all,strength 3, middle_east, corrected,NORDIC,123.4162,42.4238,23.1429,0.1705,22.0811,1.0618,DEU,DEU,false,40.4962
+all,strength 3, middle_east, corrected,MEAST,1843.5888,1510.6922,319.2194,81.2698,316.8069,2.4125,JPN,JPN,false,281.2891
+all,strength 3, middle_east, low_only,SAU,903.6834,736.6622,99.5599,87.4733,98.2755,1.2843,ZAF,DEU,false,125.7908
+all,strength 3, middle_east, low_only,RUS,858.0001,871.9439,67.5498,70.9898,63.0928,4.4569,BALTIC,BALTIC,false,98.2313
+all,strength 3, middle_east, low_only,USA,1161.8025,1029.1812,28.3481,16.6178,27.5521,0.796,DEU,TWN,true,88.1946
+all,strength 3, middle_east, low_only,NORDIC,124.8462,42.4238,24.0594,0.1705,22.9677,1.0917,DEU,DEU,false,41.2112
+all,strength 3, middle_east, low_only,MEAST,1845.3672,1510.6922,315.9722,81.2698,313.5241,2.4481,JPN,JPN,false,283.5269
+all,strength 10, even, reported,SAU,700.0796,736.6622,74.574,87.4733,73.839,0.735,JPN,DEU,false,69.0975
+all,strength 10, even, reported,RUS,824.148,871.9439,110.9619,70.9898,101.2718,9.6901,BALTIC,BALTIC,false,86.0901
+all,strength 10, even, reported,USA,1006.2853,1029.1812,3.8051,16.6178,3.5535,0.2516,DEU,TWN,true,28.2999
+all,strength 10, even, reported,NORDIC,43.3015,42.4238,0.0225,0.1705,0,0.0225,DEU,DEU,false,0.8595
+all,strength 10, even, reported,MEAST,1503.2798,1510.6922,231.5576,81.2698,229.8254,1.7322,JPN,JPN,false,176.1362
+all,strength 10, even, corrected,SAU,699.1796,736.6622,65.0482,87.4733,64.2986,0.7496,JPN,DEU,false,79.1239
+all,strength 10, even, corrected,RUS,824.2555,871.9439,115.0925,70.9898,104.8611,10.2314,BALTIC,BALTIC,false,87.3458
+all,strength 10, even, corrected,USA,1006.3844,1029.1812,3.7363,16.6178,3.4954,0.2409,DEU,TWN,true,28.2953
+all,strength 10, even, corrected,NORDIC,43.0664,42.4238,0.0225,0.1705,0,0.0225,DEU,DEU,false,0.9189
+all,strength 10, even, corrected,MEAST,1501.2137,1510.6922,234.4878,81.2698,232.7585,1.7293,JPN,JPN,false,185.521
+all,strength 10, even, low_only,SAU,699.9573,736.6622,74.1786,87.4733,73.4433,0.7353,JPN,DEU,false,69.263
+all,strength 10, even, low_only,RUS,823.8785,871.9439,110.8402,70.9898,101.1488,9.6915,BALTIC,BALTIC,false,86.076
+all,strength 10, even, low_only,USA,1006.2481,1029.1812,3.8132,16.6178,3.5655,0.2477,DEU,TWN,true,28.2088
+all,strength 10, even, low_only,NORDIC,43.3858,42.4238,0.0225,0.1705,0,0.0225,DEU,DEU,false,0.9094
+all,strength 10, even, low_only,MEAST,1503.02,1510.6922,230.4882,81.2698,228.7545,1.7337,JPN,JPN,false,175.6897
+all,strength 10, saudi, reported,SAU,1082.8232,736.6622,167.8915,87.4733,166.5117,1.3798,ZAF,DEU,false,197.5465
+all,strength 10, saudi, reported,RUS,880.5698,871.9439,77.3873,70.9898,70.8709,6.5163,BALTIC,BALTIC,false,105.5426
+all,strength 10, saudi, reported,USA,1166.7864,1029.1812,34.5542,16.6178,33.829,0.7251,DEU,TWN,true,83.5519
+all,strength 10, saudi, reported,NORDIC,120.1834,42.4238,22.9029,0.1705,21.8437,1.0592,DEU,DEU,false,38.8798
+all,strength 10, saudi, reported,MEAST,1621.5174,1510.6922,249.9279,81.2698,247.9624,1.9655,JPN,JPN,false,243.4436
+all,strength 10, saudi, corrected,SAU,1080.8062,736.6622,160.2231,87.4733,158.8459,1.3772,ZAF,DEU,false,204.888
+all,strength 10, saudi, corrected,RUS,875.4986,871.9439,79.1037,70.9898,72.1405,6.9632,BALTIC,BALTIC,false,106.4751
+all,strength 10, saudi, corrected,USA,1163.3317,1029.1812,34.1164,16.6178,33.4131,0.7034,DEU,TWN,true,82.0168
+all,strength 10, saudi, corrected,NORDIC,118.738,42.4238,22.281,0.1705,21.2509,1.03,DEU,DEU,false,38.1571
+all,strength 10, saudi, corrected,MEAST,1617.0975,1510.6922,250.4337,81.2698,248.4844,1.9493,JPN,JPN,false,246.1761
+all,strength 10, saudi, low_only,SAU,1082.5724,736.6622,167.3422,87.4733,165.9614,1.3808,ZAF,DEU,false,197.7247
+all,strength 10, saudi, low_only,RUS,880.2141,871.9439,77.3215,70.9898,70.8031,6.5183,BALTIC,BALTIC,false,105.5484
+all,strength 10, saudi, low_only,USA,1166.5799,1029.1812,34.6099,16.6178,33.8858,0.7242,DEU,TWN,true,83.4359
+all,strength 10, saudi, low_only,NORDIC,120.0559,42.4238,23.1471,0.1705,22.0896,1.0575,DEU,DEU,false,38.816
+all,strength 10, saudi, low_only,MEAST,1621.0455,1510.6922,248.53,81.2698,246.5627,1.9672,JPN,JPN,false,242.9883
+all,strength 10, middle_east, reported,SAU,894.5078,736.6622,96.6095,87.4733,95.4505,1.159,ZAF,DEU,false,126.6149
+all,strength 10, middle_east, reported,RUS,836.9852,871.9439,63.4039,70.9898,58.021,5.3829,BALTIC,BALTIC,false,100.6476
+all,strength 10, middle_east, reported,USA,1137.6371,1029.1812,21.3905,16.6178,20.6982,0.6923,DEU,TWN,true,77.0641
+all,strength 10, middle_east, reported,NORDIC,120.1834,42.4238,22.9029,0.1705,21.8437,1.0592,DEU,DEU,false,38.8798
+all,strength 10, middle_east, reported,MEAST,1804.052,1510.6922,309.6852,81.2698,307.5167,2.1685,JPN,JPN,false,291.6192
+all,strength 10, middle_east, corrected,SAU,892.6796,736.6622,89.4195,87.4733,88.26,1.1595,ZAF,DEU,false,135.991
+all,strength 10, middle_east, corrected,RUS,835.5226,871.9439,66.1123,70.9898,60.5274,5.5849,BALTIC,BALTIC,false,102.079
+all,strength 10, middle_east, corrected,USA,1134.2524,1029.1812,20.9605,16.6178,20.2895,0.671,DEU,TWN,true,75.3151
+all,strength 10, middle_east, corrected,NORDIC,118.738,42.4238,22.281,0.1705,21.2509,1.03,DEU,DEU,false,38.1571
+all,strength 10, middle_east, corrected,MEAST,1802.4463,1510.6922,315.0029,81.2698,312.8557,2.1473,JPN,JPN,false,291.137
+all,strength 10, middle_east, low_only,SAU,894.2606,736.6622,95.8505,87.4733,94.6907,1.1598,ZAF,DEU,false,127.2174
+all,strength 10, middle_east, low_only,RUS,836.6669,871.9439,63.2659,70.9898,57.8801,5.3858,BALTIC,BALTIC,false,100.6396
+all,strength 10, middle_east, low_only,USA,1137.3826,1029.1812,21.4231,16.6178,20.7319,0.6912,DEU,TWN,true,76.9506
+all,strength 10, middle_east, low_only,NORDIC,120.0559,42.4238,23.1471,0.1705,22.0896,1.0575,DEU,DEU,false,38.816
+all,strength 10, middle_east, low_only,MEAST,1803.5781,1510.6922,308.56,81.2698,306.3895,2.1704,JPN,JPN,false,291.2005
+all,strength 30, even, reported,SAU,688.304,736.6622,78.9881,87.4733,78.289,0.6991,JPN,DEU,false,72.2215
+all,strength 30, even, reported,RUS,816.8404,871.9439,109.9773,70.9898,100.0299,9.9474,BALTIC,BALTIC,false,84.4242
+all,strength 30, even, reported,USA,1003.3076,1029.1812,3.7521,16.6178,3.5105,0.2417,DEU,TWN,true,28.7484
+all,strength 30, even, reported,NORDIC,43.018,42.4238,0.0223,0.1705,0,0.0223,DEU,DEU,false,0.7347
+all,strength 30, even, reported,MEAST,1477.1303,1510.6922,219.1856,81.2698,217.1617,2.0239,JPN,JPN,false,160.301
+all,strength 30, even, corrected,SAU,687.8329,736.6622,69.5353,87.4733,68.8268,0.7086,JPN,DEU,false,81.9145
+all,strength 30, even, corrected,RUS,817.0997,871.9439,110.6176,70.9898,100.0963,10.5212,BALTIC,BALTIC,false,85.4533
+all,strength 30, even, corrected,USA,1003.3514,1029.1812,3.6891,16.6178,3.4558,0.2333,DEU,TWN,true,28.903
+all,strength 30, even, corrected,NORDIC,42.7729,42.4238,0.0223,0.1705,0,0.0223,DEU,DEU,false,0.7897
+all,strength 30, even, corrected,MEAST,1474.0218,1510.6922,219.8427,81.2698,217.8485,1.9943,JPN,JPN,false,166.9277
+all,strength 30, even, low_only,SAU,688.1813,736.6622,78.5435,87.4733,77.8445,0.699,JPN,DEU,false,72.395
+all,strength 30, even, low_only,RUS,816.7248,871.9439,109.9756,70.9898,100.0346,9.941,BALTIC,BALTIC,false,84.1982
+all,strength 30, even, low_only,USA,1003.184,1029.1812,3.7518,16.6178,3.5134,0.2384,DEU,TWN,true,28.7032
+all,strength 30, even, low_only,NORDIC,43.0968,42.4238,0.0223,0.1705,0,0.0223,DEU,DEU,false,0.7775
+all,strength 30, even, low_only,MEAST,1477.1732,1510.6922,218.2128,81.2698,216.1831,2.0297,JPN,JPN,false,159.8313
+all,strength 30, saudi, reported,SAU,1052.4614,736.6622,140.4594,87.4733,139.2448,1.2145,ZAF,DEU,false,182.7056
+all,strength 30, saudi, reported,RUS,843.836,871.9439,59.7701,70.9898,53.2928,6.4772,BALTIC,BALTIC,false,90.3842
+all,strength 30, saudi, reported,USA,1135.915,1029.1812,19.7148,16.6178,19.1874,0.5274,DEU,TWN,true,68.1352
+all,strength 30, saudi, reported,NORDIC,112.0615,42.4238,16.8919,0.1705,16.0914,0.8005,DEU,DEU,false,34.8189
+all,strength 30, saudi, reported,MEAST,1586.0273,1510.6922,209.2745,81.2698,207.2114,2.0632,JPN,JPN,false,195.4163
+all,strength 30, saudi, corrected,SAU,1053.1269,736.6622,134.341,87.4733,133.1206,1.2203,ZAF,DEU,false,191.391
+all,strength 30, saudi, corrected,RUS,841.6282,871.9439,58.4453,70.9898,51.4845,6.9607,BALTIC,BALTIC,false,91.5827
+all,strength 30, saudi, corrected,USA,1132.6205,1029.1812,19.3574,16.6178,18.8453,0.5121,DEU,TWN,true,66.5477
+all,strength 30, saudi, corrected,NORDIC,110.8239,42.4238,16.3615,0.1705,15.5832,0.7783,DEU,DEU,false,34.2001
+all,strength 30, saudi, corrected,MEAST,1575.86,1510.6922,207.2551,81.2698,205.2576,1.9974,JPN,JPN,false,200.2908
+all,strength 30, saudi, low_only,SAU,1052.2324,736.6622,139.9009,87.4733,138.684,1.2169,ZAF,DEU,false,183.8547
+all,strength 30, saudi, low_only,RUS,843.5844,871.9439,59.5221,70.9898,53.0644,6.4577,BALTIC,BALTIC,false,89.9483
+all,strength 30, saudi, low_only,USA,1135.6536,1029.1812,19.7659,16.6178,19.239,0.5269,DEU,TWN,true,67.9967
+all,strength 30, saudi, low_only,NORDIC,111.9147,42.4238,17.1168,0.1705,16.3175,0.7993,DEU,DEU,false,34.7455
+all,strength 30, saudi, low_only,MEAST,1586.0279,1510.6922,208.201,81.2698,206.1333,2.0677,JPN,JPN,false,194.8798
+all,strength 30, middle_east, reported,SAU,868.0843,736.6622,80.4409,87.4733,79.4653,0.9756,ZAF,DEU,false,118.7783
+all,strength 30, middle_east, reported,RUS,813.2675,871.9439,50.7862,70.9898,45.1398,5.6464,BALTIC,BALTIC,false,88.3931
+all,strength 30, middle_east, reported,USA,1102.4321,1029.1812,9.1171,16.6178,8.628,0.4891,DEU,TWN,true,61.022
+all,strength 30, middle_east, reported,NORDIC,112.0615,42.4238,16.8919,0.1705,16.0914,0.8005,DEU,DEU,false,34.8189
+all,strength 30, middle_east, reported,MEAST,1773.5991,1510.6922,255.5913,81.2698,253.1293,2.462,JPN,JPN,false,228.0142
+all,strength 30, middle_east, corrected,SAU,869.0612,736.6622,72.7458,87.4733,71.7649,0.9809,ZAF,DEU,false,128.443
+all,strength 30, middle_east, corrected,RUS,812.7297,871.9439,49.7731,70.9898,43.8378,5.9352,BALTIC,BALTIC,false,89.5261
+all,strength 30, middle_east, corrected,USA,1100.4698,1029.1812,9.7004,16.6178,9.2242,0.4762,DEU,TWN,true,59.7924
+all,strength 30, middle_east, corrected,NORDIC,110.8239,42.4238,16.3615,0.1705,15.5832,0.7783,DEU,DEU,false,34.2001
+all,strength 30, middle_east, corrected,MEAST,1772.7306,1510.6922,258.5645,81.2698,256.1218,2.4427,JPN,JPN,false,227.3966
+all,strength 30, middle_east, low_only,SAU,867.9488,736.6622,79.6933,87.4733,78.7168,0.9764,ZAF,DEU,false,119.3582
+all,strength 30, middle_east, low_only,RUS,813.0286,871.9439,50.6669,70.9898,45.0335,5.6334,BALTIC,BALTIC,false,88.083
+all,strength 30, middle_east, low_only,USA,1102.1774,1029.1812,9.0383,16.6178,8.5501,0.4882,DEU,TWN,true,60.901
+all,strength 30, middle_east, low_only,NORDIC,111.9147,42.4238,17.1168,0.1705,16.3175,0.7993,DEU,DEU,false,34.7455
+all,strength 30, middle_east, low_only,MEAST,1773.3038,1510.6922,254.3021,81.2698,251.8364,2.4658,JPN,JPN,false,227.6778

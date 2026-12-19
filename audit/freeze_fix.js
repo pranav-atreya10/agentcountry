@@ -1,6 +1,6 @@
 /* Candidate repairs for the "one late barrel closes the seller" rule, tried in memory only. Run: node audit/freeze_fix.js */
 const fs = require("fs"), path = require("path"); const { both, buildOilNetwork, real } = require("./lab.js");
-const text = fs.readFileSync(path.join(__dirname, "../simulation/js/model.js"), "utf8"), r1 = (x) => Math.round(x * 10) / 10, sum = (v) => v.reduce((a, b) => a + b, 0);
+const text = fs.readFileSync(path.join(__dirname, "../archive/simulator_v3_baseline/simulation/js/model.js"), "utf8"), r1 = (x) => Math.round(x * 10) / 10, sum = (v) => v.reduce((a, b) => a + b, 0);
 const OLD = "(unfilled[a] > 1e-6 * (orders[k] + 1) ? 0 : routes[k].capacity - orders[k])"; if (text.split(OLD).length !== 2) throw new Error("model.js changed");
 const make = (rule) => { const box = { exports: {} }; new Function("module", "window", text.replace(OLD, rule))(box, undefined); return box.exports; };
 const engines = { "as built": real,

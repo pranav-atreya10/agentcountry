@@ -1,10 +1,10 @@
 /*
  * AUDIT ONLY. Loads the real model.js and, in memory, adds one extra input: spare capacity per place.
- * simulation/js/model.js itself is not changed. With no extra input the results are identical (checked below).
+ * Reads the frozen baseline (version 3), which is what was audited. It is not changed. With no extra input the results are identical (checked below).
  * spareAt = { SAU: 1400, ... } in thousand barrels a day. It raises both the production and the export limit.
  */
 const fs = require("fs"), path = require("path");
-const JS = path.join(__dirname, "..", "simulation", "js");
+const JS = path.join(__dirname, "..", "archive", "simulator_v3_baseline", "simulation", "js");
 const real = require(path.join(JS, "model.js"));
 const { buildOilNetwork } = require(path.join(JS, "oil-network.js"));
 const { measure, lossByNode } = require(path.join(JS, "metrics.js"));

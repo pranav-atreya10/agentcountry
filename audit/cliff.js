@@ -2,7 +2,7 @@
 const fs = require("fs"), path = require("path");
 const { both, buildOilNetwork, real } = require("./lab.js");
 const sum = (v) => v.reduce((a, b) => a + b, 0), r1 = (x) => Math.round(x * 10) / 10;
-const file = path.join(__dirname, "..", "simulation", "js", "model.js"), text = fs.readFileSync(file, "utf8");
+const file = path.join(__dirname, "..", "archive", "simulator_v3_baseline", "simulation", "js", "model.js"), text = fs.readFileSync(file, "utf8");
 /** The same model, except that a seller who delivered at least (1 - t) of an order still counts as having room. */
 function tolerant(t) {
   const a = "unfilled[a] > 1e-6 * (orders[k] + 1)"; if (text.split(a).length !== 2) throw new Error("model.js changed");

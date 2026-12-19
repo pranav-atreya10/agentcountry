@@ -1,5 +1,8 @@
 """Rule checks for Phase 1B. All numbers here are made up for testing."""
+import hashlib
 import sys
+from unittest import mock
+import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -22,10 +25,70 @@ def importers(rows):
 COMTRADE_TABLES = Path(__file__).resolve().parents[1] / "archive" / "phase1_original" / "validation"
 
 
-class Rules(unittest.TestCase):
-    @unittest.skipUnless(COMTRADE_TABLES.is_dir(), "Comtrade-derived tables are not in the public repository")
-    def test_originals_and_locked_rules_unchanged(self):
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+class GuardOnInventedFiles(unittest.TestCase):
+    """Tests check_nothing_changed itself on small invented files, so it runs in the public copy too."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = root = Path(folder.name)
+        files = {"config.py": ("src", "A = 1\n"), "phase1_validation.md": ("reports", "report\n"),
+                 "validation/events.csv": ("data", "id,value\nINVENTED,1\n"), "processed/base.csv": ("data", "id\nINVENTED\n")}
+        for name, (live, text) in files.items():
+            for path in (root / "archive" / name, root / live / name):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text)
+        (root / "archive" / "SHA256SUMS").write_text("".join(f"{sha(root / 'archive' / n)}  {n}\n" for n in files))
+        (root / "lock").mkdir()
+        (root / "src" / "config_v2.py").write_text("B = 2\n")
+        (root / "lock" / "definition_v2.lock").write_text(f"date\n{sha(root / 'src' / 'config_v2.py')}  src/config_v2.py\n")
+        r = run_phase1b
+        for owner, name, value in ((r, "ARCHIVE", root / "archive"), (r.c, "ROOT", root), (r.c, "REPORTS", root / "reports"), (r.v2, "OUT", root / "lock")):
+            patch = mock.patch.object(owner, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def test_untouched_files_pass(self):
         run_phase1b.check_nothing_changed()
+
+    def test_every_kind_of_edit_is_caught(self):
+        for name in ("archive/validation/events.csv", "data/validation/events.csv", "data/processed/base.csv",
+                     "src/config.py", "reports/phase1_validation.md", "src/config_v2.py"):
+            path = self.root / name
+            old = path.read_text()
+            path.write_text(old + "x")
+            with self.subTest(name), self.assertRaises(RuntimeError):
+                run_phase1b.check_nothing_changed()
+            path.write_text(old)
+
+
+class RealFiles(unittest.TestCase):
+    def test_published_originals_and_locked_rules_unchanged(self):
+        """Everything check_nothing_changed covers, except the Comtrade tables that may not be published."""
+        archive = run_phase1b.ARCHIVE
+        for line in (archive / "SHA256SUMS").read_text().splitlines():
+            expected, name = line.split(maxsplit=1)
+            if not name.removeprefix("./").startswith("validation/"):
+                self.assertEqual(sha(archive / name), expected, name)
+        root = archive.parents[1]
+        for live, original in (("src/config.py", "config.py"), ("reports/phase1_validation.md", "phase1_validation.md"),
+                               ("data/processed/strict_events.csv", "processed/strict_events.csv"),
+                               ("data/processed/baseline_importers.csv", "processed/baseline_importers.csv")):
+            self.assertEqual(sha(root / live), sha(archive / original), live)
+        for line in (root / "data/phase1b/definition_v2.lock").read_text().splitlines()[1:]:
+            expected, name = line.split(maxsplit=1)
+            self.assertEqual(sha(root / name), expected, name)
+
+    if COMTRADE_TABLES.is_dir():        # only on the student's computer: these tables may not be republished
+        def test_private_comtrade_tables_unchanged_too(self):
+            run_phase1b.check_nothing_changed()
+
+
+class Rules(unittest.TestCase):
 
     def test_missing_importers_lower_the_worst_case_fall(self):
         s = u.sums(importers([(60, 60, 30)]), all_baci=100)

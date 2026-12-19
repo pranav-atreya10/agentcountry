@@ -10,7 +10,7 @@
   const GRADE = {
     good: (v) => `Good. Crude use is ${off(v)} what JODI reports.`,
     fair: (v) => `Fair. Crude use is ${off(v)} what JODI reports.`,
-    poor: (v) => `Poor. Crude use is ${off(v)} what JODI reports. Do not draw conclusions about this place.`,
+    poor: (v) => v === null ? "Poor. Its trade and production records do not add up." : `Poor. Crude use is ${off(v)} what JODI reports. Do not draw conclusions about this place.`,
     unchecked: () => "Unchecked. JODI covers too little of this place to compare.",
     "no crude use": () => "Almost no crude oil is used here.",
   };
@@ -174,7 +174,7 @@
         part("Thousand barrels a day", `Produces ${kbd(q.produced)}. Uses ${kbd(c.demand)} (worked out, not measured).`);
         part("Imports", top(1, 0));
         part("Exports", top(0, 1));
-        part("How far to trust this", GRADE[q.grade](q.vsJodi));
+        part("How far to trust this", network.issues[focus] ? `Do not draw conclusions about this place. ${network.issues[focus]}` : GRADE[q.grade](q.vsJodi));
         if (q.stockDays !== null) part("Reported stocks (JODI)", `About ${q.stockDays} days of use. Not all of it is usable.`);
       }
       cardState();
@@ -221,7 +221,8 @@
       run = newRun;
       const perStep = run.settings.stepDays, scaled = (million) => real ? amount(million * 1000 / perStep, perStep) : amount(million * 1000 / perStep);
       $("passed").textContent = scaled(measures.passedOn);
-      $("passed-note").textContent = `Extra shortage at places that do worse because others switch. Switching spares other places ${scaled(measures.relieved)}`;
+      $("passed-note").textContent = `Extra shortage at places that do worse because others switch. Switching spares other places ${scaled(measures.relieved)}` +
+        (real ? `. Without Turkey and Taiwan, whose data are unreliable: ${scaled(measures.passedOnChecked)}` : "");
       const worst = Math.max(...run.frames.map((f) => f.shortageShare));
       top = [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1].find((v) => v >= worst * 1.05) || 1;
       grid.textContent = "";

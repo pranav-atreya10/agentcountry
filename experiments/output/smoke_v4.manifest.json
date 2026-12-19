@@ -1,0 +1,82 @@
+{
+  "plan": {
+    "purpose": "Software check only. A few runs to prove the version 4 runner works. Not a result.",
+    "fixed": {
+      "year": 2019,
+      "target": "MEX",
+      "sellerRule": "gradual",
+      "spareShare": 0.03,
+      "targetSpare": 0
+    },
+    "grid": {
+      "data": [
+        "reported",
+        "corrected"
+      ],
+      "spareWhere": [
+        "even",
+        "saudi"
+      ],
+      "sellerStrength": [
+        3,
+        30
+      ]
+    },
+    "output": "experiments/output/smoke_v4.csv"
+  },
+  "runs": 8,
+  "model_defaults": {
+    "target": "DEU",
+    "severity": 0.8,
+    "switching": 0.4,
+    "spare": 0.05,
+    "homePriority": 0.5,
+    "startStep": 2,
+    "duration": 12,
+    "repair": 8,
+    "returnRate": 0.3,
+    "steps": 50,
+    "exportHit": 1,
+    "stockDays": 0,
+    "shockPath": null,
+    "stepDays": 30.4,
+    "sellerRule": "cutoff",
+    "sellerStrength": 10,
+    "spareAt": null,
+    "targetSpare": 1,
+    "affectedAt": 0.02
+  },
+  "network_defaults": {
+    "target": "SAU",
+    "severity": 0.5,
+    "switching": 0.4,
+    "spare": 0.03,
+    "homePriority": 0.5,
+    "stockDays": 0,
+    "exportHit": 0,
+    "startStep": 2,
+    "duration": 6,
+    "repair": 4,
+    "returnRate": 0.3,
+    "steps": 30,
+    "affectedAt": 0.02
+  },
+  "code": {
+    "simulation/js/model.js": "fd645547e42bfdd4d9f131e6a3027e265114ba2a6c4ae09a89d71794fc7a52dd",
+    "simulation/js/metrics.js": "4c0a13a44f691b18bd4fb1df646de7bbefcfd3587be6c656bb19d916ea2e33c1",
+    "simulation/js/oil-network.js": "73592162e1e060d3a892c7ec846d0c27a75c12a828de22afc904c6749f1692de",
+    "simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "simulation/js/oil-data-v4.js": "4ae68d24ca2695795252ba36eb1407b3befb498c44b4eed1328d89660573fa16",
+    "simulation/js/data-issues.js": "bf0933e8d57b20e438179c4c7bf3a2736f50e31098e8c718ada4c870f8705329",
+    "simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "simulation/tools/experiment.js": "f9ffb07857556a4404bb599b2ba08c5dc05fb3868cc1f8e5465cdb7a08ab017e"
+  },
+  "git_commit": "6df60b5dcee3a301faf8eeac852262fe4132371c",
+  "uncommitted_changes": true,
+  "node_version": "v26.3.0",
+  "results_sha256": "d77df2990bba9e6bae8c4b29fd5399fdc6ef284ae4382d989e3a6611cc221c46",
+  "excluded_from_place_conclusions": {
+    "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+    "TWN": "Its imports are 37% to 108% above JODI from 2020 on. The trade code used for it may contain other trade."
+  }
+}
