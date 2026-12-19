@@ -3,24 +3,29 @@
   "notes": [
     "PROPOSAL. It replaces main.json, which must not be run. The values are for the student to accept or change.",
     "2019 is left out because its results were read during the audit and while building version 4.",
+    "reported 2017, 2023 and 2024 are skipped: Switzerland (2017), the UAE (2023, 2024) and Libya (2023) export far more oil than they had.",
+    "Strengths 3, 30 and 300 run from mild to almost a cutoff. Results do not move in one direction with strength, so never report only one.",
+    "targetSpare 0 and 1 are both run, because with Saudi Arabia or the Middle East disrupted the placements also change how much spare is usable. See usableSpare in the output.",
     "Zero switching is not listed: every run already calculates it as its comparison line.",
-    "Stocks stop at 20 days. In the 2019 audit, 60 days removed nearly all shortage.",
-    "targetGrade in the output says how far the disrupted place's data can be trusted. Report unchecked and poor ones separately.",
+    "Stocks stop at 10 days. In the 2019 audit, 30 days removed most of the shortage.",
+    "The Nordic countries were dropped: in 2019 tests almost nothing was passed on, so those runs would be near zero.",
+    "The Middle East is unchecked in every year. Report it separately. See targetGrade in the output.",
     "Spare capacity totals 3% of world output here. spare_amount_v4.json tests other totals.",
     "The years are snapshots of one slowly changing network, not independent samples."
   ],
-  "needs_hypothesis": true,
   "hypothesis": "",
   "approved": false,
-  "fixed": { "severity": 0.5, "duration": 6, "repair": 4, "homePriority": 0.5, "returnRate": 0.3, "steps": 30, "sellerRule": "gradual", "spareShare": 0.03, "targetSpare": 0 },
+  "fixed": { "severity": 0.5, "duration": 6, "repair": 4, "homePriority": 0.5, "returnRate": 0.3, "steps": 30, "sellerRule": "gradual", "spareShare": 0.03 },
   "grid": {
-    "data": ["reported", "corrected"],
+    "data": ["reported", "low_only", "corrected"],
     "year": [2017, 2018, 2020, 2021, 2022, 2023, 2024],
-    "target": ["SAU", "RUS", "USA", "NORDIC", "MEAST"],
-    "sellerStrength": [3, 10, 30],
+    "target": ["SAU", "RUS", "USA", "MEAST"],
+    "sellerStrength": [3, 30, 300],
     "spareWhere": ["even", "saudi", "middle_east"],
-    "stockDays": [0, 10, 20],
+    "targetSpare": [0, 1],
+    "stockDays": [0, 10],
     "switching": [0.2, 0.4, 0.8]
   },
+  "skip": [{ "data": "reported", "year": 2017 }, { "data": "reported", "year": 2023 }, { "data": "reported", "year": 2024 }],
   "output": "experiments/output/main_v4.csv"
 }

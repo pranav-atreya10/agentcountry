@@ -192,7 +192,7 @@
     const rows = network.countries.map((c) => {
       const tr = document.createElement("tr");
       tr.innerHTML = "<td></td><td><i></i><span></span></td><td></td>";
-      tr.cells[0].textContent = c.name;
+      tr.cells[0].textContent = c.name + (real && network.issues[c.id] ? " (unreliable data)" : "");
       $("rows").appendChild(tr);
       return { mark: tr.querySelector("i"), state: tr.querySelector("span"), met: tr.cells[2] };
     });
@@ -294,7 +294,7 @@
       $("lost-note").textContent = `${(100 * f.lostSoFar / normalSoFar).toFixed(1)}% of all demand up to this ${stepName}`;
       const indirect = f.status.filter((s) => s === "indirect").length;
       $("affected").textContent = `${f.affectedNow} of ${network.countries.length - 1}`;
-      $("affected-note").textContent = `${indirect} ${real ? "buy little or nothing" : "do not buy"} from ${name}. ${f.affectedEver} affected at some point.`;
+      $("affected-note").textContent = `${indirect} ${real ? "buy little or nothing" : "do not buy"} from ${name}. ${f.affectedEver} affected at some point.${real ? " Turkey and Taiwan are counted if short, but their data are unreliable." : ""}`;
       $("recovery").textContent = f.recovery === null ? "No shortage yet" : percent(f.recovery);
       $("recovery-bar").style.width = percent(f.recovery || 0);
       $("recovery-note").textContent = "How far the shortage has come down from its worst point";

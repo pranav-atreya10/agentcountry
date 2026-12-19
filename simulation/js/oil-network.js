@@ -24,9 +24,10 @@
    *   reported   quantities exactly as in BACI. Missing ones stay missing, and impossible ones stay in.
    *   corrected  the price rule replaces low, high and missing quantities (same numbers as baseline, labels fixed).
    *   low_only   replaces only quantities whose price is too low.
-   * None of them is known to be right.
+   *   low_and_missing  replaces low and missing ones, and keeps the reported quantity where the price is too high.
+   * None of them is known to be right. "impossible" lists countries that export far more than they could have.
    */
-  const DATA_VERSIONS = ["baseline", "reported", "corrected", "low_only"];
+  const DATA_VERSIONS = ["baseline", "reported", "corrected", "low_only", "low_and_missing"];
 
   /*
    * WHERE SPARE CAPACITY IS. Alternative ASSUMPTIONS, not historical facts. Each entry gives every place a weight.
@@ -62,7 +63,7 @@
       return Object.assign({ demand: Math.max(0, d.produced + net.get(n.id)), quality: d }, n);
     });
     return {
-      label: "Crude oil " + year, real: true, year, data: version, excluded: Object.keys(issues), issues, unit: "thousand barrels a day", scale: 40,
+      label: "Crude oil " + year, real: true, year, data: version, excluded: Object.keys(issues), issues, impossible: source.impossible || [], unit: "thousand barrels a day", scale: 40,
       directShare: 0.01,       // "buys from it directly" = at least 1% of what the buyer uses
       settings: SETTINGS, countries, routes: source.routes.map(([from, to, flow]) => [from, to, flow, flow * growth]),
     };

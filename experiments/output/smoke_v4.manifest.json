@@ -1,6 +1,7 @@
 {
   "plan": {
     "purpose": "Software check only. A few runs to prove the version 4 runner works. Not a result.",
+    "software_check": true,
     "fixed": {
       "year": 2019,
       "target": "MEX",
@@ -62,21 +63,21 @@
     "affectedAt": 0.02
   },
   "code": {
-    "simulation/js/model.js": "fd645547e42bfdd4d9f131e6a3027e265114ba2a6c4ae09a89d71794fc7a52dd",
-    "simulation/js/metrics.js": "4c0a13a44f691b18bd4fb1df646de7bbefcfd3587be6c656bb19d916ea2e33c1",
-    "simulation/js/oil-network.js": "73592162e1e060d3a892c7ec846d0c27a75c12a828de22afc904c6749f1692de",
+    "simulation/js/model.js": "ee7c33ed4b804d9a2746bd40ce2d505116c152baed68c52c31a13e723cebf39d",
+    "simulation/js/metrics.js": "a5cf2a10079c53dc49ff5ef37ee58f2a9bd1a4581cc46fa70d61988a4eeb5f71",
+    "simulation/js/oil-network.js": "e35925b71310d9e3da435eeff2c5d9ed278b167aedbad1e0ea2ab5e19744d838",
     "simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
-    "simulation/js/oil-data-v4.js": "4ae68d24ca2695795252ba36eb1407b3befb498c44b4eed1328d89660573fa16",
-    "simulation/js/data-issues.js": "bf0933e8d57b20e438179c4c7bf3a2736f50e31098e8c718ada4c870f8705329",
+    "simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
     "simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
-    "simulation/tools/experiment.js": "f9ffb07857556a4404bb599b2ba08c5dc05fb3868cc1f8e5465cdb7a08ab017e"
+    "simulation/tools/experiment.js": "217a2935ebaa8096b2a71f3046c9f2c9a97cdf0f484c4d4b1814a3abca422d6f"
   },
-  "git_commit": "6df60b5dcee3a301faf8eeac852262fe4132371c",
+  "git_commit": "04037c9e862220e277c9e4b367c4bacab274dc76",
   "uncommitted_changes": true,
   "node_version": "v26.3.0",
-  "results_sha256": "d77df2990bba9e6bae8c4b29fd5399fdc6ef284ae4382d989e3a6611cc221c46",
+  "results_sha256": "f18b1c84b1ec5c6fd3f687147d354c061b2c5363afe73b7da094453e72613c83",
   "excluded_from_place_conclusions": {
     "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
-    "TWN": "Its imports are 37% to 108% above JODI from 2020 on. The trade code used for it may contain other trade."
+    "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade."
   }
 }

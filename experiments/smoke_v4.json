@@ -1,5 +1,6 @@
 {
   "purpose": "Software check only. A few runs to prove the version 4 runner works. Not a result.",
+  "software_check": true,
   "fixed": { "year": 2019, "target": "MEX", "sellerRule": "gradual", "spareShare": 0.03, "targetSpare": 0 },
   "grid": { "data": ["reported", "corrected"], "spareWhere": ["even", "saudi"], "sellerStrength": [3, 30] },
   "output": "experiments/output/smoke_v4.csv"

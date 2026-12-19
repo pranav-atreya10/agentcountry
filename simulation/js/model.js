@@ -24,6 +24,7 @@
  * VERSION 4 adds three optional settings. Left at their defaults, results equal version 3 exactly.
  *   sellerRule   "cutoff" (version 3): a seller that misses any part of an order counts as full.
  *                "gradual": room on a route = (capacity - order) x (share delivered) ^ sellerStrength.
+ *                A seller with no orders at all is judged by the part of its normal exports it could still deliver.
  *   spareAt      spare output for each place, in the network's unit. Raises output AND export limits by that amount.
  *   targetSpare  1 = the disrupted place can use its own spare output. 0 = not while it is disrupted.
  */
@@ -115,6 +116,7 @@
     const fullStock = demand.map((d) => d * s.stockDays / s.stepDays);
     let stock = fullStock.slice();
     const everAffected = new Set();
+    const moved = { wanted: 0, away: 0 };    // orders buyers tried to move, and the part that reached a different seller
     const frames = [];
     let lostSoFar = 0, worst = 0;
 
@@ -125,6 +127,7 @@
       const produced = new Array(n).fill(0);
       const unused = new Array(n).fill(0);
       const exportRoom = new Array(n).fill(0);
+      const offered = new Array(n).fill(0);  // share of its orders each seller delivered
       const drawn = new Array(n).fill(0), stored = new Array(n).fill(0);
 
       for (let i = 0; i < n; i++) {
@@ -158,6 +161,7 @@
         stored[i] = Math.min(left, fullStock[i] - stock[i]);
         unused[i] = left - stored[i];
         exportRoom[i] = Math.max(0, Math.min(canExport - exported, supply - used));
+        offered[i] = wanted > EPS ? filled : net.exportsOf[i] > EPS ? Math.min(1, exportRoom[i] / net.exportsOf[i]) : exportRoom[i] > EPS ? 1 : 0;
       }
 
       // Results of this step
@@ -184,16 +188,16 @@
       });
 
       // 5 and 6. Orders for the next step
-      orders = nextOrders(routes, orders, shipped, exportRoom, s, n);
+      orders = nextOrders(routes, orders, shipped, exportRoom, s, n, offered, moved);
       arrivals = new Array(n).fill(0);
       routes.forEach((r, k) => { arrivals[r.to] += shipped[k]; });
     }
 
-    return { settings: s, net, target, directBuyers, totalDemand, frames };
+    return { settings: s, net, target, directBuyers, totalDemand, frames, moved };
   }
 
   /** Each buyer keeps its total orders constant. Only the choice of seller changes. */
-  function nextOrders(routes, orders, shipped, exportRoom, s, n) {
+  function nextOrders(routes, orders, shipped, exportRoom, s, n, offered, moved) {
     const next = orders.slice();
     for (let buyer = 0; buyer < n; buyer++) {
       const mine = [];
@@ -202,13 +206,14 @@
       // 5. Switching: move part of each unfilled order to sellers with room. How room is judged depends on sellerRule.
       const unfilled = mine.map((k) => orders[k] - shipped[k]);
       const room = s.sellerRule === "gradual"
-        ? mine.map((k) => (routes[k].capacity - orders[k]) * Math.pow(orders[k] > EPS ? Math.min(1, shipped[k] / orders[k]) : 1, s.sellerStrength))
+        ? mine.map((k) => (routes[k].capacity - orders[k]) * Math.pow(offered[routes[k].from], s.sellerStrength))
         : mine.map((k, a) => (unfilled[a] > 1e-6 * (orders[k] + 1) ? 0 : routes[k].capacity - orders[k]));
       const wantMove = unfilled.map((u) => u * s.switching);
       const totalMove = Math.min(sum(wantMove), sum(room));
+      moved.wanted += sum(wantMove);
       if (totalMove > EPS) {
         const out = totalMove / sum(wantMove), into = totalMove / sum(room);
-        mine.forEach((k, a) => { next[k] += room[a] * into - wantMove[a] * out; });
+        mine.forEach((k, a) => { const change = room[a] * into - wantMove[a] * out; next[k] += change; moved.away += Math.max(0, change); });
       }
     }
 

@@ -9,7 +9,6 @@ b91836adde12c6464cfa4ee808336c2f06e57af0af2bbf4d6b0b2a4a1e85216d  ./experiments/
 6c134ca39d2b0bf34c15f11609f027afe854995281c27dc6dae6697b4c60ad2b  ./experiments/output/smoke.manifest.json
 5d54d1dcfe0e9d5d31f9b0509ef1e8492b200843358ea1e5923482b45c0aee98  ./experiments/smoke.json
 4fcd3e5e183f244cb595a64f5376e70ddc80bdefd22a0a9e56032897cbce9fa5  ./oil_benchmark.py
-5441fddcb55838ed646132776eaef58b0838ad5a9d9e8e292229f9245c87b3c6  ./simulation/.notes/prompts.md
 2b3bd846153a988adedab36e371232659dee9c7afcf75ca2f9603d3238d98e4e  ./simulation/GEOGRAPHY.md
 7e0a5299776fbcc7546989115240a9e3ffd934c0d6d8e70781b02b95075a55ff  ./simulation/README.md
 71411ec7b88285f6703b1c33c946911ac0d16b8b9d61ff34d81a8708782b9508  ./simulation/index.html

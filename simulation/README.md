@@ -1,5 +1,8 @@
 # Crude-oil cascade simulator (prototype)
 
+## Version 4 draft
+Not approved yet, and off by default. Equations, scenarios and limits: `../docs/model-v4.md`. Check a plan with `node simulation/tools/experiment.js --check experiments/main_v4.json`. Rebuild the comparison with version 3 using `node simulation/tools/regression.js`.
+
 ## Version 3: what changed (19 December 2026)
 The page now opens on **real crude-oil trade for 2019**. The invented network from version 2 is still there: choose "Synthetic (invented)". Everything below this section describes version 2's synthetic network, and its rules still apply except as listed here.
 

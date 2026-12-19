@@ -6,6 +6,8 @@ An interactive map of how a loss of crude-oil production in one place can leave 
 
 **Status: a working prototype, not a validated model.** Trade and production come from real data. How countries react is assumed. The main experiments and the test against a real event have not been run, so there are no findings yet.
 
+**Version 4 is a draft waiting for approval.** The page still opens with version 3's rules. Version 4 adds a smoother buying rule, three places to put spare capacity and four versions of the trade quantities, under "Model assumptions". See `CHANGELOG.md`, `docs/model-v4.md` and `docs/D1_D8_COMPLETION_REPORT.md`.
+
 ## Run it
 Download the repository and double-click `simulation/index.html`. No install is needed.
 
@@ -33,8 +35,11 @@ Known data problems:
 |---|---|
 | `simulation/` | The page, the model and its tests. See `simulation/README.md` |
 | `src/build_oil_network.py` | Builds `data/oil/` and the page's data file |
+| `src/build_oil_versions.py` | Builds `data/oil_v4/`: the same trade with four ways of treating doubtful quantities |
 | `src/oil_benchmark.py` | The smallest shortage possible if everybody coordinated perfectly |
-| `experiments/` | Experiment plans. The main one needs a written hypothesis before it will run |
+| `experiments/` | Experiment plans. `main_v4.json` needs a written hypothesis and approval before it will run. `main.json` is version 3's and is refused |
+| `regression/` | How much each version 4 change moves the 2019 results. Not findings |
+| `audit/` | Scripts and output behind `docs/DATA_MODEL_AUDIT.md`. They read the frozen version 3 copy in `archive/` |
 | `validation/` | The test against one real event. The event must be chosen first |
 | `PHASE3_*.md`, `docs/` | Earlier design documents. Where they differ from the code, the code is newer |
 | `archive/` | Earlier versions, kept unchanged |

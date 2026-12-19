@@ -16,9 +16,10 @@
   $("data").append(new Option("Synthetic (invented)", "synthetic"));
   $("data").value = chosen;
   $("data").addEventListener("change", (e) => { location.search = "?data=" + e.target.value + (askedVersion === "baseline" ? "" : "&quantities=" + askedVersion); });
-  const about = (strong, text) => { const b = document.createElement("strong"); b.textContent = strong; $("about").append(b, " " + text); };
+  const about = (strong, text) => { const b = document.createElement("strong"); b.textContent = strong; $("about").append(b, " " + text + " "); };
   if (network.real) about("Real trade, assumed behavior.", `Trade and production are ${network.year} data. How countries react is assumed. Not a forecast.`);
-  else about("Synthetic data.", "Real places, invented trade. Every node has identical numbers. Not a forecast.");
+  if (network.impossible && network.impossible.length) about("Impossible quantities.", "In this year the reported trade has " + network.impossible.map((x) => `${window.GEOGRAPHY.NAMES[x.country]} exporting ${x.unexplained_kbd.toLocaleString("en-US")} thousand barrels a day more than it had`).join(" and ") + ". Do not use this view for results.");
+  if (!network.real) about("Synthetic data.", "Real places, invented trade. Every node has identical numbers. Not a forecast.");
   const percent = (v) => Math.round(v * 100) + "%";
   const unit = network.real ? "month" : "step";
   const steps = (v) => v + " " + unit + (v === 1 ? "" : "s");
@@ -39,7 +40,7 @@
   // Version 4 choices. The page opens on the version 3 baseline until the revised model is approved.
   const RULES = [["cutoff", "Version 3 cutoff (jumps, see audit)"], ["gradual 3", "Gradual, weak (3)"], ["gradual 10", "Gradual, medium (10)"], ["gradual 30", "Gradual, strong (30)"]];
   const PLACES = [["slider", "Version 3: same share everywhere"], ["even", "Even, by output"], ["saudi", "Mostly Saudi Arabia (70%)"], ["middle_east", "Across the Middle East"]];
-  const QUANTITIES = [["baseline", "Version 3 baseline"], ["reported", "As reported"], ["corrected", "Corrected by price"], ["low_only", "Only low prices corrected"]];
+  const QUANTITIES = [["baseline", "Version 3 baseline"], ["reported", "As reported"], ["corrected", "Corrected by price"], ["low_only", "Only low prices corrected"], ["low_and_missing", "Low and missing corrected"]];
   for (const [id, options] of [["seller-rule", RULES], ["spare-where", PLACES], ["quantities", QUANTITIES]]) for (const [value, text] of options) $(id).append(new Option(text, value));
   $("quantities").value = askedVersion;
   $("v4-choices").hidden = !network.real;

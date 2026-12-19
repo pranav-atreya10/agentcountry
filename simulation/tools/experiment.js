@@ -3,7 +3,8 @@
  *   node simulation/tools/experiment.js --check experiments/main_v4.json    checks the plan, runs nothing
  *   node simulation/tools/experiment.js experiments/smoke_v4.json           runs it
  * Every setting is checked before anything runs, so a typing mistake stops the experiment instead of being ignored.
- * A plan that needs a hypothesis runs only when it has one AND the student has set "approved": true.
+ * EVERY plan needs a hypothesis and "approved": true, set by the student. The only exception is a plan marked
+ * "software_check": true, which may use 2019 only and at most 50 runs.
  * Also used by src/oil_benchmark.py:  --scenario '{"year":2019,"target":"SAU"}'  prints one run as JSON.
  */
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), { execFileSync } = require("child_process");
@@ -27,6 +28,9 @@ const ALLOWED = {
   shockPath: [(v) => Array.isArray(v) && v.length > 0 && v.every((x) => x >= 0 && x <= 1), "a list of numbers from 0 to 1"],
 };
 
+const cache = new Map();
+function networkAt(year, data) { const key = data + year; if (!cache.has(key)) cache.set(key, buildOilNetwork(year, { data })); return cache.get(key); }
+
 /** Problems with one set of settings. An empty list means it is fine. */
 function problems(settings) {
   const bad = [];
@@ -38,6 +42,11 @@ function problems(settings) {
   if (!has("year")) bad.push("year is missing");
   if (has("spareWhere") !== has("spareShare")) bad.push("spareWhere and spareShare must be given together");
   if (has("spareWhere") && has("spare")) bad.push("use spare (version 3 rule) or spareWhere with spareShare, not both");
+  if (!has("target")) bad.push("target is missing");
+  if (settings.sellerRule === "gradual" && !has("sellerStrength")) bad.push('sellerRule "gradual" needs a sellerStrength');
+  if (has("shockPath")) for (const key of ["severity", "startStep", "duration", "repair"]) if (has(key)) bad.push(`${key} is ignored when shockPath is given, so leave it out`);
+  const full = { ...SETTINGS, ...settings };
+  if (!has("shockPath") && full.steps < full.startStep + full.duration + full.repair + 3) bad.push("steps is too small: the run would end before recovery can be measured");
   if (has("sellerStrength") && settings.sellerRule !== "gradual") bad.push('sellerStrength only works with sellerRule "gradual"');
   return bad;
 }
@@ -53,7 +62,12 @@ function runOne(all) {
   const run = simulate(net, full), still = simulate(net, { ...full, switching: 0 });
   const grade = (id) => (id ? net.countries.find((c) => c.id === id).quality.grade : "");
   const result = measure(run, still, net.excluded);
-  return { net, run, still, result: { ...result, targetGrade: grade(full.target), hardestHitGrade: grade(result.hardestHit) } };
+  // Spare output that can be used while the disruption is at its worst
+  const own = net.countries.map((c, i) => run.net.production[i] * run.settings.spare + ((run.settings.spareAt || {})[c.id] || 0)), hit = run.target;
+  const usableSpare = own.reduce((t, x, i) => t + (i === hit ? x * run.settings.targetSpare * (1 - Math.max(...run.frames.map((f) => f.shock))) : x), 0);
+  // Of the orders buyers tried to move, the share that ended up with a different seller
+  const movedAwayShare = run.moved.wanted > 0 ? run.moved.away / run.moved.wanted : 0;
+  return { net, run, still, result: { ...result, usableSpare, movedAwayShare, targetGrade: grade(full.target), hardestHitGrade: grade(result.hardestHit) } };
 }
 
 /** Every combination of the listed values, in a fixed order. */
@@ -61,7 +75,16 @@ function combinations(grid) {
   return Object.entries(grid).reduce((all, [key, values]) => all.flatMap((c) => values.map((v) => ({ ...c, [key]: v }))), [{}]);
 }
 
-const PLAN_KEYS = ["purpose", "notes", "needs_hypothesis", "hypothesis", "approved", "fixed", "grid", "output"];
+const PLAN_KEYS = ["purpose", "notes", "software_check", "hypothesis", "approved", "fixed", "grid", "skip", "output"];
+const CHECK_LIMIT = 50;
+/** Choices a research plan must state, so that none is made silently by a default. */
+const MUST_STATE = ["year", "target", "data", "sellerRule", "spareWhere", "spareShare", "targetSpare", "stockDays", "switching"];
+
+/** The runs of a plan: every combination in the grid, minus the ones listed in "skip". */
+function runsOf(plan) {
+  const skipped = (c) => (plan.skip || []).some((rule) => Object.entries(rule).every(([k, v]) => c[k] === v));
+  return combinations(plan.grid).filter((c) => !skipped({ ...plan.fixed, ...c }));
+}
 /** Problems with a whole plan, found without running it. */
 function planProblems(plan) {
   const bad = Object.keys(plan).filter((k) => !PLAN_KEYS.includes(k)).map((k) => `unknown plan entry "${k}"`);
@@ -74,9 +97,22 @@ function planProblems(plan) {
     if (key in fixed) bad.push(`${key} is both fixed and in the grid`);
   }
   if (bad.length) return bad;
-  const found = new Set();
-  for (const c of combinations(grid)) for (const p of problems({ ...fixed, ...c })) found.add(p);
-  return [...bad, ...found];
+  for (const rule of plan.skip || []) if (!Object.keys(rule).length || !Object.entries(rule).every(([k, v]) => (grid[k] || []).includes(v))) bad.push("a skip rule does not match the grid: " + JSON.stringify(rule));
+  if (bad.length) return bad;
+  const runs = runsOf(plan), found = new Set(), check = plan.software_check === true;
+  if ("software_check" in plan && typeof plan.software_check !== "boolean") found.add("software_check must be true or false");
+  for (const c of runs) {
+    const all = { ...fixed, ...c };
+    problems(all).forEach((p) => found.add(p));
+    if (check) { if (all.year !== 2019) found.add("a software check may use 2019 only"); continue; }
+    for (const key of MUST_STATE) if (all[key] === undefined) found.add(`a research plan must state ${key}`);
+    if (Object.hasOwn(issues, all.target)) found.add(`${all.target} cannot be the disrupted place: its data problems are not solved`);
+    const broken = DATA_VERSIONS.includes(all.data) && YEARS.includes(all.year) ? networkAt(all.year, all.data).impossible : [];
+    if (broken.length) found.add(`${all.data} ${all.year} is impossible (${broken.map((x) => `${x.country} exports ${x.unexplained_kbd} too much`).join(", ")}): add it to "skip"`);
+  }
+  if (!runs.length) found.add("no runs are left");
+  if (check && runs.length > CHECK_LIMIT) found.add(`a software check may have at most ${CHECK_LIMIT} runs`);
+  return [...found];
 }
 
 const hash = (f) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
@@ -93,12 +129,12 @@ function manifest(plan, out, runs) {
 function main(args) {
   const checkOnly = args.includes("--check"), name = args.find((a) => !a.startsWith("--"));
   const file = path.resolve(name), plan = JSON.parse(fs.readFileSync(file, "utf8")), stop = (text) => { console.error(text); process.exit(1); };
-  const bad = planProblems(plan);
+  const bad = plan.needs_hypothesis !== undefined ? ["this is a version 3 plan. It is kept for the record and must not be run"] : planProblems(plan);
   if (bad.length) stop("This plan has problems, so nothing was run:\n  " + bad.join("\n  "));
-  const list = combinations(plan.grid);
+  const list = runsOf(plan), research = plan.software_check !== true;
   if (checkOnly) return console.log(`The plan is valid: ${list.length} runs. Nothing was run.`);
-  if (plan.needs_hypothesis && !(plan.hypothesis || "").trim()) stop("Write your hypothesis in " + path.relative(ROOT, file) + " first. That way nobody can say it was chosen after seeing the results.");
-  if (plan.needs_hypothesis && plan.approved !== true) stop('This plan is not approved yet. When you accept the revised model, set "approved": true in ' + path.relative(ROOT, file) + ".");
+  if (research && !(plan.hypothesis || "").trim()) stop("Write your hypothesis in " + path.relative(ROOT, file) + " first. That way nobody can say it was chosen after seeing the results.");
+  if (research && plan.approved !== true) stop('This plan is not approved yet. When you accept the revised model, set "approved": true in ' + path.relative(ROOT, file) + ".");
   const rows = list.map((c) => ({ ...c, ...runOne({ ...plan.fixed, ...c }).result }));
   const keys = Object.keys(rows[0]), show = (v) => (typeof v === "number" ? +v.toFixed(6) : v);
   const out = path.join(ROOT, plan.output);
@@ -119,4 +155,4 @@ if (require.main === module) {
     }));
   } else main(process.argv.slice(2));
 }
-module.exports = { runOne, combinations, problems, planProblems, manifest };
+module.exports = { runOne, combinations, runsOf, problems, planProblems, manifest };

@@ -48,6 +48,7 @@
       excludedPlaces: exclude.join("+"),
       lostByExcluded: sum(others.filter((i) => left.has(i)).map((i) => loss[i])) * volume,
       lostByOthersChecked: sum(checked.map((i) => loss[i])) * volume,
+      relievedChecked: sum(checked.map((i) => Math.max(0, base[i] - loss[i]))) * volume,
       passedOnChecked: sum(checked.map((i) => Math.max(0, loss[i] - base[i]))) * volume,
       placesShortChecked: short.length,
     });

@@ -9,6 +9,10 @@
     ],
     "low_only": [
       "implied price too low"
+    ],
+    "low_and_missing": [
+      "implied price too low",
+      "quantity missing"
     ]
   },
   "barrels_per_tonne": 7.33,
@@ -76,10 +80,11 @@
     }
   ],
   "outputs": {
-    "data/oil_v4/node_flows.csv": "b5c3c73499d65de675f560d5e26de47c23d7845e90a7f6844ddd95e2da0852a4",
-    "data/oil_v4/node_balances.csv": "415a9e0380ca4170e6fe4192738bcc39e7e805f3e16b2823cde39ae8ce3b6dd8",
+    "data/oil_v4/node_flows.csv": "2380619721db4f51806b9bc2217abee7f3084dae6e6723dfcf9cda212a808ecd",
+    "data/oil_v4/node_balances.csv": "77dfaa5c4d84aaaca386a80b855389d59d7e809d28a08f38e3d8381a7cbc4e19",
     "data/oil_v4/changed_quantities.csv": "22eb075e8300fef6d2552c38991287d231d4d6151af0f5cc42c9ccdd3650db26",
-    "data/oil_v4/version_comparison.csv": "963749df374bace87facc99dcdf97b0609627b27d8b07f4daae9018c8de2d151",
-    "simulation/js/oil-data-v4.js": "4ae68d24ca2695795252ba36eb1407b3befb498c44b4eed1328d89660573fa16"
+    "data/oil_v4/version_comparison.csv": "caae743c0cd29fc6a07dd8179a877cfb59494831673afc0a4418790cd522bc6b",
+    "data/oil_v4/impossible_exporters.csv": "9fe788bf5f6a753781afd12a2a9c861e7f432cab378422ee0efba636c0e7965c",
+    "simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae"
   }
 }
