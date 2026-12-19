@@ -1,0 +1,72 @@
+A. Trade and production against JODI, countries above 100 kb/d
+   imports: countries within 15%: {2017: '27/40', 2018: '28/39', 2019: '28/43', 2020: '24/37', 2021: '22/35', 2022: '31/38', 2023: '26/37', 2024: '27/36'}
+   exports: countries within 15%: {2017: '17/23', 2018: '17/24', 2019: '16/21', 2020: '12/20', 2021: '10/18', 2022: '8/18', 2023: '8/17', 2024: '5/14'}
+   made: countries within 15%: {2017: '27/31', 2018: '26/30', 2019: '26/29', 2020: '22/27', 2021: '19/24', 2022: '19/24', 2023: '16/22', 2024: '16/20'}
+B. Does replacing a quantity move the country total closer to JODI? (changes above 20 kb/d)
+                                sum  count
+side    reason                            
+exports implied price too high   11     16
+        implied price too low    14     18
+        quantity missing          2      4
+imports implied price too high    4     19
+        implied price too low     8     22
+        quantity missing          1      4
+C. Barrels per tonne reported by JODI (the project uses 7.33 for all)
+   {'SA': 7.32, 'RU': 7.36, 'IQ': 7.43, 'AE': 7.6, 'NG': 7.5, 'DZ': 8.0, 'CA': 7.37, 'CO': 7.08, 'EC': 7.0, 'VE': 7.0, 'BR': 7.18}
+   2019 world trade 45217 kb/d with 7.33, 45510 with each exporter's own factor
+D. Stock change inside a year, 2019 and 2020 (kb/d, countries over 50)
+   2018 {'KR': -62.0, 'QA': -73.0, 'SA': -109.0}
+   2019 {'MX': -61.0, 'SA': -137.0, 'US': -88.0}
+   2020 {'JP': -60.0, 'US': 172.0}
+E. Saudi Arabia around the September 2019 attack (JODI, kb/d; stocks in thousand barrels)
+FLOW_BREAKDOWN  INDPROD  TOTEXPSB     stock
+TIME_PERIOD                                
+2019-07          9580.0    6881.0  179796.0
+2019-08          9789.0    6880.0  172753.0
+2019-09          9129.0    6669.0  152482.0
+2019-10         10302.0    7057.0  168078.0
+2019-11          9890.0    7373.0  167013.0
+2019-12          9594.0    7373.0  155199.0
+F. Coverage table
+   node                      name  members  production_kbd production_vs_jodi  imports_kbd    imports_vs_jodi  exports_kbd     exports_vs_jodi  use_derived_kbd use_vs_jodi use_jodi_coverage   grade_2019 grades_2017_2024 stock_days_jodi spare_capacity_data
+    USA             United States        1           12248                -1%         5455               -20%         2539                -15%            15164         -8%              100%         good  G G G G G G G G              58                none
+    CHN                     China        1            3787                -1%         9909                -2%            3             no data            13693         -2%              100%         good  G G G G G G G G                                none
+  MEAST               Middle East       14           16376  +4% (47% covered)          438  -6% (46% covered)        10588   -8% (53% covered)             6226        +42%               37%    unchecked  ? ? ? ? ? ? ? ?                                none
+    RUS                    Russia        1           10847                +2%            1            no data         5449                 +4%             5400         -7%              100%         good  G G G G G G ? ?                                none
+    IND                     India        1             668                +0%         4418                -3%            3             no data             5082         -1%              100%         good  G G G G G G G G              10                none
+   SEUR           Southern Europe        8              78                -0%         3141               +11%           15               small             3204        +11%              100%         good  G G G F G G G G              29                none
+    SAU              Saudi Arabia        1            9981                +2%            1              small         6988                 -1%             2994         +3%              100%         good  F F G G G G G G              62                none
+ SEASIA            Southeast Asia       10            1202  -1% (79% covered)         2349  +7% (93% covered)          560  +52% (85% covered)             2991        -10%               57%    unchecked  G ? ? ? ? ? ? ?                                none
+    JPN                     Japan        1               4              small         2923                -2%            0               small             2927         -3%              100%         good  G G G G G G G G             127                none
+    KOR               South Korea        1               0              small         2902                -1%           22               small             2879         -2%              100%         good  G G G G G G G G              39                none
+   WEUR            Western Europe        8              31               +14%         2536               +44%          172               small             2395        +12%              100%         good  G G G F G F G F              16                none
+    CAN                    Canada        1            4408               +19%          599               -30%         2925                -12%             2082        +67%              100%         poor  P P P G F F P P              45                none
+    BRA                    Brazil        1            2788                -0%          189                +0%         1218                 -6%             1759     no data                0%    unchecked  ? G ? G G G ? ?                                none
+    DEU                   Germany        1              38                +0%         1280               -26%            1               small             1316        -26%              100%         fair  F F F F F F F F              85                none
+   NAFR              North Africa        7            3154  -0% (21% covered)            1               -99%         1876  +85% (12% covered)             1280        -24%               33%    unchecked  G G ? G G G G ?                                none
+   EEUR            Eastern Europe        7             108                +0%         1193                -8%           38                 -3%             1262         -7%               96%         good  G G G G ? G G G                                none
+    GBR            United Kingdom        5            1029                +2%         1015               +12%          880                 +5%             1164         +8%              100%         good  G G G F G G G G              27                none
+ NORDIC          Nordic Countries        9            1539                +0%          548                +0%         1074                 -1%             1013         -3%              100%         good  G G G G G G G G              41                none
+ BALKAN                   Balkans       11             123  +1% (71% covered)          869  +0% (94% covered)           17 small (39% covered)              974         -0%               93%         good  G G G G G G G G              30                none
+    FRA                    France        2              15              small          945                -3%            7               small              953         -4%              100%         good  G G G G G G G G              50                none
+    TWN                    Taiwan        1               0              small          934                +5%            0             no data              935         +5%              100%         good  F G G P P P P P              28                none
+  CASIA Central Asia and Caucasus        9            2907 +16% (90% covered)            7              small         2001                 +0%              913        +29%               17%    unchecked  ? ? ? ? ? ? ? ?                                none
+    IDN                 Indonesia        1             742                -0%          239               +14%           83                +13%              898         +3%              100%         good  G G G G G G G G               0                none
+  SCONE             Southern Cone        5             511                -5%          252               +18%           57                 -2%              705         -2%              100%         good  G G G ? ? ? ? ?              21                none
+    MEX                    Mexico        1            1731                +1%            1              small         1058                -12%              674        +14%              100%         good  G F G G F G G G              28                none
+ ANDEAN      Andean South America        5            2383  -9% (61% covered)           60  -8% (94% covered)         1874  +16% (24% covered)              569        -25%               40%    unchecked  ? ? ? ? ? ? ? ?                                none
+    AUS                 Australia        1             361                +7%          401               +22%          224                -10%              537        +16%              100%         fair  G G F F G G G G              25                none
+    ZAF              South Africa        1               1              small          366               -18%            0               small              367        -16%              100%         fair  P G F G F P P G              28                none
+  SASIA                South Asia        7              88            no data          175            no data            8             no data              254     no data                0%    unchecked  ? ? ? ? ? ? ? ?                                none
+    TUR                    Turkey        1              58                +0%          257               -59%           62               small              253        -62%              100%         poor  P 0 P P P P P P              68                none
+  CAMER           Central America        7              11            no data          217            no data            9               small              218         +0%                2%    unchecked  ? ? ? ? ? ? ? ?                                none
+  CARIB     Caribbean and Guianas       31             115            no data          151 -99% (24% covered)           52             no data              214         -6%               11%    unchecked  ? ? ? ? ? 0 ? 0                                none
+   WAFR               West Africa       17            2200  -1% (88% covered)            6 small (0% covered)         2004   -5% (89% covered)              203      +1313%               50%    unchecked  P ? ? ? 0 0 ? ?                                none
+   CAFR            Central Africa        9            2343  +5% (76% covered)           14              small         2166  +27% (80% covered)              192       +181%               28%    unchecked  ? ? ? ? ? ? ? ?                                none
+ BALTIC             Baltic States        3               1              small          172               -10%            1               small              172         -9%              100%         good  G G G G G G G G              12                none
+   EAFR               East Africa       20             157            no data           21            no data           70             no data              109     no data                0%    unchecked  ? ? ? ? ? ? ? ?                                none
+OCEANIA                   Oceania       26              45               +87%          107               -17%           53               +146%               99        -30%              100%         poor  F F P F F P ? 0              22                none
+    PRK               North Korea        1               0            no data            3            no data            0             no data                3     no data                0%    unchecked  0 0 ? ? ? ? ? 0                                none
+  EASIA           Other East Asia        2               0            no data            1            no data            0             no data                1     no data                0% no crude use  ? ? 0 ? ? ? ? ?                                none
+   SAFR           Southern Africa        4               0            no data            0            no data            0             no data                0     no data                0% no crude use  0 0 0 0 0 0 0 ?                                none
+G. Planned target-years by grade: {'good': 39, 'unchecked': 29, 'poor': 6, 'fair': 4, 'no crude use': 2} of 80

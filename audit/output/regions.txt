@@ -1,0 +1,20 @@
+SAU | 40 places | places 40 | lost 736.9 | passed on 87.5 | loss landing on a different place 0 | most barrels lost: CHN 171.8, JPN 91.9, IND 75.7, KOR 71.4
+SAU | Middle East split | places 53 | lost 763.4 | passed on 97.6 | loss landing on a different place 37.2 | most barrels lost: CHN 158.4, JPN 97.9, IND 75.8, KOR 71
+SAU | W. Europe split | places 47 | lost 737.2 | passed on 88.2 | loss landing on a different place 12.5 | most barrels lost: CHN 171.9, JPN 91.9, IND 75.4, KOR 71.4
+SAU | all regions split | places 243 | lost 766.1 | passed on 106.4 | loss landing on a different place 68.7 | most barrels lost: CHN 149, JPN 94.5, IND 73.1, KOR 67.9
+SAU | 40 places, high-price rows as reported | places 40 | lost 738.9 | passed on 87.2 | loss landing on a different place 8.5 | most barrels lost: CHN 170.7, JPN 92.7, IND 75.7, KOR 71.8
+RUS | 40 places | places 40 | lost 872.3 | passed on 71 | loss landing on a different place 0 | most barrels lost: CHN 166.1, EEUR 92.2, DEU 75.8, WEUR 74
+RUS | Middle East split | places 53 | lost 859.9 | passed on 51.1 | loss landing on a different place 29.2 | most barrels lost: CHN 154.3, EEUR 94.4, DEU 83.2, WEUR 78.1
+RUS | W. Europe split | places 47 | lost 871.4 | passed on 72.6 | loss landing on a different place 8.8 | most barrels lost: CHN 166.4, EEUR 92.2, WEUR 81.6, DEU 68.6
+RUS | all regions split | places 243 | lost 878.8 | passed on 86.4 | loss landing on a different place 56.7 | most barrels lost: CHN 142.3, EEUR 102.2, WEUR 74.9, DEU 65.2
+RUS | 40 places, high-price rows as reported | places 40 | lost 877.3 | passed on 73.1 | loss landing on a different place 6.2 | most barrels lost: CHN 168.1, EEUR 92.6, DEU 76.2, WEUR 74.7
+USA | 40 places | places 40 | lost 1029.4 | passed on 16.6 | loss landing on a different place 0 | most barrels lost: KOR 35.4, IND 22, DEU 21.2, CHN 17
+USA | Middle East split | places 53 | lost 1029.3 | passed on 14 | loss landing on a different place 5.5 | most barrels lost: KOR 34.1, IND 23.1, DEU 21.5, TWN 15.3
+USA | W. Europe split | places 47 | lost 1029.4 | passed on 13.9 | loss landing on a different place 10.1 | most barrels lost: KOR 34.8, IND 21.5, WEUR 16.2, DEU 16.2
+USA | all regions split | places 243 | lost 1042.8 | passed on 11.5 | loss landing on a different place 31.7 | most barrels lost: KOR 32.2, IND 19.4, WEUR 18.2, DEU 16.9
+USA | 40 places, high-price rows as reported | places 40 | lost 1033.8 | passed on 18.7 | loss landing on a different place 3 | most barrels lost: KOR 36, IND 22.6, DEU 21.5, CHN 18.7
+a 50% loss in MEAST removes 8187.8 kb/d; lost 1510.9
+a 50% loss in IQ removes 2360.2 kb/d; lost 208.5
+a 50% loss in AE removes 1714.2 kb/d; lost 125.6
+a 50% loss in KW removes 1400.3 kb/d; lost 86.4
+a 50% loss in IR removes 1466.7 kb/d; lost 201.9

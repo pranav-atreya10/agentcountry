@@ -1,0 +1,27 @@
+1. Reordered input, largest change in any shortage: 0
+2. Model production above EIA, 2018 [["TUR",22.3]]
+2. Model production above EIA, 2021 [["WAFR",13.9]]
+2. Model production above EIA, 2022 [["CARIB",47.9],["WAFR",28.9]]
+2. Model production above EIA, 2024 [["CARIB",11.2],["OCEANIA",3.3]]
+3. 40 targets, 30 days of stock: drawn 150178.1 refilled 396.4 (thousand b/d x months); fastest draw, share of use in one month, not the target: 54.2%
+4. 2019 buyers (>50 kb/d) with under 3 suppliers: CAMER:2 SASIA:2 | unused route room 88158 kb/d against spare exports 1322.4 kb/d: ratio 66.7
+4. 2023 buyers (>50 kb/d) with under 3 suppliers: none | unused route room 88841.3 kb/d against spare exports 1332.6 kb/d: ratio 66.7
+5. C's order to B by month, spare 50%: 10 20 15 15 15 15 | shipped 10 15 15 15 15 15
+5. passed on as spare goes 0 to 10%, SAU 132.2 69.1 52.5 87.5 58 33.9 21.2 9.9 6.6 1.2 0.4
+5. passed on as spare goes 0 to 10%, RUS 198.1 128.1 67.2 71 48.2 29 26.1 13.6 5.9 3 1.7
+6. orders to SAU   as % of normal: 100 100 100 76 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64
+6. orders to RUS   as % of normal: 100 100 100 103 120 120 120 120 120 120 120 120 120 120 120 120 120 120 120 120 120 120
+6. orders to MEAST as % of normal: 100 100 100 107 105 105 105 105 105 105 105 105 105 105 105 105 105 105 105 105 105 105
+6. orders to USA   as % of normal: 100 100 100 105 104 104 104 104 104 104 104 104 104 104 104 104 104 104 104 104 104 104
+6. orders to NAFR  as % of normal: 100 100 100 104 104 104 104 104 104 104 104 104 104 104 104 104 104 104 104 104 104 104
+6. world shortage % by month: 0 0 0.9 4.5 3.7 3.7 3.8 3.8 3.8 3.8 3.8 3.8 3.8 3.8 3.8 3.8 3.8 3.8 3.8 3.8 3.8 3.8
+7. Largest world shortage left in the last month: 5.27499008393099e-13 SASIA
+7. Misspelled setting 'stokDays': accepted silently
+7. Same run twice identical: true
+8. Planned runs: 6400 | with switching 0, where 'passed on' is 0 by definition: 1280
+9. SAU loses 30% of output, homePriority 0, exportHit 0: exports -30%, home -30%, barrels lost 2994.3 = exports 2096.3 + home 898, output able but unsold 0
+9. SAU loses 30% of output, homePriority 0, exportHit 1: exports -38%, home -11.4%, barrels lost 2994.3 = exports 2653.3 + home 340.9, output able but unsold 0
+9. SAU loses 30% of output, homePriority 0.5, exportHit 0: exports -36.4%, home -15%, barrels lost 2994.3 = exports 2545.3 + home 449, output able but unsold 0
+9. SAU loses 30% of output, homePriority 0.5, exportHit 1: exports -40.4%, home -5.7%, barrels lost 2994.3 = exports 2823.8 + home 170.5, output able but unsold 0
+9. SAU loses 30% of output, homePriority 1, exportHit 0: exports -42.9%, home -0%, barrels lost 2994.3 = exports 2994.3 + home 0, output able but unsold 0
+9. SAU loses 30% of output, homePriority 1, exportHit 1: exports -42.9%, home -0%, barrels lost 2994.3 = exports 2994.3 + home 0, output able but unsold 0

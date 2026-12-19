@@ -1,0 +1,44 @@
+1. NORMAL MONTH
+  month 0 SAU: produced 9980.9 + arrived 0.0 + from stock 0.0 = used 2993.3 + shipped 6987.6 + into stock 0.0 + unused 0.0 | normal use 2993.3, short 0.0 | orders received 6987.6
+  month 0 JPN: produced 4.1 + arrived 2921.9 + from stock 0.0 = used 2926.0 + shipped 0.0 + into stock 0.0 + unused 0.0 | normal use 2926.0, short 0.0 | orders received 0.0
+  month 0 USA: produced 12248.0 + arrived 5454.8 + from stock 0.0 = used 15163.9 + shipped 2538.9 + into stock 0.0 + unused 0.0 | normal use 15163.9, short 0.0 | orders received 2538.9
+2. SAUDI ARABIA LOSES 50% OF OUTPUT (month 2)
+  production 9980.9, normal exports 6987.6, use 2993.3, spare 3%, home priority 0.5
+  month 2 SAU: produced 5140.2 + arrived 0.0 + from stock 0.0 = used 2267.5 + shipped 2872.7 + into stock 0.0 + unused 0.0 | normal use 2993.3, short 725.9 | orders received 6987.6
+  month 3 SAU: produced 5140.2 + arrived 0.0 + from stock 0.0 = used 2419.7 + shipped 2720.5 + into stock 0.0 + unused 0.0 | normal use 2993.3, short 573.7 | orders received 5341.6
+  month 4 SAU: produced 5140.2 + arrived 0.0 + from stock 0.0 = used 2531.2 + shipped 2609.0 + into stock 0.0 + unused 0.0 | normal use 2993.3, short 462.1 | orders received 4443.0
+3. BUYERS COMPETE: Japan switches to Russia, Germany loses Russian oil
+  month 2 JPN: produced 4.1 + arrived 2921.9 + from stock 0.0 = used 2926.0 + shipped 0.0 + into stock 0.0 + unused 0.0 | normal use 2926.0, short 0.0 | orders received 0.0
+  month 2 RUS: produced 10847.4 + arrived 1.1 + from stock 0.0 = used 5400.3 + shipped 5448.2 + into stock 0.0 + unused 0.0 | normal use 5400.3, short 0.0 | orders received 5448.2
+  month 2 DEU: produced 37.7 + arrived 1279.2 + from stock 0.0 = used 1316.9 + shipped 0.0 + into stock 0.0 + unused 0.0 | normal use 1316.9, short 0.0 | orders received 0.0
+  month 3 JPN: produced 4.2 + arrived 2299.8 + from stock 0.0 = used 2304.0 + shipped 0.0 + into stock 0.0 + unused 0.0 | normal use 2926.0, short 622.0 | orders received 0.0
+  month 3 RUS: produced 10999.0 + arrived 1.1 + from stock 0.0 = used 5400.3 + shipped 5599.8 + into stock 0.0 + unused 0.0 | normal use 5400.3, short 0.0 | orders received 5599.8
+  month 3 DEU: produced 38.8 + arrived 1261.6 + from stock 0.0 = used 1300.4 + shipped 0.0 + into stock 0.0 + unused 0.0 | normal use 1316.9, short 16.5 | orders received 0.0
+  month 4 JPN: produced 4.2 + arrived 2453.5 + from stock 0.0 = used 2457.7 + shipped 0.0 + into stock 0.0 + unused 0.0 | normal use 2926.0, short 468.3 | orders received 0.0
+  month 4 RUS: produced 11010.8 + arrived 1.1 + from stock 0.0 = used 5400.3 + shipped 5611.6 + into stock 0.0 + unused 0.0 | normal use 5400.3, short 0.0 | orders received 6510.6
+  month 4 DEU: produced 38.8 + arrived 1229.6 + from stock 0.0 = used 1268.4 + shipped 0.0 + into stock 0.0 + unused 0.0 | normal use 1316.9, short 48.5 | orders received 0.0
+  month 5 JPN: produced 4.2 + arrived 2557.2 + from stock 0.0 = used 2561.5 + shipped 0.0 + into stock 0.0 + unused 0.0 | normal use 2926.0, short 364.6 | orders received 0.0
+  month 5 RUS: produced 11010.8 + arrived 1.1 + from stock 0.0 = used 5400.3 + shipped 5611.6 + into stock 0.0 + unused 0.0 | normal use 5400.3, short 0.0 | orders received 6510.6
+  month 5 DEU: produced 38.8 + arrived 1164.1 + from stock 0.0 = used 1202.9 + shipped 0.0 + into stock 0.0 + unused 0.0 | normal use 1316.9, short 113.9 | orders received 0.0
+  JPN: supplier, normal flow, then orders>shipped by month 2,3,4,5
+    MEAST    1544.6 1544.6>1544.6  1750.6>1689.5  1726.2>1687.0  1726.2>1687.0
+    SAU      1056.4 1056.4>434.3  807.6>411.3  649.1>381.1  649.1>381.1
+    RUS       147.0 147.0>147.0  166.6>166.6  353.9>305.1  353.9>305.1
+    USA        61.9 61.9>61.9  70.1>68.8  69.6>68.8  69.6>68.8
+    ANDEAN     34.6 34.6>34.6  39.2>39.1  39.2>39.1  39.2>39.1
+    SEASIA     25.6 25.6>25.6  29.0>21.5  26.0>20.5  26.0>21.8
+    CASIA      21.6 21.6>21.6  24.4>24.2  24.4>24.2  24.4>24.2
+    NAFR        8.1 8.1>8.1  9.1>9.1  9.1>9.1  9.1>9.1
+    AUS         7.4 7.4>7.4  8.4>8.0  8.2>6.9  8.2>7.1
+  DEU: supplier, normal flow, then orders>shipped by month 2,3,4,5
+    RUS       405.8 405.8>405.8  408.1>408.1  419.7>361.7  419.7>361.7
+    WEUR      160.2 160.2>160.2  161.1>147.5  155.6>140.6  155.6>72.4
+    GBR       146.5 146.5>146.5  147.3>147.3  151.5>138.2  151.5>135.5
+    NORDIC    139.3 139.3>139.3  140.1>140.1  144.1>138.0  144.1>135.0
+    WAFR       95.5 95.5>95.5  96.0>94.7  95.5>94.6  95.5>94.6
+    USA        83.4 83.4>83.4  83.8>82.3  83.2>82.2  83.2>82.2
+    NAFR       81.9 81.9>81.9  82.3>81.6  82.1>81.6  82.1>81.6
+    CASIA      39.4 39.4>39.4  39.6>39.3  39.5>39.3  39.5>39.3
+    EEUR       37.5 37.5>37.5  37.7>18.2  29.9>18.3  29.9>13.3
+  Buyers whose orders to Russia rose most, month 2 to 4: CHN +346.1, JPN +207.0, KOR +155.7, IND +102.8, SEASIA +80.4, SEUR +47.4
+  Japan after month 2: unfilled 622.1 x 40% = 248.8 to move, room on open routes 3731.0. Russia's part = 248.8 x 293.9 / 3731.0 = 19.6; order 147.0 -> 166.6

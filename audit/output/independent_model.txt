@@ -1,0 +1,2 @@
+480 runs. Largest difference in any place's shortage in any month: 2.55e-11 thousand barrels a day
+Largest world barrel imbalance over a whole run: 2.64e-09 thousand barrels a day x months

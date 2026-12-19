@@ -1,0 +1,16 @@
+as built                         SAU   default: lost 736.7, passed on 87.5 | wrong-way rise over spare 0-10%: 48.8 (start 132.2) | reversals over switching 10-80%: 6 of 13 | idle export ability month 7: 406.6
+as built                         RUS   default: lost 871.9, passed on 71 | wrong-way rise over spare 0-10%: 19.3 (start 198.1) | reversals over switching 10-80%: 6 of 13 | idle export ability month 7: 460.3
+as built                         USA   default: lost 1029.2, passed on 16.6 | wrong-way rise over spare 0-10%: 43.8 (start 100.4) | reversals over switching 10-80%: 4 of 13 | idle export ability month 7: 362.9
+as built                         MEAST default: lost 1510.7, passed on 81.3 | wrong-way rise over spare 0-10%: 143.4 (start 231.8) | reversals over switching 10-80%: 4 of 13 | idle export ability month 7: 829.7
+open if at least 95% delivered   SAU   default: lost 744.9, passed on 76.2 | wrong-way rise over spare 0-10%: 8.7 (start 263.9) | reversals over switching 10-80%: 4 of 13 | idle export ability month 7: 614.8
+open if at least 95% delivered   RUS   default: lost 868.2, passed on 136.6 | wrong-way rise over spare 0-10%: 0 (start 441.4) | reversals over switching 10-80%: 5 of 13 | idle export ability month 7: 608.8
+open if at least 95% delivered   USA   default: lost 1050.1, passed on 53.8 | wrong-way rise over spare 0-10%: 0 (start 341.9) | reversals over switching 10-80%: 0 of 13 | idle export ability month 7: 414.5
+open if at least 95% delivered   MEAST default: lost 1539.1, passed on 178.7 | wrong-way rise over spare 0-10%: 30.9 (start 470.2) | reversals over switching 10-80%: 4 of 13 | idle export ability month 7: 1131.9
+room x share delivered^10        SAU   default: lost 750, passed on 71 | wrong-way rise over spare 0-10%: 0 (start 311.1) | reversals over switching 10-80%: 0 of 13 | idle export ability month 7: 559.6
+room x share delivered^10        RUS   default: lost 879.1, passed on 154.4 | wrong-way rise over spare 0-10%: 0 (start 536.7) | reversals over switching 10-80%: 0 of 13 | idle export ability month 7: 562.1
+room x share delivered^10        USA   default: lost 1049.2, passed on 51.8 | wrong-way rise over spare 0-10%: 0 (start 344.5) | reversals over switching 10-80%: 0 of 13 | idle export ability month 7: 420.7
+room x share delivered^10        MEAST default: lost 1521.4, passed on 236.9 | wrong-way rise over spare 0-10%: 0 (start 489.2) | reversals over switching 10-80%: 0 of 13 | idle export ability month 7: 1205.7
+room x share delivered^30        SAU   default: lost 735.5, passed on 73.4 | wrong-way rise over spare 0-10%: 0 (start 266) | reversals over switching 10-80%: 0 of 13 | idle export ability month 7: 593.6
+room x share delivered^30        RUS   default: lost 862.8, passed on 142.8 | wrong-way rise over spare 0-10%: 0 (start 455.5) | reversals over switching 10-80%: 0 of 13 | idle export ability month 7: 551.7
+room x share delivered^30        USA   default: lost 1046.8, passed on 51.9 | wrong-way rise over spare 0-10%: 0 (start 325.9) | reversals over switching 10-80%: 0 of 13 | idle export ability month 7: 409.7
+room x share delivered^30        MEAST default: lost 1498.5, passed on 217 | wrong-way rise over spare 0-10%: 0 (start 384) | reversals over switching 10-80%: 2 of 13 | idle export ability month 7: 1144.2

@@ -1,0 +1,84 @@
+side,reason,year,country,jodi_kbd,gap_with_replacement,gap_with_reported,replacement_closer
+imports,implied price too low,2017,DE,1832.184,-0.177,-0.146,False
+imports,implied price too low,2017,MY,209.059,0.280,0.767,True
+imports,implied price too low,2018,CN,9266.224,-0.034,-0.027,False
+imports,implied price too low,2018,DE,1720.402,-0.173,-0.145,False
+imports,implied price too low,2018,TH,942.292,0.146,0.173,True
+imports,implied price too low,2019,DE,1736.631,-0.263,-0.237,False
+imports,implied price too low,2019,SG,847.680,0.165,0.194,True
+imports,implied price too low,2020,DE,1666.009,-0.171,-0.141,False
+imports,implied price too low,2020,GB,713.542,0.383,0.430,True
+imports,implied price too low,2020,JP,2433.386,0.005,0.014,True
+imports,implied price too low,2020,SG,752.988,0.164,0.281,True
+imports,implied price too low,2021,CN,10299.432,-0.037,-0.031,False
+imports,implied price too low,2021,DE,1640.117,-0.234,-0.201,False
+imports,implied price too low,2022,CN,10202.614,-0.065,-0.028,False
+imports,implied price too low,2022,DE,1781.935,-0.208,-0.175,False
+imports,implied price too low,2022,JP,2727.545,-0.040,-0.029,False
+imports,implied price too low,2023,CN,11312.165,-0.082,-0.047,False
+imports,implied price too low,2023,DE,1561.213,-0.241,-0.206,False
+imports,implied price too low,2023,TH,957.117,0.042,4.886,True
+imports,implied price too low,2024,CN,11068.710,-0.093,-0.036,False
+imports,implied price too low,2024,DE,1689.315,-0.257,-0.220,False
+imports,implied price too low,2024,TH,972.140,0.052,2.658,True
+imports,implied price too high,2017,IT,1340.355,0.326,0.113,False
+imports,implied price too high,2017,TW,851.872,0.185,0.068,False
+imports,implied price too high,2018,CA,743.254,-0.202,-0.235,True
+imports,implied price too high,2018,IT,1252.193,0.359,0.121,False
+imports,implied price too high,2018,TW,880.084,0.159,0.045,False
+imports,implied price too high,2019,IT,1274.107,0.295,0.140,False
+imports,implied price too high,2019,TH,931.865,-0.074,-0.600,True
+imports,implied price too high,2020,FR,666.944,0.040,-0.016,False
+imports,implied price too high,2020,IT,1013.734,0.410,0.148,False
+imports,implied price too high,2020,KR,2660.576,0.069,-0.001,False
+imports,implied price too high,2020,TH,837.346,0.212,0.004,False
+imports,implied price too high,2021,BN,136.705,0.490,0.268,False
+imports,implied price too high,2021,CN,10299.432,-0.037,-0.043,True
+imports,implied price too high,2021,IT,1143.011,0.298,0.092,False
+imports,implied price too high,2021,RO,140.373,0.196,-0.113,False
+imports,implied price too high,2023,IN,4671.502,0.023,0.012,False
+imports,implied price too high,2023,SG,797.700,0.182,0.115,False
+imports,implied price too high,2024,CA,658.154,-0.217,-0.255,True
+imports,implied price too high,2024,IT,1128.413,0.392,0.085,False
+imports,quantity missing,2019,ES,1339.020,-0.045,-0.225,True
+imports,quantity missing,2019,TW,887.596,0.053,-0.022,False
+imports,quantity missing,2020,TW,738.898,0.643,-0.019,False
+imports,quantity missing,2021,TW,760.258,0.983,0.415,False
+exports,implied price too low,2017,GB,693.051,0.338,0.758,True
+exports,implied price too low,2017,KZ,1370.878,-0.039,0.014,False
+exports,implied price too low,2018,KZ,1401.160,-0.013,0.026,True
+exports,implied price too low,2018,MY,357.402,0.321,0.519,True
+exports,implied price too low,2018,RU,5207.179,0.029,0.034,True
+exports,implied price too low,2019,KZ,1411.133,-0.043,0.000,False
+exports,implied price too low,2020,KZ,1416.832,0.059,0.096,True
+exports,implied price too low,2020,SA,6664.750,0.013,0.017,True
+exports,implied price too low,2021,CA,3188.339,0.258,0.271,True
+exports,implied price too low,2021,KZ,1323.118,0.007,0.055,True
+exports,implied price too low,2022,KZ,1315.173,-0.143,-0.098,False
+exports,implied price too low,2022,MY,203.378,1.054,2.737,True
+exports,implied price too low,2023,KW,1567.583,0.038,0.305,True
+exports,implied price too low,2023,KZ,1424.546,-0.160,-0.121,False
+exports,implied price too low,2023,MY,210.655,1.798,4.229,True
+exports,implied price too low,2023,SA,6664.583,0.027,0.260,True
+exports,implied price too low,2024,KZ,1425.675,0.100,0.145,True
+exports,implied price too low,2024,MY,218.123,2.274,5.172,True
+exports,implied price too high,2017,KW,2008.583,-0.119,-0.130,True
+exports,implied price too high,2017,KZ,1370.878,-0.039,-0.248,True
+exports,implied price too high,2018,AO,1387.083,0.071,0.041,False
+exports,implied price too high,2018,KZ,1401.160,-0.013,-0.225,True
+exports,implied price too high,2019,AU,248.965,-0.101,-0.182,True
+exports,implied price too high,2019,KZ,1411.133,-0.043,-0.184,True
+exports,implied price too high,2019,SA,7037.083,-0.007,-0.032,True
+exports,implied price too high,2020,GB,727.112,0.195,0.139,False
+exports,implied price too high,2020,KZ,1416.832,0.059,-0.176,True
+exports,implied price too high,2020,NG,1449.333,0.153,0.115,False
+exports,implied price too high,2020,RU,4616.956,0.067,0.024,False
+exports,implied price too high,2020,US,3168.101,-0.028,-0.051,True
+exports,implied price too high,2021,KZ,1323.118,0.007,-0.204,True
+exports,implied price too high,2021,SA,6222.333,0.000,-0.005,True
+exports,implied price too high,2023,MY,210.655,1.798,1.595,False
+exports,implied price too high,2024,KZ,1425.675,0.100,-0.143,True
+exports,quantity missing,2019,IQ,3963.500,-0.068,-0.091,True
+exports,quantity missing,2019,SA,7037.083,-0.007,-0.029,True
+exports,quantity missing,2022,NG,1071.833,0.306,0.246,False
+exports,quantity missing,2024,NG,1101.000,0.218,0.199,False
