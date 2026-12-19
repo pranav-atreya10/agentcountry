@@ -13,7 +13,7 @@
   const data = isNode ? require("./oil-data.js") : root.OIL_DATA;
   const ROUTE_GROWTH = 3;      // a route can carry up to 3 times its normal flow. No source: test other values
   const SETTINGS = {
-    target: "SAU", severity: 0.5, switching: 0.4, spare: 0.03, homePriority: 0.5, stockDays: 0,
+    target: "SAU", severity: 0.5, switching: 0.4, spare: 0.03, homePriority: 0.5, stockDays: 0, exportHit: 0,
     startStep: 2, duration: 6, repair: 4, returnRate: 0.3, steps: 30, affectedAt: 0.02,
   };
 

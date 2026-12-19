@@ -6,6 +6,14 @@
   const NS = "http://www.w3.org/2000/svg";
   const LABEL = { normal: "Normal", disrupted: "Disrupted", direct: "Short (direct)", indirect: "Short (indirect)" };
   const CHART = { left: 34, right: 890, top: 8, bottom: 100 };
+  const off = (v) => `${Math.abs(Math.round(v * 100))}% ${v < 0 ? "below" : "above"}`;
+  const GRADE = {
+    good: (v) => `Good. Crude use is ${off(v)} what JODI reports.`,
+    fair: (v) => `Fair. Crude use is ${off(v)} what JODI reports.`,
+    poor: (v) => `Poor. Crude use is ${off(v)} what JODI reports. Do not draw conclusions about this place.`,
+    unchecked: () => "Unchecked. JODI covers too little of this place to compare.",
+    "no crude use": () => "Almost no crude oil is used here.",
+  };
   const percent = (x) => Math.round(x * 100) + "%";
   const blend = (a, b, t) => a + (b - a) * t;
   const $ = (id) => document.getElementById(id);
@@ -19,7 +27,6 @@
 
   // Map areas: [name, left, top, width] in map units. The height follows from the shape of the drawing.
   const WIDTH = 1000, HEIGHT = 486;
-  const CHANGE = 1.5;                        // smaller changes in flow (units) are drawn as normal
   const AREAS = [
     ["World", 75, 12, 925], ["Europe", 418, 78, 250], ["Africa and Middle East", 330, 175, 490],
     ["Americas", 40, 100, 670], ["Asia and Pacific", 450, 120, 590],
@@ -29,7 +36,13 @@
     const svg = $("network"), land = $("land");
     const at = new Map(network.countries.map((c) => [c.id, c]));
     const spot = new Map(network.countries.map((c) => [c.id, geography.project(c.at)]));
-    const width = (flow) => flow * 0.075;
+    // Real flows are much larger numbers than synthetic ones, so line widths are scaled. Results are not.
+    const scaleBy = network.scale || 1, real = Boolean(network.real), StepName = real ? "Month" : "Step", stepName = StepName.toLowerCase();
+    const CHANGE = 1.5 * scaleBy;            // smaller changes in flow are drawn as normal
+    const FAINT = real ? 100 : 0;            // smaller routes are drawn only when their place is selected
+    const width = (flow) => flow * 0.075 / scaleBy;
+    const metShare = (used, need) => (need > 1e-9 ? used / need : 1);
+    const amount = (x, perStep) => real ? (x * perStep / 1000).toLocaleString("en-US", { maximumFractionDigits: x * perStep < 10000 ? 1 : 0 }) + " million barrels" : Math.round(x).toLocaleString("en-US") + " units";
     svg.setAttribute("viewBox", `0 0 ${WIDTH} ${HEIGHT}`);
     let focus = null, zone = AREAS[0], scale = 1, clockNow = 0;
 
@@ -137,7 +150,7 @@
     function fillCard() {
       const c = at.get(focus), names = (codes) => codes.map((k) => geography.NAMES[k]).sort((a, b) => a.localeCompare(b, "en")).join(", ");
       $("card-name").textContent = c.name;
-      $("card-type").textContent = c.type === "country" ? "Single country" : `Region containing ${c.countries.length} countries`;
+      $("card-type").textContent = c.type === "country" ? "Single country" : c.countries.length ? `Region containing ${c.countries.length} countries` : "Region of territories";
       const box = $("card-members");
       box.textContent = "";
       const part = (title, text) => {
@@ -148,15 +161,29 @@
       if (c.type === "region") part("Countries", names(c.countries));
       part("Territories included", names(c.territories));
       const list = (mine, other) => network.routes.filter((r) => r[mine] === focus && r[2] > 0).map((r) => at.get(r[other]).name).join(", ");
-      part("Buys from (synthetic)", list(1, 0));
-      part("Sells to (synthetic)", list(0, 1));
+      if (!real) {
+        part("Buys from (synthetic)", list(1, 0));
+        part("Sells to (synthetic)", list(0, 1));
+      } else {
+        const kbd = (x) => Math.round(x).toLocaleString("en-US"), q = c.quality;
+        const top = (mine, other) => {
+          const all = network.routes.filter((r) => r[mine] === focus).sort((a, b) => b[2] - a[2]), total = all.reduce((t, r) => t + r[2], 0);
+          const shown = all.slice(0, 5).map((r) => `${at.get(r[other]).name} ${Math.max(1, Math.round(100 * r[2] / total))}%`);
+          return all.length ? `${kbd(total)} in total. ${shown.join(", ")}${all.length > 5 ? `, and ${all.length - 5} more` : ""}` : "None recorded";
+        };
+        part("Thousand barrels a day", `Produces ${kbd(q.produced)}. Uses ${kbd(c.demand)} (worked out, not measured).`);
+        part("Imports", top(1, 0));
+        part("Exports", top(0, 1));
+        part("How far to trust this", GRADE[q.grade](q.vsJodi));
+        if (q.stockDays !== null) part("Reported stocks (JODI)", `About ${q.stockDays} days of use. Not all of it is usable.`);
+      }
       cardState();
     }
 
     function cardState() {
       if (!focus) return;
       const i = run.net.index.get(focus), f = run.frames[Math.floor(shown)];
-      $("card-state").textContent = `${LABEL[f.status[i]]}. ${percent(f.consumed[i] / run.net.demand[i])} of demand met at step ${f.step}.`;
+      $("card-state").textContent = `${LABEL[f.status[i]]}. ${percent(metShare(f.consumed[i], run.net.demand[i]))} of demand met in ${stepName} ${f.step}.`;
       const already = i === run.target;
       $("card-disrupt").disabled = already;
       $("card-disrupt").textContent = already ? "Selected for disruption" : "Disrupt this place";
@@ -180,7 +207,7 @@
     const px = (step) => CHART.left + (CHART.right - CHART.left) * step / (run.frames.length - 1);
     const py = (share) => CHART.bottom - (CHART.bottom - CHART.top) * share / top;
 
-    const describe = (f) => `Step ${f.step}: ${(f.shortageShare * 100).toFixed(1)}% of demand not met`;
+    const describe = (f) => `${StepName} ${f.step}: ${(f.shortageShare * 100).toFixed(1)}% of demand not met`;
     chart.addEventListener("pointermove", (e) => {
       const box = chart.getBoundingClientRect();
       const x = (e.clientX - box.left) / box.width * 900;
@@ -190,8 +217,11 @@
     chart.addEventListener("pointerleave", () => { $("tip").textContent = describe(run.frames[Math.floor(shown)]); });
 
     /** Called once for each new run. */
-    function load(newRun) {
+    function load(newRun, measures) {
       run = newRun;
+      const perStep = run.settings.stepDays, scaled = (million) => real ? amount(million * 1000 / perStep, perStep) : amount(million * 1000 / perStep);
+      $("passed").textContent = scaled(measures.passedOn);
+      $("passed-note").textContent = `Extra shortage at places that do worse because others switch. Switching spares other places ${scaled(measures.relieved)}`;
       const worst = Math.max(...run.frames.map((f) => f.shortageShare));
       top = [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1].find((v) => v >= worst * 1.05) || 1;
       grid.textContent = "";
@@ -216,9 +246,9 @@
       clockNow = clock;
       routes.forEach((r, k) => {
         const flow = blend(f.shipped[k], g.shipped[k], t), mine = focus !== null && (r.from === focus || r.to === focus);
-        const extra = flow > r.flow + CHANGE, less = flow < r.flow - CHANGE, on = flow > 0.15;
+        const extra = flow > r.flow + CHANGE, less = flow < r.flow - CHANGE, on = flow > 0.15 * scaleBy || (mine && flow > 0.15);
         const notable = extra || less || mine;
-        if (!notable && r.flow === 0) { r.g.style.display = "none"; return; }
+        if (!notable && (r.flow === 0 || r.flow < FAINT)) { r.g.style.display = "none"; return; }
         r.g.style.display = "";
         r.g.setAttribute("class", focus !== null && !mine ? "away" : "");
         r.unused.style.display = mine && r.flow === 0 && !on ? "" : "none";
@@ -228,22 +258,22 @@
         if (!on) return;
         r.line.setAttribute("stroke-width", Math.max(0.8, width(flow)));
         r.line.setAttribute("class", "flow" + (extra ? " extra" : less ? " less" : mine ? " near" : ""));
-        r.dots.setAttribute("stroke-width", Math.min(3.4, 1.6 + flow * 0.04));
+        r.dots.setAttribute("stroke-width", Math.min(3.4, 1.6 + flow * 0.04 / scaleBy));
         r.dots.setAttribute("stroke-dashoffset", -(clock * 30) % 16.1);
       });
 
       nodes.forEach((n, i) => {
-        const met = blend(f.consumed[i], g.consumed[i], t) / demand[i], state = f.status[i];
+        const met = metShare(blend(f.consumed[i], g.consumed[i], t), demand[i]), state = f.status[i];
         n.ring.setAttribute("class", "ring " + state);
         n.ring.setAttribute("stroke-dashoffset", 100 * (1 - met));
         n.value.textContent = Math.round(met * 100);
         n.value.setAttribute("y", state === "disrupted" ? 8 : 4);
         n.g.classList.toggle("down", state === "disrupted");
         n.cross.style.display = state === "disrupted" ? "" : "none";
-        n.g.setAttribute("aria-label", `${network.countries[i].name}: ${LABEL[state]}, ${percent(f.consumed[i] / demand[i])} of demand met. Select for details.`);
+        n.g.setAttribute("aria-label", `${network.countries[i].name}: ${LABEL[state]}, ${percent(metShare(f.consumed[i], demand[i]))} of demand met. Select for details.`);
         rows[i].mark.className = state;
         rows[i].state.textContent = LABEL[state];
-        rows[i].met.textContent = percent(f.consumed[i] / demand[i]);
+        rows[i].met.textContent = demand[i] > 1 || !real ? percent(metShare(f.consumed[i], demand[i])) : "no use";
       });
 
       const points = run.frames.slice(0, i0 + 1).map((q) => `${px(q.step)} ${py(q.shortageShare)}`);
@@ -259,11 +289,11 @@
     function report(step) {
       const f = run.frames[step], name = network.countries[run.target].name;
       const normalSoFar = run.totalDemand * (step + 1);
-      $("lost").textContent = Math.round(f.lostSoFar).toLocaleString("en-US") + " units";
-      $("lost-note").textContent = `${(100 * f.lostSoFar / normalSoFar).toFixed(1)}% of all demand up to this step`;
+      $("lost").textContent = amount(f.lostSoFar, run.settings.stepDays);
+      $("lost-note").textContent = `${(100 * f.lostSoFar / normalSoFar).toFixed(1)}% of all demand up to this ${stepName}`;
       const indirect = f.status.filter((s) => s === "indirect").length;
       $("affected").textContent = `${f.affectedNow} of ${network.countries.length - 1}`;
-      $("affected-note").textContent = `${indirect} do not buy from ${name}. ${f.affectedEver} affected at some point.`;
+      $("affected-note").textContent = `${indirect} ${real ? "buy little or nothing" : "do not buy"} from ${name}. ${f.affectedEver} affected at some point.`;
       $("recovery").textContent = f.recovery === null ? "No shortage yet" : percent(f.recovery);
       $("recovery-bar").style.width = percent(f.recovery || 0);
       $("recovery-note").textContent = "How far the shortage has come down from its worst point";
@@ -274,15 +304,15 @@
 
     function story(f, name, indirect, step) {
       const places = (n) => n + (n === 1 ? " other place is" : " other places are");
-      if (run.settings.severity === 0) return `Step ${step}. Severity is 0%, so trade stays normal.`;
-      if (step < run.settings.startStep) return `Step ${step}. Normal trade. The disruption in ${name} begins at step ${run.settings.startStep}.`;
+      if (run.settings.severity === 0) return `${StepName} ${step}. Severity is 0%, so trade stays normal.`;
+      if (step < run.settings.startStep) return `${StepName} ${step}. Normal trade. The disruption in ${name} begins in ${stepName} ${run.settings.startStep}.`;
       const working = f.shock > 1e-9 ? `${name} is working at ${percent(1 - f.shock)}.` : `${name} is fully repaired.`;
       if (f.affectedNow === 0) {
-        if (f.shortage[run.target] > 0.02 * run.net.demand[run.target]) return `Step ${step}. ${working} Only ${name} itself is short so far.`;
-        return `Step ${step}. ${working} No country is short.`;
+        if (f.shortage[run.target] > 0.02 * run.net.demand[run.target]) return `${StepName} ${step}. ${working} Only ${name} itself is short so far.`;
+        return `${StepName} ${step}. ${working} No country is short.`;
       }
       const spread = indirect ? ` ${indirect} of them ${indirect === 1 ? "does" : "do"} not normally buy from ${name}.` : f.affectedNow === 1 ? " It buys from there directly." : " All of them buy from there directly.";
-      return `Step ${step}. ${working} ${places(f.affectedNow)} short of supply.${spread}`;
+      return `${StepName} ${step}. ${working} ${places(f.affectedNow)} short of supply.${spread}`;
     }
 
     layout();

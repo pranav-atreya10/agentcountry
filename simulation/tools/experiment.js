@@ -29,7 +29,7 @@ if (require.main === module) {
     process.stdout.write(JSON.stringify({
       result, settings: run.settings, ids: run.net.ids, demand: run.net.demand, production: run.net.production,
       exportsOf: run.net.exportsOf, importsOf: run.net.importsOf, routes: run.net.routes, target: run.target,
-      shock: run.frames.map((f) => f.shock), worstMonthlyShare: Math.max(...run.frames.map((f) => Math.max(...f.shortage.map((x, i) => (run.net.demand[i] > 1 ? x / run.net.demand[i] : 0))))),
+      shock: run.frames.map((f) => f.shock), arrivals: run.frames.map((f) => f.arrivals), worstMonthlyShare: Math.max(...run.frames.map((f) => Math.max(...f.shortage.map((x, i) => (run.net.demand[i] > 1 ? x / run.net.demand[i] : 0))))),
     }));
   } else {
     const file = path.resolve(process.argv[2]), plan = JSON.parse(fs.readFileSync(file, "utf8"));

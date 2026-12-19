@@ -54,7 +54,7 @@ class Benchmark(unittest.TestCase):
     def test_four_node_example_worked_by_hand(self):
         # A sold 10 to C and stops. B sells 10 to D and may sell to C. Goods already sent cover step 0.
         # Afterwards 10 units a step must serve 20 of demand: 10 short a step, and the fairest split is half each.
-        sc = {"settings": {"stockDays": 0, "stepDays": 1000, "spare": 0}, "ids": list("ABCD"), "demand": [0, 0, 10, 10],
+        sc = {"settings": {"stockDays": 0, "stepDays": 1000, "spare": 0, "exportHit": 1}, "ids": list("ABCD"), "demand": [0, 0, 10, 10],
               "production": [10, 10, 0, 0], "exportsOf": [10, 10, 0, 0], "importsOf": [0, 0, 10, 10], "target": 0, "shock": [1, 1, 1],
               "routes": [{"from": 0, "to": 2, "capacity": 10}, {"from": 1, "to": 3, "capacity": 10}, {"from": 1, "to": 2, "capacity": 10}]}
         best = benchmark(sc)

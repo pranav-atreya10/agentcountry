@@ -1,4 +1,33 @@
-# Trade cascade simulator (prototype)
+# Crude-oil cascade simulator (prototype)
+
+## Version 3: what changed (19 December 2026)
+The page now opens on **real crude-oil trade for 2019**. The invented network from version 2 is still there: choose "Synthetic (invented)". Everything below this section describes version 2's synthetic network, and its rules still apply except as listed here.
+
+| | Real oil network | Synthetic network |
+|---|---|---|
+| Built by | `js/oil-network.js` from `js/oil-data.js` | `js/data.js` |
+| Unit | Thousand barrels a day | Invented units |
+| One step | One month | No real length |
+| Size of places | From data | All equal |
+| A disruption cuts | Production only (`exportHit` 0) | Production and export ability (`exportHit` 1) |
+
+**New in the model**
+- **Stocks** (`stockDays`): fill a gap at home, are never exported, and refill only from goods that arrive and are not needed. 0 by default.
+- **`exportHit`**: version 2 lowered a disrupted seller's export limit and then rationed its smaller output as well, so a 30% loss could cut its exports by 40%. That can fit a closed port but not lost production, so it is off for oil.
+- **Stricter input checks**, and places that use no oil are never counted as short.
+- With these parts off, results equal version 2 exactly. A test checks this.
+
+**Key measure: passed on by switching.** Each disruption is run twice, with and without switching. A place that loses more when everybody may switch has had a shortage passed on to it. Definitions are in `js/metrics.js`.
+
+**Know before using it**
+- Demand is fixed, so total shortage is simply the lost supply that spare output and stocks do not replace. The network mostly decides **who** is short.
+- Each route can grow to 3 times its normal flow, and no new route can open. Both are assumptions.
+- Spare capacity is the same share everywhere. In reality a few producers hold most of it.
+- At exactly 100% switching, a buyer that has moved every order away from a failed seller tries it again. Use 80% or less in experiments.
+
+---
+
+# Version 2: the synthetic network
 
 An interactive world map of how a supply failure in one place can spread through a trade network.
 
@@ -6,10 +35,10 @@ An interactive world map of how a supply failure in one place can spread through
 
 ## Run it
 
-Double-click `index.html`, or in Terminal:
+Double-click `index.html`, or in Terminal, from the project folder:
 
 ```
-open /Users/pranav/Documents/agentcountry/simulation/index.html
+open simulation/index.html
 ```
 
 No install, internet or server is needed. Check the model and the geography (needs Node.js, from the project folder, about 20 seconds):
@@ -30,9 +59,9 @@ Germany is the starting choice only because it has many close neighbors, so ther
 
 ## Geography
 
-There are **38 nodes**: 17 countries on their own (circles) and 21 regions (rounded squares). Together they hold 197 countries, each in exactly one node, plus 46 territories. The full list is in [GEOGRAPHY.md](GEOGRAPHY.md).
+There are **40 nodes**: 19 countries on their own (circles) and 21 regions (rounded squares). Together they hold 197 countries, each in exactly one node, plus 46 territories. The full list is in [GEOGRAPHY.md](GEOGRAPHY.md).
 
-**On their own:** Australia, Brazil, Canada, China, France, Germany, India, Indonesia, Japan, Mexico, Russia, Saudi Arabia, South Africa, South Korea, Turkey, United Kingdom, United States.
+**On their own:** Australia, Brazil, Canada, China, France, Germany, India, Indonesia, Japan, Mexico, North Korea, Russia, Saudi Arabia, South Africa, South Korea, Taiwan, Turkey, United Kingdom, United States.
 
 | Area | Regions |
 |---|---|
@@ -43,7 +72,7 @@ There are **38 nodes**: 17 countries on their own (circles) and 21 regions (roun
 
 **How places were assigned**
 1. The base is the UN M49 standard, the UN's own geographic classification.
-2. The 17 major countries are taken out and stand alone.
+2. The 19 standalone countries are taken out and stand alone.
 3. Some M49 groups were split or adjusted, for example to separate the Balkans. Every change is listed at the end of [GEOGRAPHY.md](GEOGRAPHY.md).
 4. A territory goes with the region it is in. If that area has no region here (North America, and the islands around Britain), it goes with the country that administers it.
 
@@ -51,11 +80,9 @@ There are **38 nodes**: 17 countries on their own (circles) and 21 regions (roun
 
 **Map details:** positions are approximate. A region's marker sits in one representative spot, not at its exact center. The projection (Miller) makes places far from the equator look larger than they are. Natural Earth draws Crimea with Russia; here it is drawn with Ukraine, to match the UN.
 
-**Worth considering as extra standalone countries** (not added, your decision):
-- **Italy and Argentina.** The 17 countries are exactly the G20's member countries without these two. Adding them would give you a simple published rule for who stands alone.
-- **Taiwan.** It is grouped with Mongolia and North Korea, whose economies are very different from it.
+Taiwan and North Korea stand alone and Mongolia is in Central Asia since version 3. The 38-node version is in `../archive/simulator_v2_38_nodes/`.
 
-To add one, move its code out of its region in `js/geography.js` and give it its own line. Routes rebuild themselves. Then run the two commands at the top of that file, and rebuild `js/map.js` (see `tools/build.js`).
+To add one, move its code out of its region in `js/geography.js` and give it its own line. Routes rebuild themselves. Then run the two commands at the top of that file, rebuild `js/map.js` (see `tools/build.js`), and rebuild the oil data (`src/build_oil_network.py`).
 
 **Sources** (accessed 2026-12-13)
 - UN Statistics Division, M49 standard: https://unstats.un.org/unsd/methodology/m49/overview/

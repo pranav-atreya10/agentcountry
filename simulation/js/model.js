@@ -7,7 +7,7 @@
  *
  * ONE STEP, in order:
  *   1. Output.    Each country can produce up to its normal production plus a
- *                 little spare. A disruption cuts production AND the most it can export.
+ *                 little spare. A disruption cuts production, and with exportHit also the most it can export.
  *   2. Supply.    Supply on hand = possible production + goods that arrived since
  *                 the last step. (Goods take one step to arrive, which is why
  *                 shortages spread in waves.)
@@ -33,7 +33,9 @@
     repair: 8,            // steps to return to normal in a straight line
     returnRate: 0.3,      // share of the gap back to usual suppliers closed per step
     steps: 50,            // length of the run
+    exportHit: 1,         // 1 = the disruption also damages export ability (ports). 0 = only production falls
     stockDays: 0,         // usable stocks at the start, in days of normal use
+    shockPath: null,      // optional: the share lost at every step, used instead of the five shock settings
     stepDays: 30.4,       // length of one step, only used to turn stock days into amounts
     affectedAt: 0.02,     // "affected" = short by at least this share of demand
   };
@@ -66,6 +68,7 @@
 
   /** How much of the disruption is active at this step (0 to severity). */
   function shockAt(step, s) {
+    if (s.shockPath) return s.shockPath[step] || 0;
     const t = step - s.startStep;
     if (t < 0) return 0;
     if (t < s.duration) return s.severity;
@@ -81,11 +84,12 @@
     const n = net.ids.length;
     const target = net.index.get(s.target);
     if (target === undefined) throw new Error("Unknown country " + s.target);
-    for (const key of ["severity", "switching", "homePriority", "returnRate"])
+    for (const key of ["severity", "switching", "homePriority", "returnRate", "exportHit"])
       if (!(s[key] >= 0 && s[key] <= 1)) throw new Error(key + " must be between 0 and 1");
     for (const key of ["spare", "stockDays", "startStep", "duration", "repair", "affectedAt"])
       if (!(s[key] >= 0 && s[key] < Infinity)) throw new Error(key + " must be 0 or more");
     if (!(Number.isInteger(s.steps) && s.steps > 0)) throw new Error("steps must be a whole number above 0");
+    if (s.shockPath && !s.shockPath.every((x) => x >= 0 && x <= 1)) throw new Error("shockPath values must be between 0 and 1");
     if (!(s.stepDays > 0)) throw new Error("stepDays must be above 0");
 
     const directBuyers = new Set(routes.filter((r) => r.from === target && r.flow > net.directShare * demand[r.to]).map((r) => r.to));
@@ -111,7 +115,7 @@
         const working = i === target ? 1 - shock : 1;
         // 1. Output
         const canProduce = net.production[i] * (1 + s.spare) * working;
-        const canExport = net.exportsOf[i] * (1 + s.spare) * working;
+        const canExport = net.exportsOf[i] * (1 + s.spare) * (1 - s.exportHit * (1 - working));
         // 2. Supply on hand
         const supply = canProduce + arrivals[i];
         // 3. Sharing

@@ -1,0 +1,11 @@
+{
+  "instructions": "Fill this in BEFORE running the test, and commit it to Git so the date is on record. See validation/README.md.",
+  "name": "",
+  "why_this_event": "",
+  "target": "",
+  "network_year": null,
+  "baseline_months": [],
+  "event_months": [],
+  "settings": { "switching": 0.4, "spare": 0.03, "stockDays": 0 },
+  "pass_rule": "The model's error is at least 10% smaller than the error of both simple rules."
+}

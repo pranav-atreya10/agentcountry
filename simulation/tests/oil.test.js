@@ -53,3 +53,9 @@ test("measures: switching off passes nothing on, and the hand example passes 5 f
   // Steps 0, 1, 2. Without switching C loses 0, 10, 10. With it, C loses 0, 10, 5 and D loses 0, 0, 5.
   near(m.lost, 20, "total"); near(m.passedOn, 5, "passed on"); near(m.relieved, 5, "relieved"); near(m.nonBuyerShare, 0.25, "non-buyers");
 });
+
+test("a shock path replaces the shock settings, and bad ones are rejected", () => {
+  const net = buildOilNetwork(2019), path = [0, 0.1, 0.4, 0];
+  assert.deepStrictEqual(simulate(net, { ...net.settings, shockPath: path, steps: 5 }).frames.map((f) => f.shock), [0, 0.1, 0.4, 0, 0]);
+  assert.throws(() => simulate(net, { ...net.settings, shockPath: [2] }));
+});

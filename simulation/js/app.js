@@ -4,21 +4,35 @@
  * drag the timeline, and why the same settings always replay the same way.
  */
 (function () {
-  const network = window.SYNTHETIC_NETWORK, model = window.CascadeModel;
+  // ?data=2019 picks a year of real crude-oil trade. ?data=synthetic is the invented teaching network.
+  const model = window.CascadeModel, oil = window.OilNetwork;
   const $ = (id) => document.getElementById(id);
+  const asked = new URLSearchParams(location.search).get("data");
+  const chosen = asked === "synthetic" || oil.YEARS.includes(Number(asked)) ? asked : "2019";
+  const network = chosen === "synthetic" ? window.SYNTHETIC_NETWORK : oil.buildOilNetwork(Number(chosen));
+  for (const year of oil.YEARS) $("data").append(new Option("Crude oil, " + year, year));
+  $("data").append(new Option("Synthetic (invented)", "synthetic"));
+  $("data").value = chosen;
+  $("data").addEventListener("change", (e) => { location.search = "?data=" + e.target.value; });
+  const about = (strong, text) => { const b = document.createElement("strong"); b.textContent = strong; $("about").append(b, " " + text); };
+  if (network.real) about("Real trade, assumed behavior.", `Trade and production are ${network.year} data. How countries react is assumed. Not a forecast.`);
+  else about("Synthetic data.", "Real places, invented trade. Every node has identical numbers. Not a forecast.");
   const percent = (v) => Math.round(v * 100) + "%";
-  const steps = (v) => v + (v === 1 ? " step" : " steps");
+  const unit = network.real ? "month" : "step";
+  const steps = (v) => v + " " + unit + (v === 1 ? "" : "s");
+  const days = (v) => v + (v === 1 ? " day" : " days");
   const SLIDERS = [
-    { key: "severity", box: "main-sliders", name: "Disruption severity", max: 1, step: 0.05, show: percent, note: "Share of output and exports lost" },
-    { key: "switching", box: "main-sliders", name: "Ease of switching suppliers", max: 1, step: 0.05, show: percent, note: "Share of each unfilled order moved per step" },
-    { key: "speed", box: "main-sliders", name: "Playback speed", min: 0.5, max: 6, step: 0.5, show: (v) => v + "/s", note: "Steps per second. Does not change results" },
-    { key: "spare", box: "more-sliders", name: "Spare capacity", max: 0.5, step: 0.05, show: percent, note: "Extra output and exports above normal" },
+    { key: "severity", box: "main-sliders", name: "Disruption severity", max: 1, step: 0.05, show: percent, note: network.real ? "Share of production lost" : "Share of output and exports lost" },
+    { key: "switching", box: "main-sliders", name: "Ease of switching suppliers", max: 1, step: 0.05, show: percent, note: `Share of each unfilled order moved per ${unit}` },
+    { key: "speed", box: "main-sliders", name: "Playback speed", min: 0.5, max: 6, step: 0.5, show: (v) => v + "/s", note: `${network.real ? "Months" : "Steps"} per second. Does not change results` },
+    { key: "spare", box: "more-sliders", name: "Spare capacity", max: network.real ? 0.2 : 0.5, step: network.real ? 0.01 : 0.05, show: percent, note: "Extra output and exports above normal" },
+    { key: "stockDays", box: "more-sliders", name: "Usable stocks", max: 90, step: 5, show: days, note: "Days of normal use, the same for every place" },
     { key: "homePriority", box: "more-sliders", name: "Home priority", max: 1, step: 0.1, show: percent, note: "0% cuts home and exports equally. 100% serves home first" },
     { key: "duration", box: "more-sliders", name: "Length of disruption", min: 1, max: 20, step: 1, show: steps, note: "Time at full severity" },
     { key: "repair", box: "more-sliders", name: "Repair time", max: 15, step: 1, show: steps, note: "Straight-line return to normal" },
-    { key: "returnRate", box: "more-sliders", name: "Return to usual suppliers", max: 1, step: 0.05, show: percent, note: "Share of the gap closed per step" },
+    { key: "returnRate", box: "more-sliders", name: "Return to usual suppliers", max: 1, step: 0.05, show: percent, note: `Share of the gap closed per ${unit}` },
   ];
-  const settings = Object.assign({}, model.DEFAULTS, { speed: 1.5 });
+  const settings = Object.assign({}, model.DEFAULTS, network.settings, { speed: 1.5 });
   const original = Object.assign({}, settings);
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let run, position = 0, playing = false, reported = -1, before = null, clock = 0;
@@ -57,7 +71,8 @@
     const { speed, ...modelSettings } = settings;
     run = model.simulate(network, modelSettings);
     $("scrub").max = run.frames.length - 1;
-    view.load(run);
+    const still = model.simulate(network, Object.assign({}, modelSettings, { switching: 0 }));
+    view.load(run, window.CascadeMetrics.measure(run, still));
     showSettings();
     reported = -1;
     go(0);

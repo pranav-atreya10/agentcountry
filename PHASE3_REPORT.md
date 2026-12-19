@@ -1,3 +1,5 @@
+> **Update, 19 December 2026.** This is the original Phase 3A report. Its open questions about panel access, physical quantities and the 38 or 40 nodes are now settled, and a model has been built. See `README.md` and `simulation/README.md`. The optimizer proposed in the specification is used only as a comparison (`src/oil_benchmark.py`).
+
 # Phase 3A report: model design progress without panel access
 
 ## Completed using authorized information

@@ -16,9 +16,9 @@
   },
   "runs": 3,
   "code": {
-    "simulation/js/model.js": "47dbf07fb5ef06ccd3028786dfad8f0420ab4cdbc7196d1b797e73c102fa9440",
+    "simulation/js/model.js": "cb2d7a4451ef5cbd7a6c5cf334a2071c4b6ca06c6775d8140d2c087699716b62",
     "simulation/js/metrics.js": "5bb396789a5c5ba8579c1a80dfea832a4359b436444d8d5f4f33876c44dda14d",
-    "simulation/js/oil-network.js": "ffe5a8487840eb734f4ab7db539656cd882d2585b7282009e743bbbe034b77b0",
+    "simulation/js/oil-network.js": "eb0d3394504674e1172d3792ad45f2dbc414c1385cccb4edf63b54cc8807ce4e",
     "simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
     "simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1"
   }
