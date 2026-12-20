@@ -2,6 +2,25 @@
 
 Newest first. "Passed on" means extra shortage at places that do worse because other buyers switch suppliers.
 
+## Version 4.0-draft.3 (20 December 2026, branch `v4-draft`)
+The student's decisions on the open questions from draft 2. Not reviewed by a second AI.
+
+**Model**
+- New switching rule `sellerRule: "choice"`. Strength decides which sellers get the orders, not how much is moved. `gradual` stays only for comparison.
+- Spare capacity: producers outside the Middle East share 10% in both concentrated scenarios (`spareResidual`). The Saudi scenario is now 70/20/10 instead of 70/30/0. The world total is unchanged.
+- New outputs `passedOnPerLostBarrel`, `lostOutput` and `spareCoverage`.
+
+**Data**
+- Places graded poor are left out of place conclusions in the years they are poor. Before, only Turkey and Taiwan were. The data files did not change.
+
+**Experiments**
+- `main_v4.json` cut from 7,776 to 864 runs, with a hypothesis and analysis rules drafted by AI. Approval is off. **Not run.**
+- `sensitivity_v4.json` (416 runs) replaces `spare_amount_v4.json` (864). **Not run.**
+- Plans can use `"vary"` to change one fixed setting at a time.
+
+**Page**
+- Offers the new rule at 3, 30 and 300, and names each year's unreliable places.
+
 ## Version 4.0-draft.2 (19 December 2026, branch `v4-draft`)
 Fixes after an independent review by a second AI. Findings: `docs/V4_REVIEW.md`.
 

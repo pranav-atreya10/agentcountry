@@ -4,26 +4,31 @@ cutoff (version 3),RUS,19.296,6
 cutoff (version 3),USA,43.843,4
 cutoff (version 3),NORDIC,0.108,0
 cutoff (version 3),MEAST,143.4338,4
+choice 3,SAU,0,0
+choice 3,RUS,0,0
+choice 3,USA,0.0101,0
+choice 3,NORDIC,0.0023,0
+choice 3,MEAST,0,0
+choice 30,SAU,0,0
+choice 30,RUS,0,0
+choice 30,USA,0.0067,0
+choice 30,NORDIC,0.003,0
+choice 30,MEAST,0,1
+choice 300,SAU,0,4
+choice 300,RUS,0,2
+choice 300,USA,0.0126,2
+choice 300,NORDIC,0.0093,0
+choice 300,MEAST,2.6367,4
 gradual 3,SAU,0,0
 gradual 3,RUS,0,0
 gradual 3,USA,0.0101,0
 gradual 3,NORDIC,0.0023,0
 gradual 3,MEAST,0,0
-gradual 10,SAU,0,0
-gradual 10,RUS,0,0
-gradual 10,USA,0.016,0
-gradual 10,NORDIC,0.0031,0
-gradual 10,MEAST,0,0
 gradual 30,SAU,0,0
 gradual 30,RUS,0,0
 gradual 30,USA,0.0067,0
 gradual 30,NORDIC,0.003,0
 gradual 30,MEAST,0,1
-gradual 100,SAU,0,0
-gradual 100,RUS,0,1
-gradual 100,USA,0.0068,0
-gradual 100,NORDIC,0.004,0
-gradual 100,MEAST,6.5177,2
 gradual 300,SAU,8.978,2
 gradual 300,RUS,1.34,2
 gradual 300,USA,0.0127,4

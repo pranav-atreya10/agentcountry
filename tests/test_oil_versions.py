@@ -102,7 +102,7 @@ class Planner(unittest.TestCase):
     def test_never_worse_than_the_simulation_with_version_4_settings(self):
         for where in ("even", "saudi", "middle_east"):
             for target in ("SAU", "RUS"):
-                r = compare({"year": 2019, "target": target, "data": "low_only", "sellerRule": "gradual", "sellerStrength": 10,
+                r = compare({"year": 2019, "target": target, "data": "low_only", "sellerRule": "choice", "sellerStrength": 30,
                              "spareWhere": where, "spareShare": 0.03, "targetSpare": 0, "steps": 17})
                 self.assertGreaterEqual(r["extra_from_no_coordination"], -1e-3, r)
 

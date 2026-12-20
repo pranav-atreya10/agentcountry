@@ -9,9 +9,9 @@
  */
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), { execFileSync } = require("child_process");
 const { simulate, DEFAULTS } = require("../js/model.js");
-const { buildOilNetwork, placeSpare, YEARS, DATA_VERSIONS, SPARE_PLACEMENTS, SETTINGS } = require("../js/oil-network.js");
+const { buildOilNetwork, placeSpare, unreliableIn, RESIDUAL, YEARS, DATA_VERSIONS, SPARE_PLACEMENTS, SETTINGS } = require("../js/oil-network.js");
 const { measure } = require("../js/metrics.js");
-const geography = require("../js/geography.js"), issues = require("../js/data-issues.js");
+const geography = require("../js/geography.js");
 const ROOT = path.join(__dirname, "..", "..");
 
 const oneOf = (list) => [(v) => list.includes(v), "one of " + list.join(", ")];
@@ -20,8 +20,8 @@ const whole = (low, high) => [(v) => Number.isInteger(v) && v >= low && v <= hig
 /** Every setting a plan may use, and its allowed values. */
 const ALLOWED = {
   year: oneOf(YEARS), data: oneOf(DATA_VERSIONS), target: oneOf(geography.nodes.map((n) => n.id)), routeGrowth: between(1, 100),
-  spareWhere: oneOf(SPARE_PLACEMENTS), spareShare: between(0, 1),
-  sellerRule: oneOf(["cutoff", "gradual"]), sellerStrength: between(0.1, 1000), targetSpare: oneOf([0, 1]),
+  spareWhere: oneOf(SPARE_PLACEMENTS), spareShare: between(0, 1), spareResidual: between(0, 0.3),
+  sellerRule: oneOf(["cutoff", "gradual", "choice"]), sellerStrength: between(0.1, 1000), targetSpare: oneOf([0, 1]),
   severity: between(0, 1), switching: between(0, 1), homePriority: between(0, 1), returnRate: between(0, 1), exportHit: between(0, 1),
   spare: between(0, 1), stockDays: between(0, 365), affectedAt: between(0, 1), stepDays: between(0.01, 366),
   startStep: whole(0, 1000), duration: whole(0, 1000), repair: whole(0, 1000), steps: whole(1, 2000),
@@ -41,33 +41,36 @@ function problems(settings) {
   const has = (key) => settings[key] !== undefined;
   if (!has("year")) bad.push("year is missing");
   if (has("spareWhere") !== has("spareShare")) bad.push("spareWhere and spareShare must be given together");
+  if (has("spareResidual") && !has("spareWhere")) bad.push("spareResidual only works with spareWhere");
   if (has("spareWhere") && has("spare")) bad.push("use spare (version 3 rule) or spareWhere with spareShare, not both");
   if (!has("target")) bad.push("target is missing");
-  if (settings.sellerRule === "gradual" && !has("sellerStrength")) bad.push('sellerRule "gradual" needs a sellerStrength');
+  const strong = ["gradual", "choice"].includes(settings.sellerRule);
+  if (strong && !has("sellerStrength")) bad.push(`sellerRule "${settings.sellerRule}" needs a sellerStrength`);
   if (has("shockPath")) for (const key of ["severity", "startStep", "duration", "repair"]) if (has(key)) bad.push(`${key} is ignored when shockPath is given, so leave it out`);
   const full = { ...SETTINGS, ...settings };
   if (!has("shockPath") && full.steps < full.startStep + full.duration + full.repair + 3) bad.push("steps is too small: the run would end before recovery can be measured");
-  if (has("sellerStrength") && settings.sellerRule !== "gradual") bad.push('sellerStrength only works with sellerRule "gradual"');
+  if (has("sellerStrength") && !strong) bad.push('sellerStrength only works with sellerRule "gradual" or "choice"');
   return bad;
 }
 
 function runOne(all) {
   const bad = problems(all);
   if (bad.length) throw new Error(bad.join("; "));
-  const { year, data, routeGrowth, spareWhere, spareShare, ...settings } = all;
+  const { year, data, routeGrowth, spareWhere, spareShare, spareResidual, ...settings } = all;
   const options = Object.fromEntries(Object.entries({ data, routeGrowth }).filter(([, v]) => v !== undefined));
   const net = buildOilNetwork(year, options);
   const full = { ...net.settings, ...settings };
-  if (spareWhere) Object.assign(full, { spare: 0, spareAt: placeSpare(net, spareWhere, spareShare) });
+  if (spareWhere) Object.assign(full, { spare: 0, spareAt: placeSpare(net, spareWhere, spareShare, spareResidual) });
   const run = simulate(net, full), still = simulate(net, { ...full, switching: 0 });
   const grade = (id) => (id ? net.countries.find((c) => c.id === id).quality.grade : "");
   const result = measure(run, still, net.excluded);
   // Spare output that can be used while the disruption is at its worst
   const own = net.countries.map((c, i) => run.net.production[i] * run.settings.spare + ((run.settings.spareAt || {})[c.id] || 0)), hit = run.target;
   const usableSpare = own.reduce((t, x, i) => t + (i === hit ? x * run.settings.targetSpare * (1 - Math.max(...run.frames.map((f) => f.shock))) : x), 0);
+  const lostAtWorst = run.net.production[hit] * Math.max(...run.frames.map((f) => f.shock)), spareCoverage = lostAtWorst > 0 ? usableSpare / lostAtWorst : 0;
   // Of the orders buyers tried to move, the share that ended up with a different seller
   const movedAwayShare = run.moved.wanted > 0 ? run.moved.away / run.moved.wanted : 0;
-  return { net, run, still, result: { ...result, usableSpare, movedAwayShare, targetGrade: grade(full.target), hardestHitGrade: grade(result.hardestHit) } };
+  return { net, run, still, result: { ...result, usableSpare, spareCoverage, movedAwayShare, targetGrade: grade(full.target), hardestHitGrade: grade(result.hardestHit) } };
 }
 
 /** Every combination of the listed values, in a fixed order. */
@@ -75,15 +78,20 @@ function combinations(grid) {
   return Object.entries(grid).reduce((all, [key, values]) => all.flatMap((c) => values.map((v) => ({ ...c, [key]: v }))), [{}]);
 }
 
-const PLAN_KEYS = ["purpose", "notes", "software_check", "hypothesis", "approved", "fixed", "grid", "skip", "output"];
+const PLAN_KEYS = ["purpose", "notes", "software_check", "hypothesis", "hypothesis_status", "analysis", "approved", "fixed", "grid", "vary", "skip", "output"];
 const CHECK_LIMIT = 50;
 /** Choices a research plan must state, so that none is made silently by a default. */
 const MUST_STATE = ["year", "target", "data", "sellerRule", "spareWhere", "spareShare", "targetSpare", "stockDays", "switching"];
 
-/** The runs of a plan: every combination in the grid, minus the ones listed in "skip". */
+/**
+ * The runs of a plan: every combination in the grid, minus the ones listed in "skip".
+ * With "vary", the grid is repeated once for each listed value, changing that one setting and keeping the rest of "fixed".
+ */
 function runsOf(plan) {
   const skipped = (c) => (plan.skip || []).some((rule) => Object.entries(rule).every(([k, v]) => c[k] === v));
-  return combinations(plan.grid).filter((c) => !skipped({ ...plan.fixed, ...c }));
+  const base = Object.fromEntries(Object.keys(plan.vary || {}).map((k) => [k, plan.fixed[k]]));
+  const changes = plan.vary ? Object.entries(plan.vary).flatMap(([k, values]) => values.map((v) => ({ ...base, [k]: v, varied: k }))) : [{}];
+  return changes.flatMap((change) => combinations(plan.grid).map((c) => ({ ...c, ...change }))).filter((c) => !skipped({ ...plan.fixed, ...c }));
 }
 /** Problems with a whole plan, found without running it. */
 function planProblems(plan) {
@@ -96,17 +104,22 @@ function planProblems(plan) {
     if (new Set(values.map((v) => JSON.stringify(v))).size !== values.length) bad.push(`${key} lists a value twice`);
     if (key in fixed) bad.push(`${key} is both fixed and in the grid`);
   }
+  for (const [key, values] of Object.entries(plan.vary || {})) {
+    if (!Array.isArray(values) || !values.length || new Set(values).size !== values.length) bad.push(`vary: ${key} needs a list of different values`);
+    else if (!(key in fixed)) bad.push(`vary: ${key} must have its normal value in "fixed"`);
+    else if (values.includes(fixed[key])) bad.push(`vary: ${key} repeats its normal value`);
+  }
   if (bad.length) return bad;
   for (const rule of plan.skip || []) if (!Object.keys(rule).length || !Object.entries(rule).every(([k, v]) => (grid[k] || []).includes(v))) bad.push("a skip rule does not match the grid: " + JSON.stringify(rule));
   if (bad.length) return bad;
   const runs = runsOf(plan), found = new Set(), check = plan.software_check === true;
   if ("software_check" in plan && typeof plan.software_check !== "boolean") found.add("software_check must be true or false");
   for (const c of runs) {
-    const all = { ...fixed, ...c };
+    const { varied, ...all } = { ...fixed, ...c };
     problems(all).forEach((p) => found.add(p));
     if (check) { if (all.year !== 2019) found.add("a software check may use 2019 only"); continue; }
     for (const key of MUST_STATE) if (all[key] === undefined) found.add(`a research plan must state ${key}`);
-    if (Object.hasOwn(issues, all.target)) found.add(`${all.target} cannot be the disrupted place: its data problems are not solved`);
+    if (YEARS.includes(all.year) && Object.hasOwn(unreliableIn(all.year), all.target)) found.add(`${all.target} cannot be the disrupted place in ${all.year}: its data are unreliable`);
     const broken = DATA_VERSIONS.includes(all.data) && YEARS.includes(all.year) ? networkAt(all.year, all.data).impossible : [];
     if (broken.length) found.add(`${all.data} ${all.year} is impossible (${broken.map((x) => `${x.country} exports ${x.unexplained_kbd} too much`).join(", ")}): add it to "skip"`);
   }
@@ -121,9 +134,9 @@ function git(...args) { try { return execFileSync("git", args, { cwd: ROOT, enco
 /** What is needed to repeat a run: the plan, every file it used, the code version, and a fingerprint of the results. */
 function manifest(plan, out, runs) {
   const used = ["js/model.js", "js/metrics.js", "js/oil-network.js", "js/oil-data.js", "js/oil-data-v4.js", "js/data-issues.js", "js/geography.js", "tools/experiment.js"].map((f) => path.join(__dirname, "..", f));
-  return { plan, runs, model_defaults: DEFAULTS, network_defaults: SETTINGS, code: Object.fromEntries(used.map((f) => [path.relative(ROOT, f), hash(f)])),
+  return { plan, runs, model_defaults: DEFAULTS, network_defaults: { ...SETTINGS, spareResidual: RESIDUAL }, code: Object.fromEntries(used.map((f) => [path.relative(ROOT, f), hash(f)])),
     git_commit: git("rev-parse", "HEAD"), uncommitted_changes: git("status", "--porcelain", "--", "simulation", "experiments/*.json") !== "",
-    node_version: process.version, results_sha256: hash(out), excluded_from_place_conclusions: issues };
+    node_version: process.version, results_sha256: hash(out), excluded_from_place_conclusions: Object.fromEntries([...new Set(runsOf(plan).map((c) => c.year || plan.fixed.year))].map((y) => [y, unreliableIn(y)])) };
 }
 
 function main(args) {
@@ -135,7 +148,7 @@ function main(args) {
   if (checkOnly) return console.log(`The plan is valid: ${list.length} runs. Nothing was run.`);
   if (research && !(plan.hypothesis || "").trim()) stop("Write your hypothesis in " + path.relative(ROOT, file) + " first. That way nobody can say it was chosen after seeing the results.");
   if (research && plan.approved !== true) stop('This plan is not approved yet. When you accept the revised model, set "approved": true in ' + path.relative(ROOT, file) + ".");
-  const rows = list.map((c) => ({ ...c, ...runOne({ ...plan.fixed, ...c }).result }));
+  const rows = list.map((c) => { const { varied, ...settings } = c; return { ...c, ...runOne({ ...plan.fixed, ...settings }).result }; });
   const keys = Object.keys(rows[0]), show = (v) => (typeof v === "number" ? +v.toFixed(6) : v);
   const out = path.join(ROOT, plan.output);
   fs.mkdirSync(path.dirname(out), { recursive: true });

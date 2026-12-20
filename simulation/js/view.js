@@ -37,7 +37,7 @@
     const at = new Map(network.countries.map((c) => [c.id, c]));
     const spot = new Map(network.countries.map((c) => [c.id, geography.project(c.at)]));
     // Real flows are much larger numbers than synthetic ones, so line widths are scaled. Results are not.
-    const scaleBy = network.scale || 1, real = Boolean(network.real), StepName = real ? "Month" : "Step", stepName = StepName.toLowerCase();
+    const scaleBy = network.scale || 1, real = Boolean(network.real), unreliable = new Intl.ListFormat("en").format((network.excluded || []).map((id) => geography.nodes.find((n) => n.id === id).name)), StepName = real ? "Month" : "Step", stepName = StepName.toLowerCase();
     const CHANGE = 1.5 * scaleBy;            // smaller changes in flow are drawn as normal
     const FAINT = real ? 100 : 0;            // smaller routes are drawn only when their place is selected
     const width = (flow) => flow * 0.075 / scaleBy;
@@ -222,7 +222,7 @@
       const perStep = run.settings.stepDays, scaled = (million) => real ? amount(million * 1000 / perStep, perStep) : amount(million * 1000 / perStep);
       $("passed").textContent = scaled(measures.passedOn);
       $("passed-note").textContent = `Extra shortage at places that do worse because others switch. Switching spares other places ${scaled(measures.relieved)}` +
-        (real ? `. Without Turkey and Taiwan, whose data are unreliable: ${scaled(measures.passedOnChecked)}` : "");
+        (real ? `. Without ${unreliable}, whose ${network.year} data are unreliable: ${scaled(measures.passedOnChecked)}` : "");
       const worst = Math.max(...run.frames.map((f) => f.shortageShare));
       top = [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1].find((v) => v >= worst * 1.05) || 1;
       grid.textContent = "";
@@ -294,7 +294,7 @@
       $("lost-note").textContent = `${(100 * f.lostSoFar / normalSoFar).toFixed(1)}% of all demand up to this ${stepName}`;
       const indirect = f.status.filter((s) => s === "indirect").length;
       $("affected").textContent = `${f.affectedNow} of ${network.countries.length - 1}`;
-      $("affected-note").textContent = `${indirect} ${real ? "buy little or nothing" : "do not buy"} from ${name}. ${f.affectedEver} affected at some point.${real ? " Turkey and Taiwan are counted if short, but their data are unreliable." : ""}`;
+      $("affected-note").textContent = `${indirect} ${real ? "buy little or nothing" : "do not buy"} from ${name}. ${f.affectedEver} affected at some point.${real ? ` ${unreliable} are counted if short, but their data are unreliable.` : ""}`;
       $("recovery").textContent = f.recovery === null ? "No shortage yet" : percent(f.recovery);
       $("recovery-bar").style.width = percent(f.recovery || 0);
       $("recovery-note").textContent = "How far the shortage has come down from its worst point";

@@ -1,0 +1,20 @@
+{
+  "purpose": "Side test for the main experiment: would its answer change if one fixed assumption were different?",
+  "hypothesis": "The comparison described in main_v4.json keeps the same sign when one fixed assumption is changed at a time.",
+  "hypothesis_status": ["Drafted by an AI (Claude) at the student's request on 20 December 2026, before any run of this plan. The student must check and own it."],
+  "approved": false,
+  "analysis": ["Compute the same comparison as main_v4.json for every changed assumption and list each sign change. This side test cannot rescue or replace the main result."],
+  "notes": [
+    "PROPOSAL, not run. 416 runs. It replaces spare_amount_v4.json.",
+    "Each entry in \"vary\" is changed alone, so it cannot show how two assumptions act together. The unchanged case is already in main_v4.json.",
+    "The center is strength 30, corrected quantities and the Saudi scenario, because own spare and the residual matter most there. Other centers may react differently."
+  ],
+  "fixed": { "data": "corrected", "sellerRule": "choice", "sellerStrength": 30, "spareWhere": "saudi", "steps": 30, "repair": 4,
+    "duration": 6, "homePriority": 0.5, "returnRate": 0.3, "spareShare": 0.03, "spareResidual": 0.1, "targetSpare": 0, "stockDays": 0, "routeGrowth": 3 },
+  "grid": { "year": [2018, 2022], "target": ["SAU", "RUS", "USA", "MEAST"], "severity": [0.1, 0.5], "switching": [0.2, 0.8] },
+  "vary": {
+    "targetSpare": [1], "stockDays": [10], "spareShare": [0.01, 0.05], "spareResidual": [0, 0.2], "homePriority": [0, 1],
+    "returnRate": [0.1, 0.6], "duration": [12], "routeGrowth": [2, 5]
+  },
+  "output": "experiments/output/sensitivity_v4.csv"
+}

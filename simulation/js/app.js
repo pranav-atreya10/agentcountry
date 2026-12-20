@@ -38,8 +38,8 @@
   const settings = Object.assign({}, model.DEFAULTS, network.settings, { speed: 1.5 });
   const original = Object.assign({}, settings);
   // Version 4 choices. The page opens on the version 3 baseline until the revised model is approved.
-  const RULES = [["cutoff", "Version 3 cutoff (jumps, see audit)"], ["gradual 3", "Gradual, weak (3)"], ["gradual 10", "Gradual, medium (10)"], ["gradual 30", "Gradual, strong (30)"]];
-  const PLACES = [["slider", "Version 3: same share everywhere"], ["even", "Even, by output"], ["saudi", "Mostly Saudi Arabia (70%)"], ["middle_east", "Across the Middle East"]];
+  const RULES = [["cutoff", "Version 3 cutoff (jumps, see audit)"], ["choice 3", "Prefer reliable sellers: weakly (3)"], ["choice 30", "Prefer reliable sellers: strongly (30)"], ["choice 300", "Prefer reliable sellers: almost only the best (300)"]];
+  const PLACES = [["slider", "Version 3: same share everywhere"], ["even", "Even, by output"], ["saudi", "Mostly Saudi Arabia (70%), 10% outside the region"], ["middle_east", "Across the Middle East, 10% outside it"]];
   const QUANTITIES = [["baseline", "Version 3 baseline"], ["reported", "As reported"], ["corrected", "Corrected by price"], ["low_only", "Only low prices corrected"], ["low_and_missing", "Low and missing corrected"]];
   for (const [id, options] of [["seller-rule", RULES], ["spare-where", PLACES], ["quantities", QUANTITIES]]) for (const [value, text] of options) $(id).append(new Option(text, value));
   $("quantities").value = askedVersion;

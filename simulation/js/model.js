@@ -24,6 +24,8 @@
  * VERSION 4 adds three optional settings. Left at their defaults, results equal version 3 exactly.
  *   sellerRule   "cutoff" (version 3): a seller that misses any part of an order counts as full.
  *                "gradual": room on a route = (capacity - order) x (share delivered) ^ sellerStrength.
+ *                "choice": buyers move the same amount whatever sellerStrength is. Strength only decides WHICH sellers get it.
+ *                See fillByChoice. This is the version 4 rule. "gradual" was an earlier draft, kept for comparison.
  *                A seller with no orders at all is judged by the part of its normal exports it could still deliver.
  *   spareAt      spare output for each place, in the network's unit. Raises output AND export limits by that amount.
  *   targetSpare  1 = the disrupted place can use its own spare output. 0 = not while it is disrupted.
@@ -44,8 +46,8 @@
     stockDays: 0,         // usable stocks at the start, in days of normal use
     shockPath: null,      // optional: the share lost at every step, used instead of the five shock settings
     stepDays: 30.4,       // length of one step, only used to turn stock days into amounts
-    sellerRule: "cutoff", // "cutoff" or "gradual". See the top of this file
-    sellerStrength: 10,   // used by "gradual" only. Higher = buyers avoid an unreliable seller more strongly
+    sellerRule: "cutoff", // "cutoff", "gradual" or "choice". See the top of this file
+    sellerStrength: 10,   // used by "gradual" and "choice". Higher = buyers avoid an unreliable seller more strongly
     spareAt: null,        // optional: { SAU: 1000, ... }, added to "spare"
     targetSpare: 1,       // 1 or 0
     affectedAt: 0.02,     // "affected" = short by at least this share of demand
@@ -102,7 +104,7 @@
       if (!(s[key] >= 0 && s[key] < Infinity)) throw new Error(key + " must be 0 or more");
     if (!(Number.isInteger(s.steps) && s.steps > 0)) throw new Error("steps must be a whole number above 0");
     if (s.shockPath && !s.shockPath.every((x) => x >= 0 && x <= 1)) throw new Error("shockPath values must be between 0 and 1");
-    if (s.sellerRule !== "cutoff" && s.sellerRule !== "gradual") throw new Error("sellerRule must be cutoff or gradual");
+    if (!["cutoff", "gradual", "choice"].includes(s.sellerRule)) throw new Error("sellerRule must be cutoff, gradual or choice");
     if (!(s.sellerStrength > 0 && s.sellerStrength < Infinity)) throw new Error("sellerStrength must be above 0");
     if (s.targetSpare !== 0 && s.targetSpare !== 1) throw new Error("targetSpare must be 0 or 1");
     for (const [id, x] of Object.entries(s.spareAt || {})) if (!net.index.has(id) || !(x >= 0 && x < Infinity)) throw new Error("Bad spareAt for " + id);
@@ -196,6 +198,26 @@
     return { settings: s, net, target, directBuyers, totalDemand, frames, moved };
   }
 
+  /**
+   * The "choice" rule. Share an amount among sellers in proportion to room x reliability ^ strength, never above a seller's room.
+   * When a seller is full, the rest goes to the next best ones. So the total placed is min(amount, all room), whatever the strength.
+   * Sellers that deliver nothing are never chosen.
+   */
+  function fillByChoice(amount, room, reliability, strength) {
+    const given = room.map(() => 0);
+    let open = room.map((_, a) => a).filter((a) => room[a] > EPS && reliability[a] > EPS);
+    let left = Math.min(amount, sum(open.map((a) => room[a])));
+    while (open.length && left > 0) {
+      const best = Math.max(...open.map((a) => Math.log(reliability[a])));      // dividing by the best keeps tiny powers from becoming 0
+      const weight = open.map((a) => room[a] * Math.exp(strength * (Math.log(reliability[a]) - best))), each = left / sum(weight);
+      const full = open.filter((a, j) => weight[j] * each >= room[a]);
+      if (!full.length) { open.forEach((a, j) => { given[a] = weight[j] * each; }); break; }
+      for (const a of full) { given[a] = room[a]; left -= room[a]; }
+      open = open.filter((a) => !full.includes(a));
+    }
+    return given;
+  }
+
   /** Each buyer keeps its total orders constant. Only the choice of seller changes. */
   function nextOrders(routes, orders, shipped, exportRoom, s, n, offered, moved) {
     const next = orders.slice();
@@ -205,6 +227,14 @@
 
       // 5. Switching: move part of each unfilled order to sellers with room. How room is judged depends on sellerRule.
       const unfilled = mine.map((k) => orders[k] - shipped[k]);
+      if (s.sellerRule === "choice") {
+        const wantMove = unfilled.map((u) => u * s.switching), wanted = sum(wantMove);
+        moved.wanted += wanted;
+        if (wanted <= EPS) continue;
+        const given = fillByChoice(wanted, mine.map((k) => routes[k].capacity - orders[k]), mine.map((k) => offered[routes[k].from]), s.sellerStrength), out = sum(given) / wanted;
+        mine.forEach((k, a) => { const change = given[a] - wantMove[a] * out; next[k] += change; moved.away += Math.max(0, change); });
+        continue;
+      }
       const room = s.sellerRule === "gradual"
         ? mine.map((k) => (routes[k].capacity - orders[k]) * Math.pow(offered[routes[k].from], s.sellerStrength))
         : mine.map((k, a) => (unfilled[a] > 1e-6 * (orders[k] + 1) ? 0 : routes[k].capacity - orders[k]));
@@ -245,7 +275,7 @@
     return total;
   }
 
-  const api = { DEFAULTS, prepare, shockAt, simulate };
+  const api = { DEFAULTS, prepare, shockAt, simulate, fillByChoice };
   root.CascadeModel = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

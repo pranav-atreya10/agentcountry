@@ -43,6 +43,7 @@
       recoverySteps: calm < 0 ? "" : calm - end,
     };
     if (!exclude) return result;
+    const lostOutput = sum(run.frames.map((f) => f.shock)) * run.net.production[run.target] * volume;      // normal output that stopped
     const short = checked.filter((i) => run.frames.some((f) => demand[i] > 1e-9 && f.shortage[i] >= s.affectedAt * demand[i]));
     return Object.assign(result, {
       excludedPlaces: exclude.join("+"),
@@ -50,7 +51,9 @@
       lostByOthersChecked: sum(checked.map((i) => loss[i])) * volume,
       relievedChecked: sum(checked.map((i) => Math.max(0, base[i] - loss[i]))) * volume,
       passedOnChecked: sum(checked.map((i) => Math.max(0, loss[i] - base[i]))) * volume,
+      passedOnPerLostBarrel: lostOutput > 1e-9 ? (sum(checked.map((i) => Math.max(0, loss[i] - base[i]))) * volume) / lostOutput : 0,
       placesShortChecked: short.length,
+      lostOutput,
     });
   }
 

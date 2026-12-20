@@ -5,7 +5,7 @@
     "fixed": {
       "year": 2019,
       "target": "MEX",
-      "sellerRule": "gradual",
+      "sellerRule": "choice",
       "spareShare": 0.03,
       "targetSpare": 0
     },
@@ -60,24 +60,29 @@
     "repair": 4,
     "returnRate": 0.3,
     "steps": 30,
-    "affectedAt": 0.02
+    "affectedAt": 0.02,
+    "spareResidual": 0.1
   },
   "code": {
-    "simulation/js/model.js": "ee7c33ed4b804d9a2746bd40ce2d505116c152baed68c52c31a13e723cebf39d",
-    "simulation/js/metrics.js": "a5cf2a10079c53dc49ff5ef37ee58f2a9bd1a4581cc46fa70d61988a4eeb5f71",
-    "simulation/js/oil-network.js": "e35925b71310d9e3da435eeff2c5d9ed278b167aedbad1e0ea2ab5e19744d838",
+    "simulation/js/model.js": "f58f45aa06943870a5b6492207636f07688ae653c7bf0ef5eaeed4ba8c2bee56",
+    "simulation/js/metrics.js": "990e174b91a658bd4e6af09fe3f4655cd659014d2d21ad175688dc52481c4e3c",
+    "simulation/js/oil-network.js": "538c1eb05711d49dcb5f2e5c58513cc928c895bce378aff67321a8778cd6c261",
     "simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
     "simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
     "simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
     "simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
-    "simulation/tools/experiment.js": "217a2935ebaa8096b2a71f3046c9f2c9a97cdf0f484c4d4b1814a3abca422d6f"
+    "simulation/tools/experiment.js": "dbfc580d7d53d336933d7f77e132800c701703749a4ebdffd2cb7c5de25d2a6b"
   },
-  "git_commit": "6d47dfdad49d99303928bf0e4886045ede290726",
-  "uncommitted_changes": false,
+  "git_commit": "a56146dc014eab6a0c76a9ff3049fc9eddc132ea",
+  "uncommitted_changes": true,
   "node_version": "v26.3.0",
-  "results_sha256": "f18b1c84b1ec5c6fd3f687147d354c061b2c5363afe73b7da094453e72613c83",
+  "results_sha256": "35bab3560a5c1f0869fee9b26fa34ee5de6493439876f36e635002c60defaa98",
   "excluded_from_place_conclusions": {
-    "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
-    "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade."
+    "2019": {
+      "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+      "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade.",
+      "CAN": "Graded poor in 2019 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up.",
+      "OCEANIA": "Graded poor in 2019 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up."
+    }
   }
 }
