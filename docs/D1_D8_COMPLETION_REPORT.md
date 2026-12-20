@@ -105,7 +105,7 @@ You asked me not to come back with questions, so these are my choices:
 | "Unchecked" places stay in, with a label | No evidence that they are wrong. Leaving them out would remove many places |
 | The disrupted place cannot use its own spare | A 50% loss then really is 50% |
 | 80% of comparisons needed for "supported" | A judgement, fixed before running |
-| Pushed as a separate branch, not merged into `main` | You have not approved the model yet |
+| First pushed as a separate branch | You had not approved the model. You asked for the merge into `main` later on 20 December. The experiment still waits for approval |
 
 ## Problems that remain
 - **The hypothesis was written by an AI that had already read 2019 results.** It rests on the model's rules, and 2019 is left out, but its independence cannot be proven.
