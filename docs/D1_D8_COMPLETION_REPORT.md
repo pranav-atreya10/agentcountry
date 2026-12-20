@@ -87,7 +87,7 @@ A side test of 416 runs changes one assumption at a time. It replaces an older o
 | New rule against a second method | Same answer in 1,000 made-up cases |
 | Deliberate faults planted in the code | 31 tried. 2 slipped through at first, and tests were added for them. All 31 are now caught |
 | Page in Chrome | All rules and scenarios tried, and every data version for 2019. No errors, same opening results |
-| Fresh copy of the branch | @@CLONE@@ |
+| Fresh copy of the branch | 51 Node and 49 Python tests passed, none skipped. The 50th Python test needs private UN data, so it exists only on your computer |
 | Both research plans | Valid, and both refuse to run without approval |
 
 Passing tests means the code does what its rules say. It does **not** mean the rules match how real countries behave.

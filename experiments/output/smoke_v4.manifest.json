@@ -73,8 +73,8 @@
     "simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
     "simulation/tools/experiment.js": "dbfc580d7d53d336933d7f77e132800c701703749a4ebdffd2cb7c5de25d2a6b"
   },
-  "git_commit": "a56146dc014eab6a0c76a9ff3049fc9eddc132ea",
-  "uncommitted_changes": true,
+  "git_commit": "e98da58e491ae7ffa31e903953126a38ae060ca8",
+  "uncommitted_changes": false,
   "node_version": "v26.3.0",
   "results_sha256": "35bab3560a5c1f0869fee9b26fa34ee5de6493439876f36e635002c60defaa98",
   "excluded_from_place_conclusions": {
